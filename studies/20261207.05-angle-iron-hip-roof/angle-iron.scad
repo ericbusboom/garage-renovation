@@ -1,7 +1,9 @@
 // Geometry study, in inches. The L profiles are for display only.
 part = "cross-trusses";
+piece = "";
 chord_leg = is_undef(study_chord_leg) ? 2 : study_chord_leg;
 web_leg = is_undef(study_web_leg) ? 1.5 : study_web_leg;
+ridge_leg = is_undef(study_ridge_leg) ? chord_leg : study_ridge_leg;
 secondary_members = is_undef(study_secondary) ? [] : study_secondary;
 cap = hip_cap_points();
 south = member_start("CT.top").y;
@@ -60,8 +62,11 @@ hip_heels = [eave(west,south),eave(east,south),eave(east,north),eave(west,north)
 hip_trusses = [for (i = [0:3]) hip_truss(hip_heels[i], i==0 || i==3 ? west_peak : east_peak)];
 
 module draw_trusses(trusses) {
-    for (truss = trusses, member = truss)
-        angle(member[1],member[2],member[0]=="web" ? web_leg : chord_leg);
+    for (i = [0:len(trusses)-1], j = [0:len(trusses[i])-1])
+        if (piece == "" || piece == str(i,"/",j)) {
+            member = trusses[i][j];
+            angle(member[1],member[2],member[0]=="web" ? web_leg : chord_leg);
+        }
 }
 
 module bearing(p, steel_z) {
@@ -80,11 +85,16 @@ assert(abs(inset-(south-cap[0].y)) < 0.001
 scale(25.4) {
     if (part == "cross-trusses") draw_trusses(cross_trusses);
     if (part == "hip-trusses") draw_trusses(hip_trusses);
-    if (part == "ridge") angle(west_peak,east_peak,chord_leg);
+    if (part == "ridge") angle(west_peak,east_peak,ridge_leg);
     if (part == "panel-supports" || part == "plane-braces")
-        for (member = secondary_members)
-            if (member[0] == part)
-                straight_member(member[1],member[2],"HSS",member[3],member[4],0,0);
+        if (len(secondary_members))
+            for (i = [0:len(secondary_members)-1]) {
+                member = secondary_members[i];
+                if (member[0] == part && (piece == "" || piece == str(i))) {
+                    family = len(member)>5 ? member[5] : "HSS";
+                    straight_member(member[1],member[2],family,member[3],member[4],0.0566,0.5);
+                }
+            }
     if (part == "bearings") {
         for (peak = [west_peak,east_peak]) {
             bearing(eave(peak.x,south),steel_top("CT.top"));

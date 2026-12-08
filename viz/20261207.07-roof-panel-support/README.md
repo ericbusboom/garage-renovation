@@ -1,5 +1,9 @@
 # Angle-iron roof with panel supports
 
+See the [lighter decked layout](../20261207.08-decked-angle-roof/garage-3d.html)
+for one row per face. The linked analysis notes include corrected purlin
+deflections for this earlier dense-grid trial.
+
 [Open the 3D model](garage-3d.html) or [look down on the purlins](garage-3d.html?view=top).
 The green purlins support panels across all four roof faces. Two green end
 rafters split the long purlin spans and bear over the existing side posts.

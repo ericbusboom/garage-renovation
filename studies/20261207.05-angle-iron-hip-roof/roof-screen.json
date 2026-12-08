@@ -2,6 +2,7 @@
   "projected_area_sf": 383.51,
   "slope_in_12": 2.038,
   "purlin_spacing_on_slope_in": 16.65,
+  "cladding_dead_psf": 0.9,
   "cladding_and_misc_dead_psf": 3.0,
   "roof_live_psf": 20.0,
   "suction_psf": 25.0,
@@ -22,8 +23,23 @@
   "trials": {
     "drawn_angles": {
       "max_panel_support_span_in": 197.0,
+      "panel_support_piece_count": 48,
       "steel_weight_lb": 2320.2,
       "total_dead_weight_lb": 3470.7,
+      "purlin_hand_check": {
+        "member": "Panel support/purlin/111",
+        "span_in": 197.0,
+        "tributary_area_sf": 11.923,
+        "cladding_lb": 10.73,
+        "other_roof_dead_lb": 25.04,
+        "member_self_weight_lb": 72.96,
+        "roof_live_lb": 238.46,
+        "service_load_lb_per_ft": 21.15,
+        "strong_inertia_in4": 2.6539,
+        "cladding_only_midspan_in": 0.0139,
+        "calculated_midspan_in": 0.4491,
+        "pynite_midspan_in": 0.4491
+      },
       "cases": {
         "gravity": {
           "applied_vertical_lb": -16437.3,
@@ -80,8 +96,8 @@
             ]
           },
           "peak_node_deflection_in": 0.299,
-          "peak_purlin_midspan_deflection_in": 1.953,
-          "worst_purlin_span_over_midspan_deflection": 88,
+          "peak_purlin_midspan_deflection_in": 0.662,
+          "worst_purlin_span_over_midspan_deflection": 260,
           "limiting_by_role": {
             "top": {
               "member": "Cross W/top/3",
@@ -124,7 +140,7 @@
               "length_in": 164.16,
               "compression_lb": 2365,
               "tension_lb": 0,
-              "screen_ratio": 1.244,
+              "screen_ratio": 0.629,
               "axial_compression_ratio": 0.313,
               "major_moment_lb_in": 17329
             },
@@ -163,7 +179,7 @@
               -3318.0743
             ],
             "Corner NE": [
-              -3218.2408,
+              -3218.2409,
               1440.4537,
               3218.2402
             ],
@@ -175,7 +191,7 @@
             "Clerestory west": [
               -0.0157,
               1367.2428,
-              -4588.9199
+              -4588.92
             ],
             "Clerestory east": [
               -0.0024,
@@ -194,8 +210,8 @@
             ]
           },
           "peak_node_deflection_in": 0.201,
-          "peak_purlin_midspan_deflection_in": 1.325,
-          "worst_purlin_span_over_midspan_deflection": 133,
+          "peak_purlin_midspan_deflection_in": 0.449,
+          "worst_purlin_span_over_midspan_deflection": 392,
           "limiting_by_role": {
             "top": {
               "member": "Cross W/top/3",
@@ -238,7 +254,7 @@
               "length_in": 164.16,
               "compression_lb": 1587,
               "tension_lb": 0,
-              "screen_ratio": 0.826,
+              "screen_ratio": 0.419,
               "axial_compression_ratio": 0.21,
               "major_moment_lb_in": 11476
             },
@@ -308,8 +324,8 @@
             ]
           },
           "peak_node_deflection_in": 0.126,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/31",
@@ -348,13 +364,13 @@
               "major_moment_lb_in": 462
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 1049,
-              "screen_ratio": 0.492,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 1127,
+              "tension_lb": 0,
+              "screen_ratio": 0.305,
+              "axial_compression_ratio": 0.215,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "south plane/brace/159",
@@ -422,8 +438,8 @@
             ]
           },
           "peak_node_deflection_in": 0.06,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Hip NW/top/93",
@@ -462,13 +478,13 @@
               "major_moment_lb_in": 207
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 786,
-              "screen_ratio": 0.487,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/111",
+              "length_in": 197.0,
+              "compression_lb": 782,
+              "tension_lb": 0,
+              "screen_ratio": 0.239,
+              "axial_compression_ratio": 0.149,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "south plane/brace/159",
@@ -517,7 +533,7 @@
             "Clerestory west": [
               -0.0073,
               -215.0527,
-              771.5477
+              771.5476
             ],
             "Clerestory east": [
               -0.0229,
@@ -536,8 +552,8 @@
             ]
           },
           "peak_node_deflection_in": 0.058,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/76",
@@ -576,13 +592,13 @@
               "major_moment_lb_in": 216
             },
             "purlin": {
-              "member": "Panel support/purlin/157",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 804,
-              "screen_ratio": 0.487,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 836,
+              "tension_lb": 0,
+              "screen_ratio": 0.249,
+              "axial_compression_ratio": 0.16,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "west plane/brace/191",
@@ -650,8 +666,8 @@
             ]
           },
           "peak_node_deflection_in": 0.116,
-          "peak_purlin_midspan_deflection_in": 0.348,
-          "worst_purlin_span_over_midspan_deflection": 472,
+          "peak_purlin_midspan_deflection_in": 0.118,
+          "worst_purlin_span_over_midspan_deflection": 1391,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/22",
@@ -690,13 +706,13 @@
               "major_moment_lb_in": 290
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 511,
-              "screen_ratio": 0.183,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 3235
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 443,
+              "tension_lb": 0,
+              "screen_ratio": 0.108,
+              "axial_compression_ratio": 0.085,
+              "major_moment_lb_in": 1260
             },
             "brace": {
               "member": "east plane/brace/196",
@@ -764,8 +780,8 @@
             ]
           },
           "peak_node_deflection_in": 0.117,
-          "peak_purlin_midspan_deflection_in": 0.348,
-          "worst_purlin_span_over_midspan_deflection": 472,
+          "peak_purlin_midspan_deflection_in": 0.118,
+          "worst_purlin_span_over_midspan_deflection": 1391,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/31",
@@ -804,13 +820,13 @@
               "major_moment_lb_in": 287
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 387,
-              "screen_ratio": 0.181,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 3235
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 548,
+              "tension_lb": 0,
+              "screen_ratio": 0.128,
+              "axial_compression_ratio": 0.105,
+              "major_moment_lb_in": 1260
             },
             "brace": {
               "member": "west plane/brace/191",
@@ -827,8 +843,23 @@
     },
     "heavier_angles": {
       "max_panel_support_span_in": 197.0,
+      "panel_support_piece_count": 48,
       "steel_weight_lb": 2589.2,
       "total_dead_weight_lb": 3739.7,
+      "purlin_hand_check": {
+        "member": "Panel support/purlin/111",
+        "span_in": 197.0,
+        "tributary_area_sf": 11.923,
+        "cladding_lb": 10.73,
+        "other_roof_dead_lb": 25.04,
+        "member_self_weight_lb": 72.96,
+        "roof_live_lb": 238.46,
+        "service_load_lb_per_ft": 21.15,
+        "strong_inertia_in4": 2.6539,
+        "cladding_only_midspan_in": 0.0139,
+        "calculated_midspan_in": 0.4491,
+        "pynite_midspan_in": 0.4491
+      },
       "cases": {
         "gravity": {
           "applied_vertical_lb": -16760.1,
@@ -885,8 +916,8 @@
             ]
           },
           "peak_node_deflection_in": 0.138,
-          "peak_purlin_midspan_deflection_in": 1.953,
-          "worst_purlin_span_over_midspan_deflection": 88,
+          "peak_purlin_midspan_deflection_in": 0.662,
+          "worst_purlin_span_over_midspan_deflection": 260,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/76",
@@ -929,7 +960,7 @@
               "length_in": 164.16,
               "compression_lb": 1586,
               "tension_lb": 0,
-              "screen_ratio": 1.141,
+              "screen_ratio": 0.526,
               "axial_compression_ratio": 0.21,
               "major_moment_lb_in": 17329
             },
@@ -999,8 +1030,8 @@
             ]
           },
           "peak_node_deflection_in": 0.093,
-          "peak_purlin_midspan_deflection_in": 1.325,
-          "worst_purlin_span_over_midspan_deflection": 133,
+          "peak_purlin_midspan_deflection_in": 0.449,
+          "worst_purlin_span_over_midspan_deflection": 392,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/76",
@@ -1043,7 +1074,7 @@
               "length_in": 164.16,
               "compression_lb": 1067,
               "tension_lb": 0,
-              "screen_ratio": 0.758,
+              "screen_ratio": 0.35,
               "axial_compression_ratio": 0.141,
               "major_moment_lb_in": 11476
             },
@@ -1113,8 +1144,8 @@
             ]
           },
           "peak_node_deflection_in": 0.054,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/76",
@@ -1153,13 +1184,13 @@
               "major_moment_lb_in": 472
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 679,
-              "screen_ratio": 0.485,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 800,
+              "tension_lb": 0,
+              "screen_ratio": 0.242,
+              "axial_compression_ratio": 0.153,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "south plane/brace/159",
@@ -1227,8 +1258,8 @@
             ]
           },
           "peak_node_deflection_in": 0.037,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Hip NW/top/93",
@@ -1267,13 +1298,13 @@
               "major_moment_lb_in": 201
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 471,
-              "screen_ratio": 0.481,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/111",
+              "length_in": 197.0,
+              "compression_lb": 531,
+              "tension_lb": 0,
+              "screen_ratio": 0.191,
+              "axial_compression_ratio": 0.101,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "south plane/brace/159",
@@ -1341,8 +1372,8 @@
             ]
           },
           "peak_node_deflection_in": 0.035,
-          "peak_purlin_midspan_deflection_in": 0.946,
-          "worst_purlin_span_over_midspan_deflection": 174,
+          "peak_purlin_midspan_deflection_in": 0.321,
+          "worst_purlin_span_over_midspan_deflection": 512,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/76",
@@ -1381,13 +1412,13 @@
               "major_moment_lb_in": 255
             },
             "purlin": {
-              "member": "Panel support/purlin/157",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 473,
-              "screen_ratio": 0.481,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 8794
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 572,
+              "tension_lb": 0,
+              "screen_ratio": 0.199,
+              "axial_compression_ratio": 0.109,
+              "major_moment_lb_in": 4930
             },
             "brace": {
               "member": "west plane/brace/191",
@@ -1455,8 +1486,8 @@
             ]
           },
           "peak_node_deflection_in": 0.044,
-          "peak_purlin_midspan_deflection_in": 0.348,
-          "worst_purlin_span_over_midspan_deflection": 472,
+          "peak_purlin_midspan_deflection_in": 0.118,
+          "worst_purlin_span_over_midspan_deflection": 1391,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/22",
@@ -1495,13 +1526,13 @@
               "major_moment_lb_in": 275
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 323,
-              "screen_ratio": 0.18,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 3235
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 310,
+              "tension_lb": 0,
+              "screen_ratio": 0.082,
+              "axial_compression_ratio": 0.059,
+              "major_moment_lb_in": 1260
             },
             "brace": {
               "member": "east plane/brace/196",
@@ -1569,8 +1600,8 @@
             ]
           },
           "peak_node_deflection_in": 0.043,
-          "peak_purlin_midspan_deflection_in": 0.348,
-          "worst_purlin_span_over_midspan_deflection": 472,
+          "peak_purlin_midspan_deflection_in": 0.118,
+          "worst_purlin_span_over_midspan_deflection": 1391,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/31",
@@ -1609,13 +1640,13 @@
               "major_moment_lb_in": 278
             },
             "purlin": {
-              "member": "Panel support/purlin/114",
-              "length_in": 164.16,
-              "compression_lb": 0,
-              "tension_lb": 244,
-              "screen_ratio": 0.178,
-              "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 3235
+              "member": "Panel support/purlin/158",
+              "length_in": 197.0,
+              "compression_lb": 368,
+              "tension_lb": 0,
+              "screen_ratio": 0.093,
+              "axial_compression_ratio": 0.07,
+              "major_moment_lb_in": 1260
             },
             "brace": {
               "member": "west plane/brace/191",
@@ -1632,83 +1663,98 @@
     },
     "heavier_angles_and_end_rafters": {
       "max_panel_support_span_in": 114.0,
+      "panel_support_piece_count": 60,
       "steel_weight_lb": 2703.3,
       "total_dead_weight_lb": 3853.8,
+      "purlin_hand_check": {
+        "member": "Panel support/purlin/125",
+        "span_in": 114.0,
+        "tributary_area_sf": 6.9,
+        "cladding_lb": 6.21,
+        "other_roof_dead_lb": 14.49,
+        "member_self_weight_lb": 42.22,
+        "roof_live_lb": 138.0,
+        "service_load_lb_per_ft": 21.15,
+        "strong_inertia_in4": 2.6539,
+        "cladding_only_midspan_in": 0.0016,
+        "calculated_midspan_in": 0.0504,
+        "pynite_midspan_in": 0.0504
+      },
       "cases": {
         "gravity": {
           "applied_vertical_lb": -16897.1,
           "seat_reaction_lb": {
-            "Corner SW": 1510.9,
-            "Corner SE": 1536.4,
-            "Corner NE": 1296.5,
-            "Corner NW": 1300.7,
-            "Clerestory west": 1792.1,
-            "Clerestory east": 1665.1,
-            "North beam west": 1647.0,
-            "North beam east": 1523.8,
-            "West eave post": 2309.3,
-            "East eave post": 2315.2
+            "Corner SW": 1496.7,
+            "Corner SE": 1514.9,
+            "Corner NE": 1274.3,
+            "Corner NW": 1286.9,
+            "Clerestory west": 1783.0,
+            "Clerestory east": 1657.6,
+            "North beam west": 1628.6,
+            "North beam east": 1506.1,
+            "West eave post": 2363.9,
+            "East eave post": 2385.1
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              3268.9044,
-              1510.9162,
-              -3268.9156
+              3225.4278,
+              1496.6708,
+              -3225.438
             ],
             "Corner SE": [
-              -3315.1018,
-              1536.3801,
-              -3315.104
+              -3229.1308,
+              1514.8746,
+              -3229.133
             ],
             "Corner NE": [
-              -2718.6314,
-              1296.5402,
-              2718.6377
+              -2632.8484,
+              1274.3056,
+              2632.8551
             ],
             "Corner NW": [
-              2819.3519,
-              1300.6875,
-              2819.368
+              2784.1608,
+              1286.8726,
+              2784.1763
             ],
             "Clerestory west": [
-              -0.0412,
-              1792.1238,
-              -5644.408
+              -0.039,
+              1782.9502,
+              -5597.6025
             ],
             "Clerestory east": [
-              0.014,
-              1665.127,
-              -5100.9573
+              0.0148,
+              1657.617,
+              -5061.7194
             ],
             "North beam west": [
-              -0.0363,
-              1646.9798,
-              5223.6766
+              -0.0336,
+              1628.6329,
+              5149.7892
             ],
             "North beam east": [
-              0.0099,
-              1523.7511,
-              4661.7177
+              0.0103,
+              1506.1288,
+              4590.7136
             ],
             "West eave post": [
-              6409.9732,
-              2309.3242,
-              933.2129
+              6549.2759,
+              2363.9468,
+              951.2597
             ],
             "East eave post": [
-              -6464.4427,
-              2315.2266,
-              972.772
+              -6696.8379,
+              2385.0572,
+              1005.099
             ]
           },
-          "peak_node_deflection_in": 0.211,
-          "peak_purlin_midspan_deflection_in": 0.219,
-          "worst_purlin_span_over_midspan_deflection": 454,
+          "peak_node_deflection_in": 0.121,
+          "peak_purlin_midspan_deflection_in": 0.074,
+          "worst_purlin_span_over_midspan_deflection": 1340,
           "limiting_by_role": {
             "top": {
-              "member": "Cross W/top/0",
+              "member": "Cross W/top/11",
               "length_in": 16.66,
-              "compression_lb": 51,
+              "compression_lb": 63,
               "tension_lb": 0,
               "screen_ratio": 0.814,
               "axial_compression_ratio": 0.002,
@@ -1717,63 +1763,63 @@
             "bottom": {
               "member": "Hip NE/bottom/84",
               "length_in": 139.3,
-              "compression_lb": 135,
+              "compression_lb": 161,
               "tension_lb": 0,
-              "screen_ratio": 0.128,
-              "axial_compression_ratio": 0.03,
-              "major_moment_lb_in": 527
+              "screen_ratio": 0.132,
+              "axial_compression_ratio": 0.036,
+              "major_moment_lb_in": 519
             },
             "web": {
               "member": "Cross W/web/19",
               "length_in": 50.49,
-              "compression_lb": 5899,
+              "compression_lb": 5860,
               "tension_lb": 0,
-              "screen_ratio": 0.638,
-              "axial_compression_ratio": 0.605,
+              "screen_ratio": 0.634,
+              "axial_compression_ratio": 0.601,
               "major_moment_lb_in": 76
             },
             "end_rafter": {
               "member": "east end rafter/end_rafter/117",
               "length_in": 16.85,
-              "compression_lb": 6660,
+              "compression_lb": 6899,
               "tension_lb": 0,
-              "screen_ratio": 0.802,
-              "axial_compression_ratio": 0.088,
-              "major_moment_lb_in": 18108
+              "screen_ratio": 0.338,
+              "axial_compression_ratio": 0.091,
+              "major_moment_lb_in": 18758
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
-              "compression_lb": 2315,
+              "compression_lb": 2385,
               "tension_lb": 0,
-              "screen_ratio": 0.965,
-              "axial_compression_ratio": 0.067,
-              "major_moment_lb_in": 17907
+              "screen_ratio": 0.999,
+              "axial_compression_ratio": 0.069,
+              "major_moment_lb_in": 18550
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
-              "compression_lb": 2240,
+              "compression_lb": 2624,
               "tension_lb": 0,
-              "screen_ratio": 0.52,
-              "axial_compression_ratio": 0.09,
-              "major_moment_lb_in": 2320
+              "screen_ratio": 0.441,
+              "axial_compression_ratio": 0.105,
+              "major_moment_lb_in": 1811
             },
             "purlin": {
               "member": "Panel support/purlin/129",
               "length_in": 95.0,
-              "compression_lb": 1306,
+              "compression_lb": 1340,
               "tension_lb": 0,
-              "screen_ratio": 0.37,
-              "axial_compression_ratio": 0.058,
+              "screen_ratio": 0.165,
+              "axial_compression_ratio": 0.06,
               "major_moment_lb_in": 5803
             },
             "brace": {
               "member": "south plane/brace/196",
               "length_in": 83.75,
-              "compression_lb": 602,
+              "compression_lb": 600,
               "tension_lb": 0,
-              "screen_ratio": 0.117,
+              "screen_ratio": 0.116,
               "axial_compression_ratio": 0.099,
               "major_moment_lb_in": 181
             }
@@ -1782,140 +1828,140 @@
         "service": {
           "applied_vertical_lb": -11524.1,
           "seat_reaction_lb": {
-            "Corner SW": 1034.3,
-            "Corner SE": 1050.2,
-            "Corner NE": 886.4,
-            "Corner NW": 890.8,
-            "Clerestory west": 1223.9,
-            "Clerestory east": 1136.7,
-            "North beam west": 1126.0,
-            "North beam east": 1041.4,
-            "West eave post": 1565.2,
-            "East eave post": 1569.2
+            "Corner SW": 1024.2,
+            "Corner SE": 1035.1,
+            "Corner NE": 870.6,
+            "Corner NW": 880.8,
+            "Clerestory west": 1217.2,
+            "Clerestory east": 1131.1,
+            "North beam west": 1112.8,
+            "North beam east": 1028.7,
+            "West eave post": 1604.5,
+            "East eave post": 1618.9
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              2235.0656,
-              1034.3448,
-              -2235.0733
+              2203.6887,
+              1024.2159,
+              -2203.6957
             ],
             "Corner SE": [
-              -2266.5964,
-              1050.153,
-              -2266.5979
+              -2206.1569,
+              1035.0676,
+              -2206.1585
             ],
             "Corner NE": [
-              -1860.9204,
-              886.3555,
-              1860.9246
+              -1799.6554,
+              870.6281,
+              1799.6599
             ],
             "Corner NW": [
-              1929.7272,
-              890.7749,
-              1929.7382
+              1903.132,
+              880.8103,
+              1903.1426
             ],
             "Clerestory west": [
-              -0.028,
-              1223.9145,
-              -3852.1008
+              -0.0265,
+              1217.2258,
+              -3818.2904
             ],
             "Clerestory east": [
-              0.0095,
-              1136.7328,
-              -3478.3473
+              0.0101,
+              1131.1479,
+              -3449.5794
             ],
             "North beam west": [
-              -0.0247,
-              1125.9732,
-              3568.0251
+              -0.0229,
+              1112.8482,
+              3514.9416
             ],
             "North beam east": [
-              0.0067,
-              1041.412,
-              3181.8898
+              0.0071,
+              1028.7396,
+              3130.5739
             ],
             "West eave post": [
-              4345.9162,
-              1565.2163,
-              632.2853
+              4451.4615,
+              1604.4991,
+              646.3161
             ],
             "East eave post": [
-              -4383.1558,
-              1569.2443,
-              659.2562
+              -4552.4376,
+              1618.9389,
+              683.0899
             ]
           },
-          "peak_node_deflection_in": 0.143,
-          "peak_purlin_midspan_deflection_in": 0.149,
-          "worst_purlin_span_over_midspan_deflection": 686,
+          "peak_node_deflection_in": 0.082,
+          "peak_purlin_midspan_deflection_in": 0.05,
+          "worst_purlin_span_over_midspan_deflection": 2024,
           "limiting_by_role": {
             "top": {
-              "member": "Cross W/top/0",
-              "length_in": 16.66,
-              "compression_lb": 34,
-              "tension_lb": 0,
+              "member": "Cross W/top/10",
+              "length_in": 16.65,
+              "compression_lb": 0,
+              "tension_lb": 30,
               "screen_ratio": 0.548,
-              "axial_compression_ratio": 0.001,
+              "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2947
             },
             "bottom": {
               "member": "Cross W/bottom/13",
               "length_in": 197.0,
-              "compression_lb": 73,
+              "compression_lb": 79,
               "tension_lb": 0,
-              "screen_ratio": 0.086,
-              "axial_compression_ratio": 0.032,
-              "major_moment_lb_in": 288
+              "screen_ratio": 0.088,
+              "axial_compression_ratio": 0.035,
+              "major_moment_lb_in": 286
             },
             "web": {
               "member": "Cross W/web/19",
               "length_in": 50.49,
-              "compression_lb": 4025,
+              "compression_lb": 3997,
               "tension_lb": 0,
-              "screen_ratio": 0.44,
-              "axial_compression_ratio": 0.413,
+              "screen_ratio": 0.437,
+              "axial_compression_ratio": 0.41,
               "major_moment_lb_in": 63
             },
             "end_rafter": {
               "member": "east end rafter/end_rafter/117",
               "length_in": 16.85,
-              "compression_lb": 4516,
+              "compression_lb": 4690,
               "tension_lb": 0,
-              "screen_ratio": 0.544,
-              "axial_compression_ratio": 0.059,
-              "major_moment_lb_in": 12278
+              "screen_ratio": 0.23,
+              "axial_compression_ratio": 0.062,
+              "major_moment_lb_in": 12751
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
-              "compression_lb": 1569,
+              "compression_lb": 1619,
               "tension_lb": 0,
-              "screen_ratio": 0.654,
-              "axial_compression_ratio": 0.045,
-              "major_moment_lb_in": 12141
+              "screen_ratio": 0.679,
+              "axial_compression_ratio": 0.047,
+              "major_moment_lb_in": 12610
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
-              "compression_lb": 1521,
+              "compression_lb": 1786,
               "tension_lb": 0,
-              "screen_ratio": 0.35,
-              "axial_compression_ratio": 0.061,
-              "major_moment_lb_in": 1555
+              "screen_ratio": 0.296,
+              "axial_compression_ratio": 0.072,
+              "major_moment_lb_in": 1209
             },
             "purlin": {
               "member": "Panel support/purlin/129",
               "length_in": 95.0,
-              "compression_lb": 882,
+              "compression_lb": 906,
               "tension_lb": 0,
-              "screen_ratio": 0.246,
-              "axial_compression_ratio": 0.039,
+              "screen_ratio": 0.11,
+              "axial_compression_ratio": 0.04,
               "major_moment_lb_in": 3843
             },
             "brace": {
               "member": "south plane/brace/196",
               "length_in": 83.75,
-              "compression_lb": 408,
+              "compression_lb": 407,
               "tension_lb": 0,
               "screen_ratio": 0.082,
               "axial_compression_ratio": 0.067,
@@ -1926,89 +1972,89 @@
         "uplift all": {
           "applied_vertical_lb": 6119.4,
           "seat_reaction_lb": {
-            "Corner SW": -518.7,
-            "Corner SE": -539.4,
-            "Corner NE": -454.2,
-            "Corner NW": -444.0,
-            "Clerestory west": -636.9,
-            "Clerestory east": -595.1,
-            "North beam west": -576.6,
-            "North beam east": -535.8,
-            "West eave post": -908.3,
-            "East eave post": -910.4
+            "Corner SW": -516.6,
+            "Corner SE": -534.7,
+            "Corner NE": -450.3,
+            "Corner NW": -443.0,
+            "Clerestory west": -636.7,
+            "Clerestory east": -595.8,
+            "North beam west": -574.5,
+            "North beam east": -534.2,
+            "West eave post": -913.1,
+            "East eave post": -920.5
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              -1142.6285,
-              -518.7398,
-              1142.6327
+              -1139.5624,
+              -516.6191,
+              1139.566
             ],
             "Corner SE": [
-              1159.1884,
-              -539.4186,
-              1159.1893
+              1141.3246,
+              -534.7045,
+              1141.3253
             ],
             "Corner NE": [
-              934.8792,
-              -454.1907,
-              -934.8819
+              924.0932,
+              -450.2764,
+              -924.0957
             ],
             "Corner NW": [
-              -970.5211,
-              -443.9997,
-              -970.5274
+              -976.8441,
+              -442.9849,
+              -976.8499
             ],
             "Clerestory west": [
-              0.0158,
-              -636.8942,
-              2025.7522
+              0.0144,
+              -636.7476,
+              2022.6789
             ],
             "Clerestory east": [
-              -0.006,
-              -595.0719,
-              1851.7927
+              -0.0055,
+              -595.7543,
+              1852.333
             ],
             "North beam west": [
-              0.0137,
-              -576.6134,
-              -1852.2768
+              0.0122,
+              -574.468,
+              -1845.2964
             ],
             "North beam east": [
-              -0.0042,
-              -535.7839,
-              -1669.8429
+              -0.0036,
+              -534.2064,
+              -1665.3675
             ],
             "West eave post": [
-              -2511.1219,
-              -908.2782,
-              -368.7219
+              -2484.1163,
+              -913.1453,
+              -362.5974
             ],
             "East eave post": [
-              2530.1846,
-              -910.3977,
-              -383.116
+              2535.0875,
+              -920.4816,
+              -381.6963
             ]
           },
-          "peak_node_deflection_in": 0.086,
-          "peak_purlin_midspan_deflection_in": 0.106,
-          "worst_purlin_span_over_midspan_deflection": 895,
+          "peak_node_deflection_in": 0.047,
+          "peak_purlin_midspan_deflection_in": 0.036,
+          "worst_purlin_span_over_midspan_deflection": 2641,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/22",
               "length_in": 16.65,
-              "compression_lb": 88,
+              "compression_lb": 87,
               "tension_lb": 0,
-              "screen_ratio": 0.354,
+              "screen_ratio": 0.353,
               "axial_compression_ratio": 0.003,
-              "major_moment_lb_in": 1893
+              "major_moment_lb_in": 1891
             },
             "bottom": {
               "member": "Cross W/bottom/12",
               "length_in": 197.0,
-              "compression_lb": 45,
+              "compression_lb": 48,
               "tension_lb": 0,
-              "screen_ratio": 0.106,
-              "axial_compression_ratio": 0.02,
+              "screen_ratio": 0.107,
+              "axial_compression_ratio": 0.021,
               "major_moment_lb_in": 461
             },
             "web": {
@@ -2024,45 +2070,45 @@
               "member": "east end rafter/end_rafter/117",
               "length_in": 16.85,
               "compression_lb": 0,
-              "tension_lb": 2608,
-              "screen_ratio": 0.313,
+              "tension_lb": 2614,
+              "screen_ratio": 0.127,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 7088
+              "major_moment_lb_in": 7101
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
               "compression_lb": 0,
-              "tension_lb": 911,
-              "screen_ratio": 0.378,
+              "tension_lb": 921,
+              "screen_ratio": 0.379,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 7009
+              "major_moment_lb_in": 7022
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
               "compression_lb": 0,
-              "tension_lb": 859,
-              "screen_ratio": 0.218,
+              "tension_lb": 976,
+              "screen_ratio": 0.185,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 1046
+              "major_moment_lb_in": 848
             },
             "purlin": {
               "member": "Panel support/purlin/129",
               "length_in": 95.0,
               "compression_lb": 0,
-              "tension_lb": 535,
-              "screen_ratio": 0.168,
+              "tension_lb": 545,
+              "screen_ratio": 0.064,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2945
             },
             "brace": {
               "member": "east plane/brace/227",
               "length_in": 112.66,
-              "compression_lb": 177,
+              "compression_lb": 172,
               "tension_lb": 0,
-              "screen_ratio": 0.077,
-              "axial_compression_ratio": 0.053,
+              "screen_ratio": 0.075,
+              "axial_compression_ratio": 0.051,
               "major_moment_lb_in": 246
             }
           }
@@ -2070,143 +2116,143 @@
         "uplift west": {
           "applied_vertical_lb": 2300.8,
           "seat_reaction_lb": {
-            "Corner SW": -225.1,
-            "Corner SE": -151.3,
-            "Corner NE": -132.5,
-            "Corner NW": -153.9,
-            "Clerestory west": -231.3,
-            "Clerestory east": -89.7,
-            "North beam west": -182.1,
-            "North beam east": -67.5,
-            "West eave post": -808.0,
-            "East eave post": -259.6
+            "Corner SW": -242.6,
+            "Corner SE": -142.9,
+            "Corner NE": -124.0,
+            "Corner NW": -176.2,
+            "Clerestory west": -234.9,
+            "Clerestory east": -99.7,
+            "North beam west": -189.2,
+            "North beam east": -77.9,
+            "West eave post": -753.6,
+            "East eave post": -260.0
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              -7.2032,
-              -225.0759,
-              7.2219
+              -103.5757,
+              -242.5636,
+              103.5921
             ],
             "Corner SE": [
-              604.0679,
-              -151.2719,
-              604.059
+              550.65,
+              -142.8898,
+              550.6418
             ],
             "Corner NE": [
-              531.0798,
-              -132.4781,
-              -531.0716
+              480.135,
+              -123.9814,
+              -480.1275
             ],
             "Corner NW": [
-              133.962,
-              -153.8538,
-              133.942
+              4.9757,
+              -176.1895,
+              4.9578
             ],
             "Clerestory west": [
-              0.0553,
-              -231.2825,
-              849.4456
+              0.0492,
+              -234.8679,
+              862.331
             ],
             "Clerestory east": [
-              0.0238,
-              -89.6814,
-              247.0631
+              0.0217,
+              -99.7386,
+              290.7086
             ],
             "North beam west": [
-              0.054,
-              -182.1033,
-              -694.2352
+              0.0477,
+              -189.1512,
+              -727.9786
             ],
             "North beam east": [
-              0.0244,
-              -67.541,
-              -179.272
+              0.0224,
+              -77.8988,
+              -225.1562
             ],
             "West eave post": [
-              -2025.9018,
-              -807.9566,
-              -313.628
+              -1692.1413,
+              -753.5752,
+              -258.9012
             ],
             "East eave post": [
-              763.8378,
-              -259.5672,
-              -123.5247
+              759.8153,
+              -259.9557,
+              -120.0677
             ]
           },
-          "peak_node_deflection_in": 0.093,
-          "peak_purlin_midspan_deflection_in": 0.106,
-          "worst_purlin_span_over_midspan_deflection": 895,
+          "peak_node_deflection_in": 0.049,
+          "peak_purlin_midspan_deflection_in": 0.036,
+          "worst_purlin_span_over_midspan_deflection": 2641,
           "limiting_by_role": {
             "top": {
               "member": "Hip NW/top/99",
               "length_in": 23.39,
-              "compression_lb": 306,
+              "compression_lb": 235,
               "tension_lb": 0,
-              "screen_ratio": 0.298,
-              "axial_compression_ratio": 0.009,
-              "major_moment_lb_in": 1541
+              "screen_ratio": 0.195,
+              "axial_compression_ratio": 0.007,
+              "major_moment_lb_in": 1006
             },
             "bottom": {
               "member": "Hip SW/bottom/49",
               "length_in": 139.3,
-              "compression_lb": 588,
+              "compression_lb": 535,
               "tension_lb": 0,
-              "screen_ratio": 0.17,
-              "axial_compression_ratio": 0.13,
-              "major_moment_lb_in": 212
+              "screen_ratio": 0.159,
+              "axial_compression_ratio": 0.119,
+              "major_moment_lb_in": 218
             },
             "web": {
               "member": "Cross W/web/19",
               "length_in": 50.49,
               "compression_lb": 0,
-              "tension_lb": 902,
-              "screen_ratio": 0.063,
+              "tension_lb": 918,
+              "screen_ratio": 0.064,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 57
             },
             "end_rafter": {
-              "member": "west end rafter/end_rafter/110",
+              "member": "west end rafter/end_rafter/112",
               "length_in": 16.85,
               "compression_lb": 0,
-              "tension_lb": 2101,
-              "screen_ratio": 0.251,
+              "tension_lb": 1589,
+              "screen_ratio": 0.087,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 5679
+              "major_moment_lb_in": 5056
             },
             "seat": {
               "member": "west end rafter/seat/116",
               "length_in": 2.77,
               "compression_lb": 0,
-              "tension_lb": 809,
-              "screen_ratio": 0.305,
+              "tension_lb": 754,
+              "screen_ratio": 0.257,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 5612
+              "major_moment_lb_in": 4687
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
               "compression_lb": 0,
-              "tension_lb": 370,
-              "screen_ratio": 0.203,
+              "tension_lb": 389,
+              "screen_ratio": 0.127,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 1035
+              "major_moment_lb_in": 623
             },
             "purlin": {
               "member": "Panel support/purlin/129",
               "length_in": 95.0,
               "compression_lb": 0,
-              "tension_lb": 326,
-              "screen_ratio": 0.164,
+              "tension_lb": 321,
+              "screen_ratio": 0.06,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2945
             },
             "brace": {
               "member": "west plane/brace/217",
               "length_in": 112.66,
-              "compression_lb": 137,
+              "compression_lb": 124,
               "tension_lb": 0,
-              "screen_ratio": 0.065,
-              "axial_compression_ratio": 0.041,
+              "screen_ratio": 0.061,
+              "axial_compression_ratio": 0.037,
               "major_moment_lb_in": 246
             }
           }
@@ -2214,143 +2260,143 @@
         "uplift east": {
           "applied_vertical_lb": 2300.8,
           "seat_reaction_lb": {
-            "Corner SW": -136.8,
-            "Corner SE": -237.4,
-            "Corner NE": -161.5,
-            "Corner NW": -122.1,
-            "Clerestory west": -106.0,
-            "Clerestory east": -219.5,
-            "North beam west": -84.5,
-            "North beam east": -171.2,
-            "West eave post": -256.9,
-            "East eave post": -804.8
+            "Corner SW": -129.2,
+            "Corner SE": -253.6,
+            "Corner NE": -183.0,
+            "Corner NW": -114.5,
+            "Clerestory west": -115.2,
+            "Clerestory east": -224.2,
+            "North beam west": -93.7,
+            "North beam east": -179.1,
+            "West eave post": -256.1,
+            "East eave post": -752.3
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              -620.0603,
-              -136.8233,
-              620.0514
+              -571.0116,
+              -129.2151,
+              571.0036
             ],
             "Corner SE": [
-              42.4951,
-              -237.4203,
-              42.5111
+              132.7538,
+              -253.6243,
+              132.7677
             ],
             "Corner NE": [
-              -122.5043,
-              -161.5276,
-              122.487
+              1.823,
+              -182.9748,
+              -1.8383
             ],
             "Corner NW": [
-              -566.9071,
-              -122.0506,
-              -566.8991
+              -521.0439,
+              -114.4617,
+              -521.0367
             ],
             "Clerestory west": [
-              -0.0235,
-              -105.9781,
-              311.2882
+              -0.0211,
+              -115.188,
+              351.6917
             ],
             "Clerestory east": [
-              -0.0478,
-              -219.5456,
-              802.8344
+              -0.042,
+              -224.1851,
+              820.2942
             ],
             "North beam west": [
-              -0.0243,
-              -84.5427,
-              -255.0205
+              -0.022,
+              -93.6617,
+              -294.9946
             ],
             "North beam east": [
-              -0.0465,
-              -171.2282,
-              -647.7723
+              -0.0407,
+              -179.0791,
+              -685.0737
             ],
             "West eave post": [
-              -749.8586,
-              -256.9165,
-              -113.9321
+              -738.1396,
+              -256.1272,
+              -110.1935
             ],
             "East eave post": [
-              2016.9773,
-              -804.7788,
-              -315.5481
+              1695.7442,
+              -752.2948,
+              -262.6204
             ]
           },
-          "peak_node_deflection_in": 0.09,
-          "peak_purlin_midspan_deflection_in": 0.106,
-          "worst_purlin_span_over_midspan_deflection": 895,
+          "peak_node_deflection_in": 0.046,
+          "peak_purlin_midspan_deflection_in": 0.036,
+          "worst_purlin_span_over_midspan_deflection": 2641,
           "limiting_by_role": {
             "top": {
               "member": "Hip NE/top/82",
               "length_in": 23.39,
-              "compression_lb": 197,
+              "compression_lb": 145,
               "tension_lb": 0,
-              "screen_ratio": 0.313,
-              "axial_compression_ratio": 0.006,
-              "major_moment_lb_in": 1641
+              "screen_ratio": 0.212,
+              "axial_compression_ratio": 0.004,
+              "major_moment_lb_in": 1114
             },
             "bottom": {
               "member": "Hip SE/bottom/66",
               "length_in": 139.3,
-              "compression_lb": 529,
+              "compression_lb": 479,
               "tension_lb": 0,
-              "screen_ratio": 0.156,
-              "axial_compression_ratio": 0.117,
-              "major_moment_lb_in": 211
+              "screen_ratio": 0.146,
+              "axial_compression_ratio": 0.106,
+              "major_moment_lb_in": 216
             },
             "web": {
               "member": "Cross E/web/40",
               "length_in": 50.49,
               "compression_lb": 0,
-              "tension_lb": 852,
-              "screen_ratio": 0.061,
+              "tension_lb": 873,
+              "screen_ratio": 0.062,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 57
             },
             "end_rafter": {
-              "member": "east end rafter/end_rafter/117",
+              "member": "east end rafter/end_rafter/119",
               "length_in": 16.85,
               "compression_lb": 0,
-              "tension_lb": 2094,
-              "screen_ratio": 0.25,
+              "tension_lb": 1598,
+              "screen_ratio": 0.086,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 5655
+              "major_moment_lb_in": 4950
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
               "compression_lb": 0,
-              "tension_lb": 805,
-              "screen_ratio": 0.304,
+              "tension_lb": 753,
+              "screen_ratio": 0.257,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 5587
+              "major_moment_lb_in": 4697
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
               "compression_lb": 0,
-              "tension_lb": 229,
-              "screen_ratio": 0.203,
+              "tension_lb": 252,
+              "screen_ratio": 0.136,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 1059
+              "major_moment_lb_in": 693
             },
             "purlin": {
               "member": "Panel support/purlin/181",
               "length_in": 95.0,
               "compression_lb": 0,
-              "tension_lb": 324,
-              "screen_ratio": 0.164,
+              "tension_lb": 319,
+              "screen_ratio": 0.06,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2945
             },
             "brace": {
               "member": "east plane/brace/227",
               "length_in": 112.66,
-              "compression_lb": 145,
+              "compression_lb": 131,
               "tension_lb": 0,
-              "screen_ratio": 0.067,
-              "axial_compression_ratio": 0.043,
+              "screen_ratio": 0.063,
+              "axial_compression_ratio": 0.039,
               "major_moment_lb_in": 246
             }
           }
@@ -2358,72 +2404,72 @@
         "uplift south": {
           "applied_vertical_lb": 2747.1,
           "seat_reaction_lb": {
-            "Corner SW": -300.1,
-            "Corner SE": -311.2,
-            "Corner NE": -145.8,
-            "Corner NW": -135.7,
-            "Clerestory west": -490.9,
-            "Clerestory east": -473.9,
-            "North beam west": -183.9,
-            "North beam east": -167.4,
-            "West eave post": -268.1,
-            "East eave post": -270.2
+            "Corner SW": -296.3,
+            "Corner SE": -306.3,
+            "Corner NE": -140.1,
+            "Corner NW": -131.4,
+            "Clerestory west": -487.4,
+            "Clerestory east": -470.3,
+            "North beam west": -178.3,
+            "North beam east": -161.4,
+            "West eave post": -285.5,
+            "East eave post": -290.1
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              -559.3349,
-              -300.0672,
-              559.3274
+              -545.0335,
+              -296.266,
+              545.0261
             ],
             "Corner SE": [
-              553.4735,
-              -311.1522,
-              553.4647
+              532.766,
+              -306.2822,
+              532.7575
             ],
             "Corner NE": [
-              566.8835,
-              -145.8089,
-              -566.8881
+              540.5308,
+              -140.1309,
+              -540.5357
             ],
             "Corner NW": [
-              -574.307,
-              -135.6893,
-              -574.313
+              -556.1402,
+              -131.3656,
+              -556.1463
             ],
             "Clerestory west": [
-              0.0047,
-              -490.9302,
-              1134.8494
+              0.0049,
+              -487.4237,
+              1118.767
             ],
             "Clerestory east": [
-              -0.0007,
-              -473.8547,
-              1064.7634
+              -0.0015,
+              -470.3179,
+              1048.689
             ],
             "North beam west": [
-              -0.0089,
-              -183.9293,
-              -968.2335
+              -0.0087,
+              -178.2653,
+              -944.0996
             ],
             "North beam east": [
-              0.0127,
-              -167.3623,
-              -896.8434
+              0.012,
+              -161.4443,
+              -871.4525
             ],
             "West eave post": [
-              -806.47,
-              -268.0911,
-              -151.9421
+              -884.458,
+              -285.5007,
+              -164.1592
             ],
             "East eave post": [
-              819.7471,
-              -270.1938,
-              -154.1849
+              912.3282,
+              -290.0826,
+              -168.8462
             ]
           },
           "peak_node_deflection_in": 0.041,
-          "peak_purlin_midspan_deflection_in": 0.058,
-          "worst_purlin_span_over_midspan_deflection": 1426,
+          "peak_purlin_midspan_deflection_in": 0.02,
+          "worst_purlin_span_over_midspan_deflection": 4205,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/22",
@@ -2432,7 +2478,7 @@
               "tension_lb": 0,
               "screen_ratio": 0.35,
               "axial_compression_ratio": 0.001,
-              "major_moment_lb_in": 1881
+              "major_moment_lb_in": 1880
             },
             "bottom": {
               "member": "Cross W/bottom/12",
@@ -2440,15 +2486,15 @@
               "compression_lb": 297,
               "tension_lb": 0,
               "screen_ratio": 0.209,
-              "axial_compression_ratio": 0.131,
-              "major_moment_lb_in": 417
+              "axial_compression_ratio": 0.132,
+              "major_moment_lb_in": 416
             },
             "web": {
               "member": "Cross W/web/19",
               "length_in": 50.49,
               "compression_lb": 0,
-              "tension_lb": 1469,
-              "screen_ratio": 0.088,
+              "tension_lb": 1453,
+              "screen_ratio": 0.087,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 57
             },
@@ -2456,45 +2502,45 @@
               "member": "east end rafter/end_rafter/117",
               "length_in": 16.85,
               "compression_lb": 0,
-              "tension_lb": 866,
-              "screen_ratio": 0.102,
+              "tension_lb": 960,
+              "screen_ratio": 0.046,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 2309
+              "major_moment_lb_in": 2569
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
               "compression_lb": 0,
-              "tension_lb": 271,
-              "screen_ratio": 0.122,
+              "tension_lb": 291,
+              "screen_ratio": 0.136,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 2271
+              "major_moment_lb_in": 2527
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
               "compression_lb": 0,
-              "tension_lb": 445,
-              "screen_ratio": 0.092,
+              "tension_lb": 497,
+              "screen_ratio": 0.087,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 425
+              "major_moment_lb_in": 396
             },
             "purlin": {
               "member": "Panel support/purlin/130",
               "length_in": 82.08,
               "compression_lb": 0,
               "tension_lb": 277,
-              "screen_ratio": 0.12,
+              "screen_ratio": 0.044,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2141
             },
             "brace": {
               "member": "east plane/brace/227",
               "length_in": 112.66,
-              "compression_lb": 138,
+              "compression_lb": 140,
               "tension_lb": 0,
               "screen_ratio": 0.065,
-              "axial_compression_ratio": 0.041,
+              "axial_compression_ratio": 0.042,
               "major_moment_lb_in": 246
             }
           }
@@ -2502,77 +2548,77 @@
         "uplift north": {
           "applied_vertical_lb": 2747.1,
           "seat_reaction_lb": {
-            "Corner SW": -148.8,
-            "Corner SE": -163.2,
-            "Corner NE": -285.2,
-            "Corner NW": -278.0,
-            "Clerestory west": -203.3,
-            "Clerestory east": -186.0,
-            "North beam west": -469.3,
-            "North beam east": -452.4,
-            "West eave post": -279.5,
-            "East eave post": -281.4
+            "Corner SW": -144.0,
+            "Corner SE": -157.3,
+            "Corner NE": -278.0,
+            "Corner NW": -272.3,
+            "Clerestory west": -198.8,
+            "Clerestory east": -181.4,
+            "North beam west": -462.3,
+            "North beam east": -445.1,
+            "West eave post": -301.7,
+            "East eave post": -306.2
           },
           "seat_reactions_xyz_pynite_lb": {
             "Corner SW": [
-              -633.1706,
-              -148.763,
-              633.1754
+              -615.1848,
+              -144.0013,
+              615.1897
             ],
             "Corner SE": [
-              646.7822,
-              -163.159,
-              646.7856
+              622.2108,
+              -157.3019,
+              622.2144
             ],
             "Corner NE": [
-              488.1501,
-              -285.1655,
-              -488.1415
+              455.4685,
+              -277.9939,
+              -455.4602
             ],
             "Corner NW": [
-              -513.8362,
-              -278.0412,
-              -513.8292
+              -489.5316,
+              -272.265,
+              -489.5247
             ],
             "Clerestory west": [
-              -0.0091,
-              -203.3246,
-              1017.33
+              -0.0087,
+              -198.8269,
+              997.0478
             ],
             "Clerestory east": [
-              0.0135,
-              -186.0448,
-              947.4761
+              0.0125,
+              -181.403,
+              926.7148
             ],
             "North beam west": [
-              0.0027,
-              -469.2597,
-              -1075.7753
+              0.0031,
+              -462.3479,
+              -1046.0223
             ],
             "North beam east": [
-              0.0015,
-              -452.3633,
-              -1001.812
+              0.0005,
+              -445.0849,
+              -970.2958
             ],
             "West eave post": [
-              -861.2864,
-              -279.5328,
-              -77.5551
+              -961.4662,
+              -301.6852,
+              -93.6339
             ],
             "East eave post": [
-              873.3524,
-              -281.4251,
-              -87.6541
+              988.4959,
+              -306.1691,
+              -106.2299
             ]
           },
           "peak_node_deflection_in": 0.04,
-          "peak_purlin_midspan_deflection_in": 0.058,
-          "worst_purlin_span_over_midspan_deflection": 1426,
+          "peak_purlin_midspan_deflection_in": 0.02,
+          "worst_purlin_span_over_midspan_deflection": 4205,
           "limiting_by_role": {
             "top": {
               "member": "Cross E/top/31",
               "length_in": 16.65,
-              "compression_lb": 42,
+              "compression_lb": 41,
               "tension_lb": 0,
               "screen_ratio": 0.35,
               "axial_compression_ratio": 0.001,
@@ -2581,18 +2627,18 @@
             "bottom": {
               "member": "Cross W/bottom/13",
               "length_in": 197.0,
-              "compression_lb": 260,
+              "compression_lb": 259,
               "tension_lb": 0,
               "screen_ratio": 0.19,
               "axial_compression_ratio": 0.115,
-              "major_moment_lb_in": 405
+              "major_moment_lb_in": 403
             },
             "web": {
               "member": "Cross W/web/20",
               "length_in": 50.49,
               "compression_lb": 0,
-              "tension_lb": 1371,
-              "screen_ratio": 0.083,
+              "tension_lb": 1339,
+              "screen_ratio": 0.082,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 57
             },
@@ -2600,45 +2646,45 @@
               "member": "east end rafter/end_rafter/117",
               "length_in": 16.85,
               "compression_lb": 0,
-              "tension_lb": 868,
-              "screen_ratio": 0.107,
+              "tension_lb": 985,
+              "screen_ratio": 0.049,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 2428
+              "major_moment_lb_in": 2751
             },
             "seat": {
               "member": "east end rafter/seat/123",
               "length_in": 2.77,
               "compression_lb": 0,
-              "tension_lb": 282,
-              "screen_ratio": 0.129,
+              "tension_lb": 307,
+              "screen_ratio": 0.145,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 2419
+              "major_moment_lb_in": 2738
             },
             "ridge": {
               "member": "Center ridge/ridge/124",
               "length_in": 48.5,
               "compression_lb": 0,
-              "tension_lb": 449,
-              "screen_ratio": 0.088,
+              "tension_lb": 513,
+              "screen_ratio": 0.083,
               "axial_compression_ratio": 0.0,
-              "major_moment_lb_in": 407
+              "major_moment_lb_in": 368
             },
             "purlin": {
               "member": "Panel support/purlin/132",
               "length_in": 82.08,
               "compression_lb": 0,
-              "tension_lb": 275,
-              "screen_ratio": 0.12,
+              "tension_lb": 273,
+              "screen_ratio": 0.044,
               "axial_compression_ratio": 0.0,
               "major_moment_lb_in": 2141
             },
             "brace": {
               "member": "north plane/brace/201",
               "length_in": 99.9,
-              "compression_lb": 84,
+              "compression_lb": 83,
               "tension_lb": 0,
               "screen_ratio": 0.038,
-              "axial_compression_ratio": 0.02,
+              "axial_compression_ratio": 0.019,
               "major_moment_lb_in": 194
             }
           }
@@ -2648,24 +2694,24 @@
   },
   "receiving_frame_roof_only": {
     "W.top": {
-      "gravity_major_moment_kip_in": 1.21,
-      "gravity_major_elastic_stress_ksi": 1.02,
-      "service_vertical_movement_in": 0.029
+      "gravity_major_moment_kip_in": 1.2,
+      "gravity_major_elastic_stress_ksi": 1.0,
+      "service_vertical_movement_in": 0.028
     },
     "E.top": {
-      "gravity_major_moment_kip_in": 13.44,
-      "gravity_major_elastic_stress_ksi": 3.45,
-      "service_vertical_movement_in": 0.063
+      "gravity_major_moment_kip_in": 13.07,
+      "gravity_major_elastic_stress_ksi": 3.36,
+      "service_vertical_movement_in": 0.062
     },
     "CT.top": {
-      "gravity_major_moment_kip_in": 14.72,
-      "gravity_major_elastic_stress_ksi": 18.4,
-      "service_vertical_movement_in": 0.132
+      "gravity_major_moment_kip_in": 14.63,
+      "gravity_major_elastic_stress_ksi": 18.29,
+      "service_vertical_movement_in": 0.129
     },
     "R-W4": {
-      "gravity_major_moment_kip_in": 31.74,
-      "gravity_major_elastic_stress_ksi": 1.86,
-      "service_vertical_movement_in": 0.012
+      "gravity_major_moment_kip_in": 32.77,
+      "gravity_major_elastic_stress_ksi": 1.92,
+      "service_vertical_movement_in": 0.011
     }
   }
 }

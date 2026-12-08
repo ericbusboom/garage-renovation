@@ -19,8 +19,9 @@ OpenSCAD and three.js for category visibility, sections, and measurement. The
 experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html),
 the [roof joint trial](20261207.04-connection-load-paths/garage-3d.html),
 the [roof framing options](20261207.05-roof-framing/garage-3d.html),
-the [angle-iron hip roof](20261207.06-angle-iron-hip-roof/garage-3d.html), and
-the [roof panel supports](20261207.07-roof-panel-support/garage-3d.html).
+the [angle-iron hip roof](20261207.06-angle-iron-hip-roof/garage-3d.html),
+the [dense roof panel-support trial](20261207.07-roof-panel-support/garage-3d.html),
+and the [lighter decked angle-iron roof](20261207.08-decked-angle-roof/garage-3d.html).
 
 ## Revision workflow
 

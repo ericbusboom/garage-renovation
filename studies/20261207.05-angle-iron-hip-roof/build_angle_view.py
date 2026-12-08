@@ -46,8 +46,8 @@ def render(output, openscad, parts=PARTS, configuration=CONFIGURATION, model_val
             model.write_text('\n'.join(f'{k} = {json.dumps(v)};' for k, v in model_values.items())
                              + '\n' + model.read_text())
         meshes = []
-        for part in parts:
-            stl = work / f'{part.kind}.stl'
+        for index, part in enumerate(parts):
+            stl = work / f'{index}-{part.kind}.stl'
             export_stl(openscad, model, stl, part)
             meshes.append(dict(name=part.name, option=part.category, color=part.color,
                                stl=b64encode(stl.read_bytes()).decode('ascii')))

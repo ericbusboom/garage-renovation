@@ -30,6 +30,8 @@ CASE_FACTORS = {
 }
 # The frame and purlins are weighed by PyNite. Keep only the project cladding,
 # insulation, flashing and miscellaneous allowances as superimposed dead load.
+CLADDING_PSF = next(weight for label, weight in loads.DEAD_BUILDUP['upper_roof']
+                     if label.startswith('aluminium standing-seam'))
 SKIN_DEAD_PSF = sum(weight for label, weight in loads.DEAD_BUILDUP['upper_roof']
                     if label not in {'low hip cap framing', 'purlins and clips'})
 
@@ -74,16 +76,18 @@ def angle_profile(leg, thickness=0.1875):
 
 
 def tube_profile(width, depth, thickness):
-    tube = sections.hss_rect(width, depth, thickness)
-    return Profile(tube.A, tube.Iy, tube.Iz, tube.J, tube.Sy, tube.Sz, 46_000)
+    # The legacy section integrator's first dimension feeds PyNite's Iz.
+    # Vertical gravity bends about z, so put the installed depth there.
+    tube = sections.hss_rect(depth, width, thickness)
+    return Profile(tube.A, tube.Iy, tube.Iz, tube.J, tube.Iy/(width/2), tube.Iz/(depth/2), 46_000)
 
 
 def point(p):
     return tuple(round(float(v), 2) for v in p)
 
 
-def row_points(start, end):
-    return [point(row) for row in np.linspace(start, end, ROWS + 1)]
+def row_points(start, end, divisions):
+    return [point(row) for row in np.linspace(start, end, divisions + 1)]
 
 
 def area_xy(points):
@@ -101,15 +105,15 @@ def read_layout(openscad):
     return json.loads(next(line[6:] for line in output.splitlines() if line.startswith('ECHO: '))), frame
 
 
-def layout(data, end_rafter_stations=None):
+def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None):
     cap, cross, hips, bottom_z = data
     main = [Bar(name, role, point(a), point(b))
             for name, truss in zip(GROUPS, cross + hips) for role, a, b in truss]
     peaks = [point(truss[0][2]) for truss in cross]
     hip_lines = [np.array(truss[0][1:]) for truss in hips]
-    hip_rows = [row_points(*line) for line in hip_lines]
-    cross_south = [row_points(*truss[0][1:]) for truss in cross]
-    cross_north = [row_points(*reversed(truss[1][1:])) for truss in cross]
+    hip_rows = [row_points(*line, subdivisions) for line in hip_lines]
+    cross_south = [row_points(*truss[0][1:], subdivisions) for truss in cross]
+    cross_north = [row_points(*reversed(truss[1][1:]), subdivisions) for truss in cross]
 
     # Each bay is between downslope supports. The purlin rows are parallel to the eave.
     faces = {
@@ -123,7 +127,7 @@ def layout(data, end_rafter_stations=None):
         lines, _ = faces[side]
         heel = point((lines[0][0][0], station, lines[0][0][2]))
         peak = lines[0][-1]
-        lines.insert(1, row_points(heel, peak))
+        lines.insert(1, row_points(heel, peak, subdivisions))
         main.append(Bar(f'{side} end rafter', 'end_rafter', heel, peak))
         seat = point((*heel[:2], bottom_z))
         main.append(Bar(f'{side} end rafter', 'seat', seat, heel))
@@ -134,14 +138,16 @@ def layout(data, end_rafter_stations=None):
         scale = area_xy([cap[i] for i in outline]) / area_xy(
             [lines[0][0], lines[-1][0], lines[-1][-1], lines[0][-1]])
         for left, right in zip(lines, lines[1:]):
-            for row in range(ROWS):
+            for row in range(subdivisions):
                 a, b, c, d = left[row], right[row], right[row+1], left[row+1]
                 strip = scale * area_xy([a,b,c,d])
                 # At a triangular tip the peak is an actual nodal reaction point.
                 purlins[face, a, b] += strip / 2
                 purlins[face, d, c] += strip / 2
-                if c != d:
+                if c != d and deck_cells is None:
                     braces.append(Bar(f'{face} plane', 'brace', a, c))
+                elif c != d:
+                    deck_cells.append((a,b,c,d))
 
     supports = {}
     for i, line in enumerate(hip_rows):
@@ -182,10 +188,10 @@ def axial_mechanisms(bars, supports):
     return matrix.shape[1] - int(np.linalg.matrix_rank(matrix, tol=0.001))
 
 
-def build_loads(model, names, purlins, bar_names, suction):
+def build_loads(model, names, purlins, bar_names, suction, deck_dead_psf):
     totals = defaultdict(float)
     for (face, a, b), area in purlins.items():
-        pressures = {'D': -SKIN_DEAD_PSF, 'Lr': -loads.ROOF_LIVE, 'all': suction}
+        pressures = {'D': -(SKIN_DEAD_PSF + deck_dead_psf), 'Lr': -loads.ROOF_LIVE, 'all': suction}
         pressures.update({side: suction if face == side else suction / 2
                           for side in ('west', 'east', 'south', 'north')})
         key = tuple(sorted((a,b)))
@@ -203,7 +209,8 @@ def build_loads(model, names, purlins, bar_names, suction):
     return totals, steel_weight
 
 
-def solve(main, purlins, braces, supports, suction, chord_leg, web_leg):
+def solve(main, purlins, braces, supports, suction, chord_leg, web_leg, *,
+          profiles=None, deck_cells=(), deck_shear=0, deck_dead_psf=0):
     points = {p for _, a, b in purlins for p in (a,b)}
     points.update(p for bar in main for p in (bar.start, bar.end))
     segments = list(split_members(main, points))
@@ -216,6 +223,7 @@ def solve(main, purlins, braces, supports, suction, chord_leg, web_leg):
         'purlin': tube_profile(2, 4, 0.125), 'brace': tube_profile(1.5, 1.5, 0.125),
         'end_rafter': tube_profile(2, 4, 0.1875), 'seat': tube_profile(2, 2, 0.125),
     }
+    profile_of.update(profiles or {})
     model = FEModel3D()
     model.add_material('Steel', E, G, 0.3, STEEL_WEIGHT)
     for role, profile in profile_of.items():
@@ -237,14 +245,52 @@ def solve(main, purlins, braces, supports, suction, chord_leg, web_leg):
         # The lower chord has no intermediate lateral bridging in this trial.
         buckling_span = parent_span if bar.role == 'bottom' else length
         schedule[name] = (bar, buckling_span)
-    totals, steel_weight = build_loads(model, names, purlins, bar_names, suction)
+    if deck_shear:
+        # Equivalent membrane stiffness, varied independently of the deck dead load.
+        # The thin shell has negligible bending stiffness relative to the purlins.
+        thickness = 0.03
+        shear_modulus = deck_shear / thickness
+        model.add_material('Deck membrane', 2.6 * shear_modulus, shear_modulus, 0.3, 0)
+        for i, cell in enumerate(deck_cells):
+            model.add_quad(f'Deck {i}', *(names[p] for p in cell), thickness, 'Deck membrane')
+    totals, steel_weight = build_loads(model, names, purlins, bar_names, suction, deck_dead_psf)
     for name, factors in CASE_FACTORS.items():
         model.add_load_combo(name, factors)
     model.analyze_linear(check_stability=True)
     cases = results(model, names, schedule, supports, totals, profile_of)
+    purlin_checks = []
+    for member, (bar, _) in schedule.items():
+        if bar.role != 'purlin':
+            continue
+        m = model.members[member]
+        span = m.L()
+        length = np.linalg.norm(np.subtract(bar.end, bar.start))
+        key = tuple(sorted((bar.start, bar.end)))
+        area = sum(v for (_, a, b), v in purlins.items() if tuple(sorted((a,b))) == key)
+        line_load = area * (SKIN_DEAD_PSF + deck_dead_psf + loads.ROOF_LIVE) / length
+        line_load += m.section.A * STEEL_WEIGHT
+        estimate = 5 * line_load * span**4 / (384 * E * m.section.Iz)
+        prediction = abs(m.rel_deflection('dy', span/2, 'service'))
+        if not np.isclose(estimate, prediction, rtol=0.001, atol=0.0001):
+            raise ValueError(f'{member} failed the simple-beam deflection check')
+        purlin_checks.append(dict(member=member, span_in=round(span, 2),
+                                  tributary_area_sf=round(area, 3),
+                                  cladding_lb=round(area * CLADDING_PSF, 2),
+                                  other_roof_dead_lb=round(area * (SKIN_DEAD_PSF + deck_dead_psf - CLADDING_PSF), 2),
+                                  member_self_weight_lb=round(length * m.section.A * STEEL_WEIGHT, 2),
+                                  roof_live_lb=round(area * loads.ROOF_LIVE, 2),
+                                  service_load_lb_per_ft=round(line_load*12, 2),
+                                  strong_inertia_in4=round(m.section.Iz, 4),
+                                  cladding_only_midspan_in=round(float(estimate * area * CLADDING_PSF /
+                                                                       (length * line_load)), 4),
+                                  calculated_midspan_in=round(float(estimate), 4),
+                                  pynite_midspan_in=round(prediction, 4)))
+    governing_purlin = max(purlin_checks, key=lambda row: row['calculated_midspan_in'])
     max_span = max(model.members[name].L() for name, (bar, _) in schedule.items() if bar.role == 'purlin')
     return dict(max_panel_support_span_in=round(max_span, 2),
+                panel_support_piece_count=len(purlin_bars),
                 steel_weight_lb=round(steel_weight, 1), total_dead_weight_lb=round(-totals['D'], 1),
+                purlin_hand_check=governing_purlin,
                 cases=cases)
 
 
@@ -369,7 +415,8 @@ def main():
     data = dict(
         projected_area_sf=round(footing_area, 2), slope_in_12=round(12 * rise / half_run, 3),
         purlin_spacing_on_slope_in=round(np.linalg.norm(np.subtract(station[2], station[1])) / ROWS, 2),
-        cladding_and_misc_dead_psf=SKIN_DEAD_PSF, roof_live_psf=loads.ROOF_LIVE,
+        cladding_dead_psf=CLADDING_PSF, cladding_and_misc_dead_psf=SKIN_DEAD_PSF,
+        roof_live_psf=loads.ROOF_LIVE,
         suction_psf=float(suction), bare_axial_mechanisms=axial_mechanisms(bare, supports),
         end_rafter_post_stations_in=stations,
         sections={'baseline_chord': 'L2×2×3/16', 'baseline_web': 'L1½×1½×3/16',

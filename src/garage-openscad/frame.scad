@@ -16,6 +16,14 @@ module section_profile(family, width, depth, flange, web) {
         polygon([[-w,-d], [w,-d], [w,-d+flange], [t,-d+flange],
                  [t,d-flange], [w,d-flange], [w,d], [-w,d],
                  [-w,d-flange], [-t,d-flange], [-t,-d+flange], [-w,-d+flange]]);
+    } else if (family == "channel") {
+        w = width / 2;
+        d = depth / 2;
+        t = flange;
+        lip = web;
+        polygon([[-w,-d], [w,-d], [w,-d+lip], [w-t,-d+lip],
+                 [w-t,-d+t], [-w+t,-d+t], [-w+t,d-t], [w-t,d-t],
+                 [w-t,d-lip], [w,d-lip], [w,d], [-w,d]]);
     } else if (family == "tee") {
         translate([0, (width - flange) / 2]) square([depth, flange], center=true);
         translate([0, -flange / 2]) square([2 * flange, width - flange], center=true);
