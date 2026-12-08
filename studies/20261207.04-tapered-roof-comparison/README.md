@@ -1,5 +1,7 @@
 # Upper roof cap · tapered rafters versus hip trusses
 
+[Open the interactive 3D roof framing options](../../viz/20261207.05-roof-framing/garage-3d.html). The default view shows all seven tapered rafters. **Side profile** makes the depth change easy to see. **Hip trusses** switches to the four-hip system.
+
 ![Side-by-side roof plans and member profiles](roof-options.svg)
 
 Both trials keep the accepted cap outline. The bearing lines are 197 in. apart north–south. The hip cap rises 18 in. to a short east–west ridge. The solar slope and the east lean-to are outside this comparison.
@@ -33,3 +35,5 @@ The tapered system is the lighter primary-member trial. The hip system produces 
 ## Reproduce
 
 From the repository root, use the garage Python environment and run `python studies/20261207.04-tapered-roof-comparison/compare.py` and then `python studies/20261207.04-tapered-roof-comparison/draw.py`. [Calculation results](comparison.json).
+
+Build the roof-only OpenSCAD assembly and standalone three.js viewer with `python studies/20261207.04-tapered-roof-comparison/build_roof_view.py /tmp/garage-roof-3d`.
