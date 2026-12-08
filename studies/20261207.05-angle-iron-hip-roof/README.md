@@ -190,3 +190,20 @@ python studies/20261207.05-angle-iron-hip-roof/check_deck.py
 python studies/20261207.05-angle-iron-hip-roof/build_panel_view.py --decked \
   viz/20261207.08-decked-angle-roof/garage-3d.html
 ```
+
+### Lower ridge tie
+
+The decked viewer adds a purple L2×2×3/16 trial member 48.5 in. long,
+directly below and parallel to the center ridge. It joins the centers of
+the two transverse truss bottom chords at the shared hip junctions. The
+PyNite trial releases bending at both ends of the tie.
+
+| Effective deck stiffness | Peak preliminary ratio before and after | Lower tie gravity compression |
+|---|---:|---:|
+| 5 kip/in | 1.279 → 1.287 | 243 lb |
+| 20 kip/in | 0.888 → 0.892 | 109 lb |
+
+The governing hip top chord and the conclusion at each assumed deck
+stiffness are the same. The tie's gussets and its effect on out-of-plane
+stability remain outside the screening model.
+[Lower tie sensitivity results](ridge-tie-screen.json)

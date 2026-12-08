@@ -17,6 +17,7 @@ east_peak = cap[5] - skin_gap;
 
 function lower(p) = [p.x, p.y, bottom_z];
 function interpolate(a, b, t) = a + (b-a)*t;
+lower_ridge = [lower(west_peak),lower(east_peak)];
 
 // The support lines are inset from the cap eaves by the same distance on all sides.
 inset = west-cap[0].x;
@@ -86,6 +87,7 @@ scale(25.4) {
     if (part == "cross-trusses") draw_trusses(cross_trusses);
     if (part == "hip-trusses") draw_trusses(hip_trusses);
     if (part == "ridge") angle(west_peak,east_peak,ridge_leg);
+    if (part == "ridge-tie") angle(lower_ridge[0],lower_ridge[1],chord_leg);
     if (part == "panel-supports" || part == "plane-braces")
         if (len(secondary_members))
             for (i = [0:len(secondary_members)-1]) {
@@ -112,4 +114,4 @@ scale(25.4) {
 }
 
 if (part == "layout")
-    echo([cap, cross_trusses, hip_trusses, bottom_z]);
+    echo([cap, cross_trusses, hip_trusses, bottom_z, lower_ridge]);

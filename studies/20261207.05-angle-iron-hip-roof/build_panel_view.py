@@ -9,6 +9,7 @@ from check_deck import SUBDIVISIONS
 
 SUPPORTS = Part('Purlins and end rafters', 'trusses', 'panel-supports', '#3c7371')
 BRACES = Part('Roof-plane bracing', 'bracing', 'plane-braces', '#986a2d')
+RIDGE_TIE = Part('Lower ridge tie', 'trusses', 'ridge-tie', PARTS[2].color)
 
 
 def main():
@@ -42,8 +43,10 @@ def main():
     )
     if args.decked:
         configuration.update(title='Decked angle-iron roof',
-                             description='One intermediate row of light steel channels per face. '
-                                         'The ghosted roof shows the envelope of the structural deck and metal covering.')
+                             description='A lower ridge tie connects the two transverse trusses beneath the center ridge. '
+                                         'Each roof face has one intermediate channel row.',
+                             legend=[dict(name=p.name, color=p.color)
+                                     for p in (*PARTS[:3], RIDGE_TIE, PARTS[3], SUPPORTS)])
     parts = PARTS
     if args.decked:
         # Export each angle as a closed solid. Combining coincident L-shaped
@@ -52,7 +55,7 @@ def main():
                             for part, trusses in zip(PARTS[:2], raw[1:3])
                             for i, members_in_truss in enumerate(trusses)
                             for j in range(len(members_in_truss)))
-        parts = (*angle_parts, *PARTS[2:])
+        parts = (*angle_parts, *PARTS[2:], RIDGE_TIE)
         extra_parts = tuple(Part(SUPPORTS.name, SUPPORTS.category, SUPPORTS.kind, SUPPORTS.color, piece=str(i))
                             for i in range(len(members)))
     render(args.output, args.openscad, (*parts, *extra_parts), configuration,

@@ -1,0 +1,172 @@
+{
+  "section": "L2\u00d72\u00d73/16",
+  "centerline_endpoints_in": [
+    [
+      64.5,
+      169.5,
+      240.25
+    ],
+    [
+      113.0,
+      169.5,
+      240.25
+    ]
+  ],
+  "length_in": 48.5,
+  "deck_stiffness_sensitivity": {
+    "5 kip/in": {
+      "without_tie": {
+        "screen_ratio": 1.279,
+        "case": "gravity",
+        "member": "Hip SW/top/27"
+      },
+      "with_tie": {
+        "screen_ratio": 1.287,
+        "case": "gravity",
+        "member": "Hip SW/top/27"
+      },
+      "tie_by_case": {
+        "gravity": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 243,
+          "tension_lb": 0,
+          "screen_ratio": 0.054,
+          "axial_compression_ratio": 0.023,
+          "major_moment_lb_in": 72
+        },
+        "service": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 177,
+          "tension_lb": 0,
+          "screen_ratio": 0.043,
+          "axial_compression_ratio": 0.017,
+          "major_moment_lb_in": 60
+        },
+        "uplift all": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 0,
+          "tension_lb": 4,
+          "screen_ratio": 0.023,
+          "axial_compression_ratio": 0.0,
+          "major_moment_lb_in": 54
+        },
+        "uplift west": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 8,
+          "tension_lb": 0,
+          "screen_ratio": 0.024,
+          "axial_compression_ratio": 0.001,
+          "major_moment_lb_in": 54
+        },
+        "uplift east": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 8,
+          "tension_lb": 0,
+          "screen_ratio": 0.024,
+          "axial_compression_ratio": 0.001,
+          "major_moment_lb_in": 54
+        },
+        "uplift south": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 56,
+          "tension_lb": 0,
+          "screen_ratio": 0.028,
+          "axial_compression_ratio": 0.005,
+          "major_moment_lb_in": 54
+        },
+        "uplift north": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 55,
+          "tension_lb": 0,
+          "screen_ratio": 0.028,
+          "axial_compression_ratio": 0.005,
+          "major_moment_lb_in": 54
+        }
+      }
+    },
+    "20 kip/in": {
+      "without_tie": {
+        "screen_ratio": 0.888,
+        "case": "gravity",
+        "member": "Hip SW/top/27"
+      },
+      "with_tie": {
+        "screen_ratio": 0.892,
+        "case": "gravity",
+        "member": "Hip SW/top/27"
+      },
+      "tie_by_case": {
+        "gravity": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 109,
+          "tension_lb": 0,
+          "screen_ratio": 0.041,
+          "axial_compression_ratio": 0.011,
+          "major_moment_lb_in": 72
+        },
+        "service": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 89,
+          "tension_lb": 0,
+          "screen_ratio": 0.034,
+          "axial_compression_ratio": 0.009,
+          "major_moment_lb_in": 60
+        },
+        "uplift all": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 63,
+          "tension_lb": 0,
+          "screen_ratio": 0.029,
+          "axial_compression_ratio": 0.006,
+          "major_moment_lb_in": 54
+        },
+        "uplift west": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 43,
+          "tension_lb": 0,
+          "screen_ratio": 0.027,
+          "axial_compression_ratio": 0.004,
+          "major_moment_lb_in": 54
+        },
+        "uplift east": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 43,
+          "tension_lb": 0,
+          "screen_ratio": 0.027,
+          "axial_compression_ratio": 0.004,
+          "major_moment_lb_in": 54
+        },
+        "uplift south": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 91,
+          "tension_lb": 0,
+          "screen_ratio": 0.032,
+          "axial_compression_ratio": 0.009,
+          "major_moment_lb_in": 54
+        },
+        "uplift north": {
+          "member": "Lower ridge tie/ridge_tie/85",
+          "length_in": 48.5,
+          "compression_lb": 90,
+          "tension_lb": 0,
+          "screen_ratio": 0.032,
+          "axial_compression_ratio": 0.009,
+          "major_moment_lb_in": 54
+        }
+      }
+    }
+  }
+}

@@ -105,8 +105,8 @@ def read_layout(openscad):
     return json.loads(next(line[6:] for line in output.splitlines() if line.startswith('ECHO: '))), frame
 
 
-def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None):
-    cap, cross, hips, bottom_z = data
+def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None, *, ridge_tie=False):
+    cap, cross, hips, bottom_z, lower_ridge = data
     main = [Bar(name, role, point(a), point(b))
             for name, truss in zip(GROUPS, cross + hips) for role, a, b in truss]
     peaks = [point(truss[0][2]) for truss in cross]
@@ -155,7 +155,10 @@ def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None):
     for side, rows in (('Clerestory', cross_south), ('North beam', cross_north)):
         for direction, line in zip(('west', 'east'), rows):
             supports[f'{side} {direction}'] = point((*line[0][:2], bottom_z))
-    return main + [Bar('Center ridge', 'ridge', *peaks)], purlins, braces, supports | end_seats
+    main.append(Bar('Center ridge', 'ridge', *peaks))
+    if ridge_tie:
+        main.append(Bar('Lower ridge tie', 'ridge_tie', *map(point, lower_ridge)))
+    return main, purlins, braces, supports | end_seats
 
 
 def split_members(bars, points):
@@ -220,6 +223,7 @@ def solve(main, purlins, braces, supports, suction, chord_leg, web_leg, *,
     profile_of = {
         'top': angle_profile(chord_leg), 'bottom': angle_profile(chord_leg),
         'ridge': angle_profile(chord_leg), 'web': angle_profile(web_leg),
+        'ridge_tie': angle_profile(chord_leg),
         'purlin': tube_profile(2, 4, 0.125), 'brace': tube_profile(1.5, 1.5, 0.125),
         'end_rafter': tube_profile(2, 4, 0.1875), 'seat': tube_profile(2, 2, 0.125),
     }
@@ -238,7 +242,7 @@ def solve(main, purlins, braces, supports, suction, chord_leg, web_leg, *,
     for index, (bar, parent_span) in enumerate(segments + [(bar, None) for bar in purlin_bars + braces]):
         name = f'{bar.group}/{bar.role}/{index}'
         model.add_member(name, names[bar.start], names[bar.end], 'Steel', bar.role)
-        if bar.role in {'web', 'purlin', 'brace'}:
+        if bar.role in {'web', 'purlin', 'brace', 'ridge_tie'}:
             model.def_releases(name, Ryi=True, Rzi=True, Rxj=True, Ryj=True, Rzj=True)
         bar_names[tuple(sorted((bar.start, bar.end)))] = name
         length = model.members[name].L()
