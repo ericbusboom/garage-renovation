@@ -2,6 +2,8 @@
 
 ![Roof plan and tapered hip truss section](hip-roof-concept.svg)
 
+The follow-up [tapered roof comparison](../20261207.04-tapered-roof-comparison/README.md) adds trial member sizes and full-frame gravity routing.
+
 ## Two roof systems worth comparing
 
 | Concept | Primary load path | What to check first |

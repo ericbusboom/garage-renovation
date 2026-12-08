@@ -1,0 +1,393 @@
+{
+  "tapered_rafters": {
+    "typical": {
+      "span_in": 197.0,
+      "tributary_area_sf": 63.91898148148152,
+      "depth_in": [
+        4,
+        10
+      ],
+      "weight_lb": 63.194191261574076,
+      "max_elastic_bending_ksi": 18.64855630479063,
+      "max_average_web_shear_ksi": 4.727163786008233,
+      "midspan_service_deflection_in": 0.4922838098298864,
+      "l_over": 400.1756630348565,
+      "reaction_lb": 1329.5148148148155,
+      "profile": {
+        "flange_width": 2.5,
+        "flange_t": 0.125,
+        "web_t": 0.075
+      }
+    },
+    "equal_depth_reference": {
+      "span_in": 197.0,
+      "tributary_area_sf": 63.91898148148152,
+      "depth_in": [
+        10,
+        10
+      ],
+      "weight_lb": 75.76320167824073,
+      "max_elastic_bending_ksi": 15.567533005773665,
+      "max_average_web_shear_ksi": 1.8181399176954745,
+      "midspan_service_deflection_in": 0.2921310454622217,
+      "l_over": 674.3548933263787,
+      "reaction_lb": 1329.5148148148155,
+      "profile": {
+        "flange_width": 2.5,
+        "flange_t": 0.125,
+        "web_t": 0.075
+      }
+    },
+    "beam_count": 7,
+    "primary_lb": 442.4,
+    "flat_reference_primary_lb": 530.3
+  },
+  "hip_trusses": [
+    {
+      "primary_size": "HSS2X2X1/8",
+      "primary_lb": 1114.1,
+      "worst": [
+        {
+          "bar": "SE\u2013RE+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -6394.8,
+          "utilisation": 1.163366033615797,
+          "weight_lb": 33.73885907006752
+        },
+        {
+          "bar": "NE\u2013RE+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -6394.8,
+          "utilisation": 1.163366033615797,
+          "weight_lb": 33.73885907006752
+        },
+        {
+          "bar": "SW\u2013RW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -6357.7,
+          "utilisation": 1.1566166622754663,
+          "weight_lb": 33.73885907006752
+        },
+        {
+          "bar": "NW\u2013RW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -6357.7,
+          "utilisation": 1.1566166622754663,
+          "weight_lb": 33.73885907006752
+        },
+        {
+          "bar": "RW+\u2013SW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -3125.4,
+          "utilisation": 0.5594757557926341,
+          "weight_lb": 33.46751890553323
+        },
+        {
+          "bar": "NW+\u2013RW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -3015.9,
+          "utilisation": 0.5398742343044106,
+          "weight_lb": 33.46751890553323
+        }
+      ],
+      "corner_reactions_lb": {
+        "SW": [
+          -0.0,
+          -0.0,
+          4119.9
+        ],
+        "SE": [
+          0.0,
+          0.0,
+          3857.2
+        ],
+        "NE": [
+          0.0,
+          -0.0,
+          4119.9
+        ],
+        "NW": [
+          0.0,
+          -0.0,
+          3857.2
+        ]
+      }
+    },
+    {
+      "primary_size": "HSS2-1/2X2-1/2X1/8",
+      "primary_lb": 1225.2,
+      "worst": [
+        {
+          "bar": "SE\u2013RE+",
+          "section": "HSS2-1/2X2-1/2X1/8",
+          "axial_lb": -6525.7,
+          "utilisation": 0.5779966003159638,
+          "weight_lb": 43.06486630241803
+        },
+        {
+          "bar": "NE\u2013RE+",
+          "section": "HSS2-1/2X2-1/2X1/8",
+          "axial_lb": -6525.7,
+          "utilisation": 0.5779966003159638,
+          "weight_lb": 43.06486630241803
+        },
+        {
+          "bar": "SW\u2013RW+",
+          "section": "HSS2-1/2X2-1/2X1/8",
+          "axial_lb": -6486.7,
+          "utilisation": 0.5745422785708142,
+          "weight_lb": 43.06486630241803
+        },
+        {
+          "bar": "NW\u2013RW+",
+          "section": "HSS2-1/2X2-1/2X1/8",
+          "axial_lb": -6486.7,
+          "utilisation": 0.5745422785708142,
+          "weight_lb": 43.06486630241803
+        },
+        {
+          "bar": "RE+\u2013RW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -12966.7,
+          "utilisation": 0.46114144511684835,
+          "weight_lb": 11.56925961038577
+        },
+        {
+          "bar": "RW+\u2013SW+",
+          "section": "HSS2-1/2X2-1/2X1/8",
+          "axial_lb": -2943.5,
+          "utilisation": 0.25653608935058064,
+          "weight_lb": 42.71852299887366
+        }
+      ],
+      "corner_reactions_lb": {
+        "SW": [
+          -0.0,
+          0.0,
+          4119.9
+        ],
+        "SE": [
+          -0.0,
+          0.0,
+          3857.2
+        ],
+        "NE": [
+          -0.0,
+          0.0,
+          4119.9
+        ],
+        "NW": [
+          -0.0,
+          0.0,
+          3857.2
+        ]
+      }
+    },
+    {
+      "primary_size": "HSS3X3X1/8",
+      "primary_lb": 1336.2,
+      "worst": [
+        {
+          "bar": "RE+\u2013RW+",
+          "section": "HSS2X2X1/8",
+          "axial_lb": -12892.6,
+          "utilisation": 0.45850618856867814,
+          "weight_lb": 11.56925961038577
+        },
+        {
+          "bar": "SE\u2013RE+",
+          "section": "HSS3X3X1/8",
+          "axial_lb": -6639.6,
+          "utilisation": 0.32928255619718555,
+          "weight_lb": 52.390873534768254
+        },
+        {
+          "bar": "NE\u2013RE+",
+          "section": "HSS3X3X1/8",
+          "axial_lb": -6639.6,
+          "utilisation": 0.32928255619718555,
+          "weight_lb": 52.390873534768254
+        },
+        {
+          "bar": "SW\u2013RW+",
+          "section": "HSS3X3X1/8",
+          "axial_lb": -6599.7,
+          "utilisation": 0.32730376621100143,
+          "weight_lb": 52.390873534768254
+        },
+        {
+          "bar": "NW\u2013RW+",
+          "section": "HSS3X3X1/8",
+          "axial_lb": -6599.7,
+          "utilisation": 0.32730376621100143,
+          "weight_lb": 52.390873534768254
+        },
+        {
+          "bar": "RW+\u2013SW+",
+          "section": "HSS3X3X1/8",
+          "axial_lb": -2782.1,
+          "utilisation": 0.13576436569593583,
+          "weight_lb": 51.96952709221381
+        }
+      ],
+      "corner_reactions_lb": {
+        "SW": [
+          0.0,
+          0.0,
+          4119.9
+        ],
+        "SE": [
+          0.0,
+          -0.0,
+          3857.2
+        ],
+        "NE": [
+          -0.0,
+          -0.0,
+          4119.9
+        ],
+        "NW": [
+          -0.0,
+          0.0,
+          3857.2
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "case": "accepted",
+      "cap_bearing_shares": {},
+      "max_dcr": 0.8964416394814622,
+      "governing": "E.top",
+      "drift": 414.0,
+      "passes": true,
+      "equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36605.1,
+          "reaction_lb": 36605.1,
+          "residual_lb": 0.002,
+          "relative": 4e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -104739.3,
+          "reaction_lb": 104739.3,
+          "residual_lb": 0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -93503.2,
+          "reaction_lb": 93503.2,
+          "residual_lb": -0.002,
+          "relative": 3e-08
+        }
+      },
+      "tracked": {
+        "W3": 0.7579132803234732,
+        "E.top": 0.8964416394814622,
+        "CT.top": 0.46626136968168386,
+        "R-W4": 0.1865118142999318,
+        "W2": 0.4432507101561397,
+        "E.clerestory": 0.38831938609772304,
+        "BWI": 0.8401926922763462
+      },
+      "deflection": []
+    },
+    {
+      "case": "tapered-rafter-bearing-lines",
+      "cap_bearing_shares": {
+        "@-34,71,225.25": 0.041666666666666664,
+        "@-34,268,225.25": 0.041666666666666664,
+        "@6.91667,71,225.25": 0.08333333333333333,
+        "@6.91667,268,225.25": 0.08333333333333333,
+        "@47.8333,71,225.25": 0.08333333333333331,
+        "@47.8333,268,225.25": 0.08333333333333331,
+        "@88.75,71,225.25": 0.08333333333333334,
+        "@88.75,268,225.25": 0.08333333333333334,
+        "@129.667,71,225.25": 0.08333333333333334,
+        "@129.667,268,225.25": 0.08333333333333334,
+        "@170.583,71,225.25": 0.08333333333333337,
+        "@170.583,268,225.25": 0.08333333333333337,
+        "@211.5,71,225.25": 0.04166666666666663,
+        "@211.5,268,225.25": 0.04166666666666663
+      },
+      "max_dcr": 0.875496220257223,
+      "governing": "E.top",
+      "drift": 418.0,
+      "passes": true,
+      "equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36605.1,
+          "reaction_lb": 36605.1,
+          "residual_lb": 0.001,
+          "relative": 4e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -104739.3,
+          "reaction_lb": 104739.3,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -93503.2,
+          "reaction_lb": 93503.2,
+          "residual_lb": -0.003,
+          "relative": 4e-08
+        }
+      },
+      "tracked": {
+        "W3": 0.7150673798949544,
+        "E.top": 0.875496220257223,
+        "CT.top": 0.6744279666832573,
+        "R-W4": 0.20177849855753097,
+        "W2": 0.5063189866018943,
+        "E.clerestory": 0.38589647302736246,
+        "BWI": 0.851480870486807
+      },
+      "deflection": []
+    },
+    {
+      "case": "hip-truss-corners",
+      "cap_bearing_shares": {
+        "W2.top": 0.25823294179589074,
+        "@211.5,71,228.75": 0.24176705820410926,
+        "N2.top": 0.25823294179589074,
+        "W4.top": 0.24176705820410926
+      },
+      "max_dcr": 0.8697673490215583,
+      "governing": "E.top",
+      "drift": 416.0,
+      "passes": true,
+      "equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36605.1,
+          "reaction_lb": 36605.1,
+          "residual_lb": 0.001,
+          "relative": 3e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -104739.3,
+          "reaction_lb": 104739.3,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -93503.2,
+          "reaction_lb": 93503.2,
+          "residual_lb": -0.005,
+          "relative": 5e-08
+        }
+      },
+      "tracked": {
+        "W3": 0.7137043393483518,
+        "E.top": 0.8697673490215583,
+        "CT.top": 0.25069938940507847,
+        "R-W4": 0.18604378694990417,
+        "W2": 0.4629084263589624,
+        "E.clerestory": 0.41343972420184416,
+        "BWI": 0.8466175652148796
+      },
+      "deflection": []
+    }
+  ]
+}

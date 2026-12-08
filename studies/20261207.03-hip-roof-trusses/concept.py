@@ -64,14 +64,15 @@ def roof_bars():
     ] + [(corner, ridge + '+') for corner, ridge in HIP_PAIRS]
 
 
-def solve(nodes, bars, area, lock_corners):
+def solve(nodes, bars, area, lock_corners, member_areas=None):
     ids = {name: i for i, name in enumerate(nodes)}
     stiffness = np.zeros((len(nodes) * 3, len(nodes) * 3))
     loads_nodal = np.zeros(len(nodes) * 3)
     vectors = []
     # Common illustrative EA avoids assigning buildable sections to the unverified bars.
-    ea = 29_000_000  # lb, equivalent to 1 in² per member at 29,000 ksi
-    for a, b in bars:
+    modulus = 29_000_000  # psi
+    for index, (a, b) in enumerate(bars):
+        ea = modulus * (member_areas[index] if member_areas is not None else 1)
         delta = nodes[b] - nodes[a]
         length = np.linalg.norm(delta)
         direction = delta / length
