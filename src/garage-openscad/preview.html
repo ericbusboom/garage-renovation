@@ -68,6 +68,18 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 .legend-ticks { display: flex; justify-content: space-between; font: 11px var(--f-mono); }
 .legend-key { display: flex; flex-wrap: wrap; gap: 3px 9px; margin: 6px 0 0; padding: 0; list-style: none; }
 .legend-key .sw { display: inline-block; width: 9px; height: 9px; margin-right: 3px; }
+.joint-info { border-top: 1px solid var(--line); padding-top: 8px; }
+.joint-info h2 { margin: 0 0 5px; font: 600 15px var(--f-display); }
+.joint-list { display: grid; gap: 4px; margin-bottom: 8px; }
+.joint-list button { text-align: left; }
+.joint-list small { display: block; color: var(--muted); margin-left: 23px; }
+.joint-number { display: inline-grid; place-items: center; border-radius: 50%; width: 18px; height: 18px;
+  background: #155e82; color: white; margin-right: 5px; font: 600 11px var(--f-mono); }
+.comparison { border-collapse: collapse; width: 100%; font-size: 12px; }
+.comparison caption { text-align: left; color: var(--muted); }
+.comparison th, .comparison td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: right; }
+.comparison th:first-child { text-align: left; }
+.comparison td { font-family: var(--f-mono); }
 
 .group { display: flex; flex-direction: column; gap: 2px; }
 .ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
@@ -110,6 +122,11 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 
 .views { position: absolute; top: 12px; right: max(12px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: calc(100% - 24px); }
 .views .btn { background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(4px); }
+.joint-markers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.joint-marker { position: absolute; display: inline-flex; align-items: center; white-space: nowrap;
+  transform: translate(-10px,-50%); color: var(--ink); background: var(--panel); border: 1px solid #155e82;
+  border-radius: 18px; padding: 3px 8px 3px 3px; font-size: 12px; box-shadow: 0 1px 4px #17242d35; }
+.joint-marker .joint-number { margin-right: 4px; }
 .readout {
   position: absolute; left: 12px; bottom: 12px; max-width: min(420px, calc(100% - 24px));
   background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(4px);
@@ -145,6 +162,15 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       <p class="sub" id="sub"></p>
       <div class="dims" id="dims"></div>
     </header>
+    <section class="joint-info" id="joint-info" hidden>
+      <h2>Changed joints</h2>
+      <div class="joint-list" id="joint-list"></div>
+      <table class="comparison">
+        <caption>Peak demand / capacity</caption>
+        <thead><tr><th scope="col">Member</th><th scope="col">Accepted</th><th scope="col">Trial</th></tr></thead>
+        <tbody id="trial-comparison"></tbody>
+      </table>
+    </section>
 
     <div class="shortcuts">
       <div class="ctl">
@@ -213,6 +239,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       <button class="btn" data-view="east">East</button>
       <button class="btn" data-view="north">North</button>
     </div>
+    <div class="joint-markers" id="joint-markers" aria-hidden="true"></div>
     <div class="readout" id="readout" aria-live="polite"><span class="hint">Drag to orbit, right-drag or two fingers to pan, scroll to zoom. Click a part to see its name and the point's coordinates.</span></div>
   </main>
 </div>
@@ -336,6 +363,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       pendingDraw = 0;
       controls.update();
       renderer.render(scene, camera);
+      positionJointMarkers();
     });
   }
   const camera = new THREE.PerspectiveCamera(32, 1, 10, 150000);
@@ -469,6 +497,52 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 
   // ---------- panel ----------
   const $ = id => document.getElementById(id);
+  const frameItem = ITEMS.find(it => it.id === 'frame');
+  const jointMarkers = (VIEW.joints ?? []).map((joint, index) => {
+    const marker = document.createElement('span');
+    marker.className = 'joint-marker';
+    const button = document.createElement('button');
+    button.className = 'btn';
+    button.type = 'button';
+    const number = document.createElement('span');
+    number.className = 'joint-number';
+    number.textContent = index + 1;
+    marker.append(number, joint.label);
+    const release = document.createElement('small');
+    release.textContent = joint.release;
+    button.append(number.cloneNode(true), joint.label, release);
+    const point = new THREE.Vector3(...joint.point);
+    button.addEventListener('click', () => {
+      const direction = new THREE.Vector3(...joint.direction).normalize();
+      controls.target.copy(point);
+      camera.position.copy(point).addScaledVector(direction, SIZE.length() * .5 / Math.min(1, camera.aspect));
+      controls.update(); queueDraw();
+    });
+    $('joint-list').append(button);
+    $('joint-markers').append(marker);
+    return {marker, point};
+  });
+  $('joint-info').hidden = !jointMarkers.length;
+  for (const change of VIEW.comparison ?? []) {
+    const row = $('trial-comparison').insertRow();
+    const name = document.createElement('th');
+    name.scope = 'row'; name.textContent = change.member;
+    row.append(name);
+    for (const value of [change.before, change.after]) {
+      row.insertCell().textContent = `${(100 * value).toFixed(1)}%`;
+    }
+  }
+
+  function positionJointMarkers() {
+    for (const {marker, point} of jointMarkers) {
+      const projected = point.clone().project(camera);
+      marker.hidden = !frameItem.group.visible || projected.z < -1 || projected.z > 1 ||
+        Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1 ||
+        (renderer.localClippingEnabled && clipPlane.distanceToPoint(point) < 0);
+      marker.style.left = `${(projected.x + 1) * 50}%`;
+      marker.style.top = `${(1 - projected.y) * 50}%`;
+    }
+  }
   const presetButtons = Array.from(document.querySelectorAll('[data-preset]'));
   function syncPresets() {
     presetButtons.forEach(button => {
@@ -485,7 +559,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 
   function applyColor(mode) {
     $('color').value = mode;
-    ITEMS.find(it => it.id === 'frame').parts.forEach(part => {
+    frameItem.parts.forEach(part => {
       part.mat.color.set(part.colors?.[mode] ?? part.color).convertSRGBToLinear();
     });
     const legend = $('color-legend');

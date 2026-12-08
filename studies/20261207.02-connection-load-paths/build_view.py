@@ -5,12 +5,28 @@ from pathlib import Path
 import shutil
 import sys
 
-from screen import HERE, analysis, build, solve, studies
+from screen import E_TOP_NORTH, HERE, ROOF_WEST, analysis, build, lean_to_rafters, solve, studies
 
 sys.path.insert(0, str(HERE.parents[1] / 'src' / 'garage-openscad'))
-from build import export_models, write_scad
+from build import export_models, frame_results, write_scad
 
 CASE = 'west-roof-pin-east-major-release'
+
+
+def trial_details(frame, result):
+    accepted, _, info = lean_to_rafters.build()
+    baseline = frame_results(accepted, info['cuts'])
+    if not baseline:
+        raise SystemExit('The joint comparison needs the matching accepted analysis')
+    joints = [
+        ('R-W3 at W3', ROOF_WEST, 'Both bending rotations released', [-1, -.6, .5]),
+        ('E.top at N2', E_TOP_NORTH, 'One bending rotation released', [1, .75, .45]),
+    ]
+    return dict(joints=[dict(label=label, point=[25.4 * c for c in frame.xyz(node)],
+                             release=release, direction=direction)
+                        for label, (_, node), release, direction in joints],
+                comparison=[dict(member=m, before=baseline[m]['dcr'], after=result.members[m].dcr)
+                            for m in ('W3', 'E.top', 'B-2')])
 
 
 def main():
@@ -30,7 +46,8 @@ def main():
     scad = output / 'garage.scad'
     write_scad(scad, frame, info['cuts'])
     export_models(args.openscad, scad, output, frame, info['cuts'], view_id='connection-trial',
-                  results={name: asdict(member) for name, member in result.members.items()})
+                  results={name: asdict(member) for name, member in result.members.items()},
+                  view_details=trial_details(frame, result))
 
 
 if __name__ == '__main__':

@@ -200,7 +200,7 @@ def mural_uv(vertices, image):
                             .5 + (z - np.mean([z.min(), z.max()])) / (scale * image.height)))
 
 
-def export_models(openscad, model, output, frame, cuts, view_id='accepted', results=None):
+def export_models(openscad, model, output, frame, cuts, view_id='accepted', results=None, view_details=None):
     layout = layout_catalogue(openscad, model)
     if not layout:
         raise SystemExit('No OpenSCAD layout parts found')
@@ -251,6 +251,8 @@ def export_models(openscad, model, output, frame, cuts, view_id='accepted', resu
                 hasResults=bool(results), utilisation=visualize.UTIL_STOPS,
                 governing=structural_viewer.GOVERN_COLOR, connection=moment_frames.COLORS,
                 mural='data:image/jpeg;base64,' + b64encode(MURAL.read_bytes()).decode('ascii'))
+    if view_details:
+        view.update(view_details)
     data = f'const MESH_Q={MESH_QUANTUM}; const VIEW={json.dumps(view)}; const MESHES={json.dumps(packed)};'
     template = (SOURCE / 'preview.html').read_text()
     page = template.replace('/*TITLE*/', view['title']).replace('/*DATA*/', data.replace('</', '<\\/'))
