@@ -61,10 +61,23 @@ body { background: var(--bg); color: var(--ink); font-family: var(--f-body); fon
 h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
 .sub { color: var(--muted); margin: 4px 0 0; line-height: 1.4; }
 .dims { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.shortcuts { display: grid; gap: 10px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.legend { color: var(--muted); font-size: 12px; }
+.legend-scale { height: 6px; border-radius: 3px; margin: 4px 0; }
+.legend-ticks { display: flex; justify-content: space-between; font: 11px var(--f-mono); }
+.legend-key { display: flex; flex-wrap: wrap; gap: 3px 9px; margin: 6px 0 0; padding: 0; list-style: none; }
+.legend-key .sw { display: inline-block; width: 9px; height: 9px; margin-right: 3px; }
 
 .group { display: flex; flex-direction: column; gap: 2px; }
 .ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 .ghead h2 { font-family: var(--f-display); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; }
+.fold { background: none; border: 0; padding: 4px 0; color: inherit; cursor: pointer;
+  font: inherit; text-transform: inherit; letter-spacing: inherit; text-align: left; }
+.fold::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 2px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+.fold[aria-expanded="false"]::before { transform: rotate(-45deg); }
+.fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ghead .all { display: flex; gap: 4px; }
 .link { background: none; border: 0; padding: 2px 4px; font: 500 12px var(--f-body); color: var(--muted); cursor: pointer; border-radius: 4px; }
 .link:hover { color: var(--ink); }
@@ -84,7 +97,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 .ctl { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px 10px; }
 .ctl label { color: var(--muted); font-size: 13px; }
 .ctl input[type="range"] { width: 100%; accent-color: var(--accent); }
-.ctl select { font: 13px var(--f-body); padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.ctl select { min-width: 0; font: 13px var(--f-body); padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
 .inline { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .inline input[type="range"] { flex: 1; min-width: 0; }
 .val { font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -127,11 +140,28 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       <div class="dims" id="dims"></div>
     </header>
 
+    <div class="shortcuts">
+      <div class="ctl">
+        <label for="color">Color</label>
+        <select id="color">
+          <option value="white">White</option>
+          <option value="utilisation">How hard is it working?</option>
+          <option value="governing">What governs it?</option>
+          <option value="connection">What are the moment frames?</option>
+        </select>
+      </div>
+      <div id="color-legend" class="legend" hidden></div>
+      <div class="presets" role="group" aria-label="Visibility presets">
+        <button class="btn" type="button" data-preset="assembly">Assembly</button>
+        <button class="btn" type="button" data-preset="frame">Frame</button>
+        <button class="btn" type="button" data-preset="shop">Shop</button>
+      </div>
+    </div>
     <div id="groups"></div>
 
     <div class="group">
-      <div class="ghead"><h2>View</h2><span class="all"><button class="link" id="reset">Reset all</button></span></div>
-      <div class="ctl">
+      <div class="ghead"><h2><button class="fold" type="button" aria-controls="view-controls" aria-expanded="true">View</button></h2><span class="all"><button class="link" id="reset">Reset all</button></span></div>
+      <div class="ctl" id="view-controls">
         <label for="explode">Explode</label>
         <div class="inline"><input type="range" id="explode" min="0" max="2400" step="25" value="0"><span class="val" id="explodeVal">0 mm</span></div>
 
@@ -187,7 +217,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 <script>
 (() => {
   const GROUPS = [
-    {name: 'Building', items: [
+    {id: 'building', name: 'Building', items: [
       {id: 'frame', label: 'Frame'},
       {id: 'walls', label: 'Walls', note: 'Exterior and stairwell', move: .3},
       {id: 'doors', label: 'Doors', move: .3},
@@ -195,7 +225,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       {id: 'roofs', label: 'Roofs', note: 'Solar, cap, lean-to and skylight', mode: 'ghost', move: 1},
       {id: 'floors', label: 'Floors', move: -.6},
     ]},
-    {name: 'Shop layout', items: [
+    {id: 'shop-layout', name: 'Shop layout', items: [
       {id: 'walkways', label: 'Walkways', move: -.5},
       {id: 'cabinets', label: 'Cabinets', note: 'Includes shelving and storage', move: .12},
       {id: 'workbenches', label: 'Workbenches and tables', move: .12},
@@ -204,6 +234,16 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
     ]},
   ];
   const ITEMS = GROUPS.flatMap(g => g.items);
+  const PRESETS = {
+    assembly: {},
+    frame: {walls: 'ghost', doors: 'ghost', glazing: 'off', roofs: 'off',
+      walkways: 'off', cabinets: 'ghost', workbenches: 'off', equipment: 'off'},
+    shop: {walls: 'ghost', doors: 'ghost', roofs: 'off'},
+  };
+  const COLOR_LABELS = {
+    governing: {gravity: 'Gravity', wind: 'Wind', seismic: 'Seismic', service: 'Service'},
+    connection: {moment: 'Moment frame', braced: 'Braced', simple: 'Simple / pinned', unassigned: 'Unassigned'},
+  };
   ITEMS.forEach(it => {
     it.mode = it.def = it.mode || 'on';
     it.meshes = Object.entries(MESHES).filter(([, m]) => m.category === it.id);
@@ -320,7 +360,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
         });
       }
       const mesh = new THREE.Mesh(g, mat);
-      mesh.userData = {item: it, label: name};
+      mesh.userData = {item: it, label: name, member: data.member};
       const back = new THREE.Mesh(g, backStencil), front = new THREE.Mesh(g, frontStencil);
       const cap = new THREE.Mesh(capGeometry, capMat);
       const order = meshList.length * 3;
@@ -333,7 +373,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
       it.group.add(back, front, mesh, edges);
       scene.add(cap);
       meshList.push(mesh);
-      return {mesh, back, front, cap, edges, mat, opacity: data.opacity};
+      return {mesh, back, front, cap, edges, mat, opacity: data.opacity, color: data.color, colors: data.colors};
     });
   });
 
@@ -402,13 +442,56 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   }
 
   // ---------- panel ----------
+  const $ = id => document.getElementById(id);
+  const presetButtons = Array.from(document.querySelectorAll('[data-preset]'));
+  function syncPresets() {
+    presetButtons.forEach(button => {
+      const preset = PRESETS[button.dataset.preset];
+      button.setAttribute('aria-pressed', String(ITEMS.every(it => it.mode === (preset[it.id] ?? it.def))));
+    });
+  }
+  function applyPreset(name) {
+    ITEMS.forEach(it => { it.mode = PRESETS[name][it.id] ?? it.def; applyItem(it); });
+    syncPresets();
+    clearPts();
+  }
+  presetButtons.forEach(button => button.addEventListener('click', () => applyPreset(button.dataset.preset)));
+
+  function applyColor(mode) {
+    $('color').value = mode;
+    ITEMS.find(it => it.id === 'frame').parts.forEach(part => {
+      part.mat.color.set(part.colors?.[mode] ?? part.color).convertSRGBToLinear();
+    });
+    const legend = $('color-legend');
+    legend.hidden = mode === 'white';
+    if (mode === 'utilisation') {
+      const stops = VIEW.utilisation.map(([value, color]) => `${color} ${100 * value}%`).join(', ');
+      legend.innerHTML = `Demand / capacity <div class="legend-scale" style="background:linear-gradient(to right, ${stops})"></div>
+        <div class="legend-ticks"><span>0%</span><span>50%</span><span>100%+</span></div>`;
+    } else if (COLOR_LABELS[mode]) {
+      const keys = Object.entries(COLOR_LABELS[mode]).map(([key, label]) =>
+        `<li><span class="sw" style="background:${VIEW[mode][key]}"></span>${label}</li>`);
+      legend.innerHTML = `<ul class="legend-key">${keys.join('')}</ul>`;
+    }
+    queueDraw();
+  }
+  if (!VIEW.hasResults) ['utilisation', 'governing'].forEach(mode => {
+    const option = $('color').querySelector(`[value="${mode}"]`);
+    option.disabled = true;
+    option.textContent += ' (no matching analysis)';
+  });
+  $('color').addEventListener('change', e => applyColor(e.target.value));
+
   const groupsEl = document.getElementById('groups');
   groupsEl.style.display = 'flex'; groupsEl.style.flexDirection = 'column'; groupsEl.style.gap = '18px';
   GROUPS.forEach(g => {
     const box = document.createElement('section'); box.className = 'group';
-    box.innerHTML = `<div class="ghead"><h2>${g.name}</h2><span class="all">
-      <button class="link" type="button" data-all="on">All on</button><button class="link" type="button" data-all="off">All off</button></span></div>`;
-    box.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => { g.items.forEach(it => { it.mode = b.dataset.all; applyItem(it); }); }));
+    box.innerHTML = `<div class="ghead"><h2><button class="fold" type="button" aria-expanded="true" aria-controls="${g.id}-rows">${g.name}</button></h2><span class="all">
+      <button class="link" type="button" data-all="on">All on</button><button class="link" type="button" data-all="off">All off</button></span></div><div id="${g.id}-rows"></div>`;
+    box.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => {
+      g.items.forEach(it => { it.mode = b.dataset.all; applyItem(it); });
+      syncPresets(); clearPts();
+    }));
     g.items.forEach(it => {
       const row = document.createElement('div'); row.className = 'row'; row.dataset.row = it.id;
       const sw = it.meshes[0][1].color;
@@ -417,13 +500,19 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
         <span class="seg" role="group" aria-label="${it.label}">
           <button type="button" data-mode="on" id="m-${it.id}-on">On</button><button type="button" data-mode="ghost" id="m-${it.id}-ghost">Ghost</button><button type="button" data-mode="off" id="m-${it.id}-off">Off</button>
         </span>`;
-      row.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { it.mode = b.dataset.mode; applyItem(it); }));
-      box.appendChild(row);
+      row.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+        it.mode = b.dataset.mode; applyItem(it); syncPresets(); clearPts();
+      }));
+      box.querySelector(`#${g.id}-rows`).appendChild(row);
     });
     groupsEl.appendChild(box);
   });
 
-  const $ = id => document.getElementById(id);
+  document.querySelectorAll('.fold').forEach(button => button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    $(button.getAttribute('aria-controls')).hidden = expanded;
+  }));
   $('explode').addEventListener('input', e => { explode = +e.target.value; $('explodeVal').textContent = `${explode} mm`; ITEMS.forEach(applyItem); clearPts(); });
   $('cut').addEventListener('change', e => { cutAxis = e.target.value; cutPos = Math.round(TARGET[cutAxis] || 0); clearPts(); applyCut(); });
   $('flip').addEventListener('click', () => { cutFlip = !cutFlip; clearPts(); applyCut(); });
@@ -431,7 +520,8 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   $('edges').addEventListener('change', e => { edgesOn = e.target.checked; ITEMS.forEach(applyItem); });
   $('grid').addEventListener('change', e => { gridHolder.visible = e.target.checked; queueDraw(); });
   $('reset').addEventListener('click', () => {
-    ITEMS.forEach(it => it.mode = it.def); explode = 0; $('explode').value = 0; $('explodeVal').textContent = '0 mm';
+    applyPreset('assembly'); applyColor('white');
+    explode = 0; $('explode').value = 0; $('explodeVal').textContent = '0 mm';
     cutAxis = 'none'; cutFlip = false; cutPos = 0; $('cut').value = 'none'; edgesOn = true; $('edges').checked = true;
     $('grid').checked = gridHolder.visible = true;
     measuring = false; $('measure').setAttribute('aria-pressed', 'false'); canvas.classList.remove('picking');
@@ -493,10 +583,13 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
     const h = hitAt(ev);
     if (!h) { if (!measuring) { readout.innerHTML = '<span class="hint">Nothing there. Click a part.</span>'; clearPts(); } return; }
     const p = modelPoint(h), accent = css('--accent');
+    const {member} = h.object.userData;
     const label = escapeText(h.object.userData.label);
     if (!measuring) {
       clearPts(); dot(h.point, accent);
-      readout.innerHTML = `<b>${label}</b><br><span class="xyz">x ${f2(p.x)}  y ${f2(p.y)}  z ${f2(p.z)} mm</span>`;
+      const result = member?.dcr !== undefined ? ` · ${(member.dcr * 100).toFixed(1)}% · ${member.combo}` : '';
+      const detail = member ? ` <span class="hint">${escapeText(member.section + result)}</span>` : '';
+      readout.innerHTML = `<b>${label}</b>${detail}<br><span class="xyz">x ${f2(p.x)}  y ${f2(p.y)}  z ${f2(p.z)} mm</span>`;
       return;
     }
     if (pts.length >= 2) clearPts();
@@ -525,8 +618,8 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
         if (prev) applyItem(prev); if (it) applyItem(it);
         document.querySelectorAll('.row.hot').forEach(r => r.classList.remove('hot'));
         if (it) document.querySelector(`[data-row="${it.id}"]`)?.classList.add('hot');
-        canvas.title = it ? it.label : '';
       }
+      canvas.title = h?.object.userData.label ?? '';
     });
   });
   canvas.addEventListener('pointerleave', () => { if (hover) { const p = hover; hover = null; applyItem(p); document.querySelectorAll('.row.hot').forEach(r => r.classList.remove('hot')); } });
@@ -543,7 +636,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  resize(); applyTheme(); ITEMS.forEach(applyItem); applyCut(); setView('iso');
+  resize(); applyTheme(); applyCut(); syncPresets(); setView('iso');
 })();
 </script>
 </body>

@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 import numpy as np
@@ -23,7 +24,11 @@ sys.path.insert(0, str(SOURCE.parent / 'structural-analysis-v6'))
 import existing
 import frame as structural_frame
 import lean_to_rafters
+import moment_frames
 import sections
+import solid_view
+import viewer as structural_viewer
+import visualize
 
 # glTF uses metres and Y up. Keep the original southwest origin.
 STL_TO_GLTF = np.array([[.001, 0, 0, 0], [0, 0, .001, 0], [0, -.001, 0, 0], [0, 0, 0, 1]])
@@ -42,7 +47,7 @@ class Part:
 
 
 PARTS = [
-    Part('Frame', 'frame', 'frame', '#e3e6e9'),
+    Part('Frame', 'frame', 'frame', solid_view.BEAM_WHITE),
     Part('Walls', 'walls', 'walls', '#b7b9b4'),
     Part('Doors', 'doors', 'doors', '#738ea9'),
     Part('Glazing', 'glazing', 'glazing', '#9fc7dc', .37),
@@ -123,9 +128,7 @@ def layout_catalogue(openscad, model):
             (json.loads(line[6:]) for line in report.splitlines() if line.startswith('ECHO: '))]
 
 
-def export_stl(openscad, model, output, part):
-    stem = re.sub(r'[^a-z0-9]+', '-', part.name.lower()).strip('-')
-    path = output / f'{stem}.stl'
+def export_stl(openscad, model, path, part):
     run_openscad(openscad, ['--export-format', 'binstl', '-D', f'part={json.dumps(part.kind)}',
                            '-D', f'piece={json.dumps(part.piece, ensure_ascii=False)}', '-o', str(path)], model)
     mesh = trimesh.load_mesh(path)
@@ -138,6 +141,55 @@ def encode(array, dtype):
     return b64encode(np.asarray(array, dtype=dtype).tobytes()).decode('ascii')
 
 
+def pack_mesh(part, mesh):
+    indices = '<u2' if len(mesh.vertices) <= 65536 else '<u4'
+    return dict(p=encode(np.rint(mesh.vertices / MESH_QUANTUM), '<i4'),
+                i=encode(mesh.faces, indices), w=np.dtype(indices).itemsize,
+                category=part.category, color=part.color, opacity=part.opacity)
+
+
+def frame_results(frame, cuts):
+    """Reuse the analysis colors only when the saved result matches the exported frame."""
+    try:
+        analysis = json.loads((lean_to_rafters.OUT / 'analysis.json').read_text())
+        geometry = json.loads((lean_to_rafters.OUT / 'geometry.json').read_text())
+    except FileNotFoundError:
+        return {}
+    current = dict(nodes=frame.nodes, segments=frame.segments, links=frame.links,
+                   pinned_ends=frame.pinned_ends, cuts=cuts,
+                   sections={member: section.name for member, section in frame.section_of.items()})
+    if (analysis['frame_version'] != frame.version or set(analysis['members']) != set(frame.members)
+            or any(geometry.get(key) != value for key, value in json.loads(json.dumps(current)).items())):
+        print('Saved analysis does not match this frame. Numerical color modes are unavailable.', file=sys.stderr)
+        return {}
+    return analysis['members']
+
+
+def pack_frame(openscad, model, frame, results, pool):
+    # Keep the combined frame STL and GLB while giving the browser a mesh per member.
+    parts = [Part(name, 'frame', 'frame', solid_view.BEAM_WHITE, piece=name)
+             for name in sorted(frame.members)]
+    with TemporaryDirectory(prefix='garage-frame-') as temp:
+        paths = [Path(temp) / f'{index}.stl' for index in range(len(parts))]
+        meshes = list(pool.map(lambda path, part: export_stl(openscad, model, path, part), paths, parts))
+
+    packed = {}
+    for part, mesh in zip(parts, meshes):
+        member = part.name
+        classification = moment_frames.classify(frame, member)
+        data = pack_mesh(part, mesh)
+        data['member'] = dict(section=frame.section_of[member].name, classification=classification)
+        data['colors'] = dict(connection=moment_frames.COLORS[classification])
+        if member in results:
+            result = results[member]
+            family = structural_viewer._governing_family(result['combo'])
+            data['colors'].update(utilisation=visualize.util_color(result['dcr']),
+                                  governing=structural_viewer.GOVERN_COLOR[family])
+            data['member'].update(dcr=result['dcr'], combo=result['combo'])
+        packed[member] = data
+    return packed
+
+
 def mural_uv(vertices, image):
     y, z = vertices[:, 1], vertices[:, 2]
     width, height = np.ptp(y), np.ptp(z)
@@ -146,7 +198,7 @@ def mural_uv(vertices, image):
                             .5 + (z - np.mean([z.min(), z.max()])) / (scale * image.height)))
 
 
-def export_models(openscad, model, output):
+def export_models(openscad, model, output, frame, cuts):
     layout = layout_catalogue(openscad, model)
     if not layout:
         raise SystemExit('No OpenSCAD layout parts found')
@@ -154,20 +206,19 @@ def export_models(openscad, model, output):
     names = [re.sub(r'[^a-z0-9]+', '-', p.name.lower()).strip('-') for p in parts]
     if len(set(names)) != len(names):
         raise SystemExit('Duplicate OpenSCAD part filenames')
+    results = frame_results(frame, cuts)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        meshes = list(pool.map(lambda part: export_stl(openscad, model, output, part), parts))
+        paths = [output / f'{name}.stl' for name in names]
+        meshes = list(pool.map(lambda path, part: export_stl(openscad, model, path, part), paths, parts))
+        packed = pack_frame(openscad, model, frame, results, pool)
 
     limits = np.array([m.bounds for m in meshes])
     lower, upper = limits[:, 0].min(axis=0), limits[:, 1].max(axis=0)
     scene = trimesh.Scene()
-    packed = {}
     image = Image.open(MURAL).convert('RGB')
     for part, mesh in zip(parts, meshes):
-        indices = '<u2' if len(mesh.vertices) <= 65536 else '<u4'
-        packed[part.name] = dict(
-            p=encode(np.rint(mesh.vertices / MESH_QUANTUM), '<i4'), i=encode(mesh.faces, indices),
-            w=np.dtype(indices).itemsize, category=part.category, color=part.color, opacity=part.opacity,
-        )
+        if part.category != 'frame':
+            packed[part.name] = pack_mesh(part, mesh)
         uv = texture = None
         if part.kind == 'mural':
             uv, texture = mural_uv(mesh.vertices, image), image
@@ -187,6 +238,8 @@ def export_models(openscad, model, output):
     view = dict(title='Garage renovation', sub='Proposed garage assembly',
                 dims=' × '.join(f'{size/1000:.2f}' for size in upper-lower) + ' m (E–W × N–S × H)',
                 lower=lower.tolist(), upper=upper.tolist(),
+                hasResults=bool(results), utilisation=visualize.UTIL_STOPS,
+                governing=structural_viewer.GOVERN_COLOR, connection=moment_frames.COLORS,
                 mural='data:image/jpeg;base64,' + b64encode(MURAL.read_bytes()).decode('ascii'))
     data = f'const MESH_Q={MESH_QUANTUM}; const VIEW={json.dumps(view)}; const MESHES={json.dumps(packed)};'
     template = (SOURCE / 'preview.html').read_text()
@@ -206,7 +259,7 @@ def main():
     frame, _, info = lean_to_rafters.build()
     model = output / 'garage.scad'
     write_scad(model, frame, info['cuts'])
-    export_models(args.openscad, model, output)
+    export_models(args.openscad, model, output, frame, info['cuts'])
 
 
 if __name__ == '__main__':

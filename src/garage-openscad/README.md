@@ -22,6 +22,8 @@ Open [the viewer](http://127.0.0.1:8765/garage-3d.html) while the server is runn
 | `garage.scad` | Standalone generated assembly. Set `part` and `piece` to isolate a component. Edit the source modules for changes you want to keep. |
 | `*.stl` | Separate OpenSCAD exports in millimetres, with X east, Y north, and Z up. |
 | `garage.glb` | Textured glTF binary in metres, with named components and category metadata. Uses glTF’s Y-up convention. |
-| `garage-3d.html` | The Robot Garage reference viewer adapted to whole-building categories. Meshes and the stairwell texture are embedded. The page loads three.js 0.147.0 from jsDelivr. |
+| `garage-3d.html` | The Robot Garage reference viewer with category presets and member-level structural colors. Meshes and the stairwell texture are embedded. The page loads three.js 0.147.0 from jsDelivr. |
+
+The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The build compares the saved geometry and analysis in `viz/latest` with the frame it exports before enabling the numerical color modes.
 
 The mural is a detail from Diego Rivera’s *Detroit Industry*, photographed by Mary Ann Sullivan. The reference image in `data/images/rivera-north-main-scene.jpg` is for personal and educational use.
