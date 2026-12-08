@@ -26,25 +26,29 @@ module roof_panel(outline, thickness) {
         linear_extrude(height=thickness) polygon([for (v = outline) [v.x,v.y]]);
 }
 
+// SW, SE, NE, NW, then the two ends of the short ridge.
+function hip_cap_points() =
+    let(offset = soffit_overhang + fascia_thickness,
+        x0 = roof_west() - offset, x1 = roof_east() + offset,
+        y0 = roof_clerestory() - post_half - offset, y1 = roof_north() + offset,
+        eave = flat_roof_top() + fascia_depth, ridge = eave + hip_rise,
+        half = min(x1-x0, y1-y0) / 2, xm = (x0+x1) / 2, ym = (y0+y1) / 2,
+        along_x = x1-x0 > y1-y0)
+    [[x0,y0,eave], [x1,y0,eave], [x1,y1,eave], [x0,y1,eave],
+     along_x ? [x0+half,ym,ridge] : [xm,y0+half,ridge],
+     along_x ? [x1-half,ym,ridge] : [xm,y1-half,ridge]];
+
 module hip_roof() {
-    offset = soffit_overhang + fascia_thickness;
-    x0 = roof_west() - offset;
-    x1 = roof_east() + offset;
-    y0 = roof_clerestory() - post_half - offset;
-    y1 = roof_north() + offset;
-    eave = flat_roof_top() + fascia_depth;
-    ridge = eave + hip_rise;
-    half = min(x1-x0, y1-y0) / 2;
-    square_plan = abs((x1-x0) - (y1-y0)) < 0.001;
-    along_x = x1-x0 > y1-y0;
-    xm = (x0+x1) / 2;
-    ym = (y0+y1) / 2;
-    r0 = along_x ? [x0+half,ym,ridge] : [xm,y0+half,ridge];
-    r1 = along_x ? [x1-half,ym,ridge] : [xm,y1-half,ridge];
-    sw = [x0,y0,eave]; se = [x1,y0,eave]; ne = [x1,y1,eave]; nw = [x0,y1,eave];
+    cap = hip_cap_points();
+    sw = cap[0]; se = cap[1]; ne = cap[2]; nw = cap[3];
+    r0 = cap[4]; r1 = cap[5];
+    width = se.x-sw.x;
+    length = nw.y-sw.y;
+    square_plan = abs(width-length) < 0.001;
+    along_x = width > length;
     if (square_plan)
         for (edge = [[sw,se], [se,ne], [ne,nw], [nw,sw]])
-            roof_panel(concat(edge, [[xm,ym,ridge]]), roof_thickness);
+            roof_panel(concat(edge, [(r0+r1)/2]), roof_thickness);
     else if (along_x) {
         roof_panel([sw,se,r1,r0], roof_thickness);
         roof_panel([se,ne,r1], roof_thickness);
