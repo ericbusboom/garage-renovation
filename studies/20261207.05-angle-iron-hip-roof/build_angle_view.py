@@ -29,31 +29,42 @@ CONFIGURATION = dict(
 )
 
 
+def write_model(path):
+    frame, _, info = lean_to_rafters.build()
+    definitions = f'frame_members = {json.dumps(frame_data(frame, info["cuts"]))};'
+    modules = [(SOURCE / name).read_text() for name in ('frame.scad', 'walls.scad', 'roofs.scad')]
+    path.write_text('\n'.join([definitions, *modules, (HERE / 'angle-iron.scad').read_text()]))
+    return frame
+
+
+def render(output, openscad, parts=PARTS, configuration=CONFIGURATION, model_values=None):
+    with TemporaryDirectory(prefix='garage-angle-roof-') as temp:
+        work = Path(temp)
+        model = work / 'angle-iron.scad'
+        write_model(model)
+        if model_values:
+            model.write_text('\n'.join(f'{k} = {json.dumps(v)};' for k, v in model_values.items())
+                             + '\n' + model.read_text())
+        meshes = []
+        for part in parts:
+            stl = work / f'{part.kind}.stl'
+            export_stl(openscad, model, stl, part)
+            meshes.append(dict(name=part.name, option=part.category, color=part.color,
+                               stl=b64encode(stl.read_bytes()).decode('ascii')))
+
+    data = dict(parts=meshes, context=context_meshes(), configuration=configuration)
+    template = (ROOF_STUDY / 'roof-view.html.in').read_text()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(template.replace('/*DATA*/', json.dumps(data)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='Output HTML file')
     parser.add_argument('--openscad', default=shutil.which('openscad') or
                         '/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD')
     args = parser.parse_args()
-    frame, _, info = lean_to_rafters.build()
-    definitions = f'frame_members = {json.dumps(frame_data(frame, info["cuts"]))};'
-    modules = [(SOURCE / name).read_text() for name in ('frame.scad', 'walls.scad', 'roofs.scad')]
-
-    with TemporaryDirectory(prefix='garage-angle-roof-') as temp:
-        work = Path(temp)
-        model = work / 'angle-iron.scad'
-        model.write_text('\n'.join([definitions, *modules, (HERE / 'angle-iron.scad').read_text()]))
-        parts = []
-        for part in PARTS:
-            stl = work / f'{part.kind}.stl'
-            export_stl(args.openscad, model, stl, part)
-            parts.append(dict(name=part.name, option=part.category, color=part.color,
-                              stl=b64encode(stl.read_bytes()).decode('ascii')))
-
-    data = dict(parts=parts, context=context_meshes(), configuration=CONFIGURATION)
-    template = (ROOF_STUDY / 'roof-view.html.in').read_text()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(template.replace('/*DATA*/', json.dumps(data)))
+    render(args.output, args.openscad)
 
 
 if __name__ == '__main__':

@@ -75,7 +75,8 @@ try {
   const light=new THREE.DirectionalLight(0xffffff,1.1);
   light.position.set(-6000,-7000,8500);
   scene.add(light);
-  const model = {rafters:new THREE.Group(),trusses:new THREE.Group(),skin:new THREE.Group(),context:new THREE.Group()};
+  const model = {rafters:new THREE.Group(),trusses:new THREE.Group(),skin:new THREE.Group(),
+    context:new THREE.Group(),bracing:new THREE.Group()};
   const bytesOf = text => Uint8Array.from(atob(text), c=>c.charCodeAt(0)).buffer;
   for(const part of parts) {
     const geo=new STLLoader().parse(bytesOf(part.stl));
@@ -172,6 +173,19 @@ try {
   }
   for(const button of document.querySelectorAll('[data-option]')) button.addEventListener('click',()=>select(button.dataset.option));
   for(const button of document.querySelectorAll('[data-skin]')) button.addEventListener('click',()=>setSkin(button.dataset.skin));
+  if (model.bracing.children.length) {
+    const button = document.createElement('button');
+    button.dataset.bracing = '';
+    button.textContent = 'Roof-plane bracing';
+    button.setAttribute('aria-pressed','false');
+    model.bracing.visible = false;
+    button.addEventListener('click',()=>{
+      model.bracing.visible = !model.bracing.visible;
+      button.setAttribute('aria-pressed',String(model.bracing.visible));
+      draw();
+    });
+    document.querySelector('[data-skin="off"]').after(button);
+  }
   for(const button of document.querySelectorAll('[data-camera]')) button.addEventListener('click',()=>{
     view=button.dataset.camera;
     for(const other of document.querySelectorAll('[data-camera]')) other.setAttribute('aria-pressed',String(other===button));

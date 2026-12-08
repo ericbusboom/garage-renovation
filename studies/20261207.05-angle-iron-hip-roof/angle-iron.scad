@@ -1,5 +1,8 @@
 // Geometry study, in inches. The L profiles are for display only.
 part = "cross-trusses";
+chord_leg = is_undef(study_chord_leg) ? 2 : study_chord_leg;
+web_leg = is_undef(study_web_leg) ? 1.5 : study_web_leg;
+secondary_members = is_undef(study_secondary) ? [] : study_secondary;
 cap = hip_cap_points();
 south = member_start("CT.top").y;
 north = member_start("R-W4").y;
@@ -36,30 +39,29 @@ module angle(a, b, leg = 2, thickness = 0.1875) {
                          [thickness,thickness],[thickness,leg],[0,leg]]);
 }
 
-module cross_truss(peak) {
-    s = eave(peak.x,south);
-    n = eave(peak.x,north);
-    top = [s, (s+peak)/2, peak, (peak+n)/2, n];
-    base = [for (p = top) lower(p)];
-    angle(s,peak);
-    angle(peak,n);
-    angle(base[0],base[4]);
-    for (i = [0,2,4]) angle(base[i],top[i],1.5);
-    for (i = [1,3]) angle(base[2],top[i],1.5);
-    angle(base[0],top[1],1.5);
-    angle(base[4],top[3],1.5);
-}
+function cross_truss(peak) =
+    let(s = eave(peak.x,south), n = eave(peak.x,north),
+        top = [s, (s+peak)/2, peak, (peak+n)/2, n],
+        base = [for (p = top) lower(p)])
+    concat([["top",s,peak], ["top",peak,n], ["bottom",base[0],base[4]]],
+           [for (i = [0,2,4]) ["web",base[i],top[i]]],
+           [for (i = [1,3]) ["web",base[2],top[i]]],
+           [["web",base[0],top[1]], ["web",base[4],top[3]]]);
 
-module hip_truss(heel, peak) {
-    top = [for (i = [0:3]) interpolate(heel,peak,i/3)];
-    base = [for (p = top) lower(p)];
-    angle(heel,peak);
-    angle(base[0],base[3]);
-    // The cross truss supplies the shared vertical at the ridge end.
-    for (i = [0:2]) {
-        angle(base[i],top[i],1.5);
-        angle(base[i],top[i+1],1.5);
-    }
+// The cross truss supplies the shared vertical at the ridge end.
+function hip_truss(heel, peak) =
+    let(top = [for (i = [0:3]) interpolate(heel,peak,i/3)],
+        base = [for (p = top) lower(p)])
+    concat([["top",heel,peak], ["bottom",base[0],base[3]]],
+           [for (i = [0:2]) each [["web",base[i],top[i]], ["web",base[i],top[i+1]]]]);
+
+cross_trusses = [for (peak = [west_peak,east_peak]) cross_truss(peak)];
+hip_heels = [eave(west,south),eave(east,south),eave(east,north),eave(west,north)];
+hip_trusses = [for (i = [0:3]) hip_truss(hip_heels[i], i==0 || i==3 ? west_peak : east_peak)];
+
+module draw_trusses(trusses) {
+    for (truss = trusses, member = truss)
+        angle(member[1],member[2],member[0]=="web" ? web_leg : chord_leg);
 }
 
 module bearing(p, steel_z) {
@@ -76,15 +78,13 @@ assert(abs(inset-(south-cap[0].y)) < 0.001
        "The four bearing lines must be equally inset from the eaves");
 
 scale(25.4) {
-    if (part == "cross-trusses")
-        for (peak = [west_peak,east_peak]) cross_truss(peak);
-    if (part == "hip-trusses") {
-        for (y = [south,north]) {
-            hip_truss(eave(west,y),west_peak);
-            hip_truss(eave(east,y),east_peak);
-        }
-    }
-    if (part == "ridge") angle(west_peak,east_peak);
+    if (part == "cross-trusses") draw_trusses(cross_trusses);
+    if (part == "hip-trusses") draw_trusses(hip_trusses);
+    if (part == "ridge") angle(west_peak,east_peak,chord_leg);
+    if (part == "panel-supports" || part == "plane-braces")
+        for (member = secondary_members)
+            if (member[0] == part)
+                straight_member(member[1],member[2],"HSS",member[3],member[4],0,0);
     if (part == "bearings") {
         for (peak = [west_peak,east_peak]) {
             bearing(eave(peak.x,south),steel_top("CT.top"));
@@ -102,6 +102,4 @@ scale(25.4) {
 }
 
 if (part == "layout")
-    echo(cross_peaks=[west_peak,east_peak],
-         hip_heels=[eave(west,south),eave(east,south),eave(east,north),eave(west,north)],
-         bearing_z=bottom_z);
+    echo([cap, cross_trusses, hip_trusses, bottom_z]);
