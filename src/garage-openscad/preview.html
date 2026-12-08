@@ -135,6 +135,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 <div class="app">
   <aside class="panel" aria-label="Parts and view controls">
     <header>
+      <nav class="nav" id="model-views" aria-label="Garage models" hidden></nav>
       <h1 id="title"></h1>
       <p class="sub" id="sub"></p>
       <div class="dims" id="dims"></div>
@@ -251,6 +252,15 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   document.getElementById('title').textContent = VIEW.title;
   document.getElementById('sub').textContent = VIEW.sub;
   document.getElementById('dims').textContent = VIEW.dims;
+  const modelNav = document.getElementById('model-views');
+  for (const model of VIEW.models ?? []) {
+    const link = document.createElement('a');
+    link.href = model.href;
+    link.textContent = model.label;
+    if (model.current) link.setAttribute('aria-current', 'page');
+    modelNav.appendChild(link);
+  }
+  modelNav.hidden = !modelNav.childElementCount;
 
   // ---------- decode meshes (quantized, indexed) into flat-ish shaded geometry ----------
   const b64 = s => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
@@ -520,7 +530,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   $('edges').addEventListener('change', e => { edgesOn = e.target.checked; ITEMS.forEach(applyItem); });
   $('grid').addEventListener('change', e => { gridHolder.visible = e.target.checked; queueDraw(); });
   $('reset').addEventListener('click', () => {
-    applyPreset('assembly'); applyColor('white');
+    applyPreset(VIEW.initialPreset ?? 'assembly'); applyColor('white');
     explode = 0; $('explode').value = 0; $('explodeVal').textContent = '0 mm';
     cutAxis = 'none'; cutFlip = false; cutPos = 0; $('cut').value = 'none'; edgesOn = true; $('edges').checked = true;
     $('grid').checked = gridHolder.visible = true;
@@ -636,7 +646,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  resize(); applyTheme(); applyCut(); syncPresets(); setView('iso');
+  resize(); applyTheme(); applyPreset(VIEW.initialPreset ?? 'assembly'); applyCut(); setView('iso');
 })();
 </script>
 </body>

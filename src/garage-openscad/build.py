@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import json
 from pathlib import Path
+from posixpath import relpath
 import re
 import shutil
 import subprocess
@@ -33,6 +34,7 @@ import visualize
 # glTF uses metres and Y up. Keep the original southwest origin.
 STL_TO_GLTF = np.array([[.001, 0, 0, 0], [0, 0, .001, 0], [0, -.001, 0, 0], [0, 0, 0, 1]])
 MURAL = SOURCE.parents[1] / 'data' / 'images' / 'rivera-north-main-scene.jpg'
+MODEL_VIEWS = SOURCE.parents[1] / 'viz' / 'assembly-models.json'
 MESH_QUANTUM = .01  # millimetres, stored as int32 at building scale
 
 
@@ -198,7 +200,7 @@ def mural_uv(vertices, image):
                             .5 + (z - np.mean([z.min(), z.max()])) / (scale * image.height)))
 
 
-def export_models(openscad, model, output, frame, cuts):
+def export_models(openscad, model, output, frame, cuts, view_id='accepted', results=None):
     layout = layout_catalogue(openscad, model)
     if not layout:
         raise SystemExit('No OpenSCAD layout parts found')
@@ -206,7 +208,8 @@ def export_models(openscad, model, output, frame, cuts):
     names = [re.sub(r'[^a-z0-9]+', '-', p.name.lower()).strip('-') for p in parts]
     if len(set(names)) != len(names):
         raise SystemExit('Duplicate OpenSCAD part filenames')
-    results = frame_results(frame, cuts)
+    if results is None:
+        results = frame_results(frame, cuts)
     with ThreadPoolExecutor(max_workers=4) as pool:
         paths = [output / f'{name}.stl' for name in names]
         meshes = list(pool.map(lambda path, part: export_stl(openscad, model, path, part), paths, parts))
@@ -235,7 +238,13 @@ def export_models(openscad, model, output, frame, cuts):
         scene.add_geometry(mesh, node_name=part.name, geom_name=part.name, metadata={'category': part.category})
     (output / 'garage.glb').write_bytes(scene.export(file_type='glb'))
     print(f'Exported {len(parts)} closed OpenSCAD meshes in {len({part.category for part in parts})} categories.')
-    view = dict(title='Garage renovation', sub='Proposed garage assembly',
+    views = json.loads(MODEL_VIEWS.read_text())
+    current = next(view for view in views if view['id'] == view_id)
+    current_dir = str(Path(current['page']).parent)
+    links = [dict(label=view['label'], href=relpath(view['page'], current_dir),
+                  current=view['id'] == view_id) for view in views]
+    view = dict(title='Garage renovation', sub=current['description'], models=links,
+                initialPreset='assembly' if view_id == 'accepted' else 'frame',
                 dims=' × '.join(f'{size/1000:.2f}' for size in upper-lower) + ' m (E–W × N–S × H)',
                 lower=lower.tolist(), upper=upper.tolist(),
                 hasResults=bool(results), utilisation=visualize.UTIL_STOPS,

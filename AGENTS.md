@@ -6,6 +6,8 @@ Keep the repository checked in during substantial work. At coherent, tested chec
 
 `public/` is the deployable static site for `garage.busboom.org`. Keep links relative, include `public/CNAME`, and verify the site locally before publishing changes. Generated structural visualizations belong in dated `viz/YYYYMMDD.NN-<slug>/` releases; `viz/latest` is the authoritative pointer to the selected working release. Read `viz/README.md` before creating or replacing a visualization release. Keep solver experiments and intermediate options in `studies/`, and keep logs and caches out of `viz/`. Only copy a reviewed public-facing artifact into `public/` intentionally.
 
+The accepted garage assembly is listed in `viz/assembly-models.json` (Eric, 2026-12-07). Build experimental designs as separate studies and linked visualization releases. Promote a study to the accepted view only after Eric selects it.
+
 ## Robot Garage wiki
 
 This project is listed on the Robot Garage wiki under CAD Design Projects:
