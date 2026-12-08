@@ -16,6 +16,10 @@ module section_profile(family, width, depth, flange, web) {
         polygon([[-w,-d], [w,-d], [w,-d+flange], [t,-d+flange],
                  [t,d-flange], [w,d-flange], [w,d], [-w,d],
                  [-w,d-flange], [-t,d-flange], [-t,-d+flange], [-w,-d+flange]]);
+    } else if (family == "angle") {
+        w = width / 2;
+        t = flange;
+        polygon([[-w,-w], [w,-w], [w,-w+t], [-w+t,-w+t], [-w+t,w], [-w,w]]);
     } else if (family == "channel") {
         w = width / 2;
         d = depth / 2;
@@ -51,8 +55,9 @@ module bevelled_rafter(station, profile, width) {
 }
 
 module garage_frame(id="") {
+    hidden = is_undef(frame_hidden) ? [] : frame_hidden;
     for (row = frame_members)
-        if (id == "" || row[0] == id) {
+        if ((id == "" || row[0] == id) && !len([for (name = hidden) if (name == row[0]) name])) {
             if (len(row[8]))
                 bevelled_rafter(row[8][0], row[8][1], row[4]);
             else

@@ -16,10 +16,10 @@ Working files for the garage renovation, including the controlled report, COMPAS
 
 See [archive/reorganization-manifest.csv](archive/reorganization-manifest.csv) for the 2026-09-21 move record. Structural analyses in this repository are preliminary unless signed and sealed by the responsible engineer.
 
-The [garage assembly viewer](viz/20261207.02-openscad-garage/garage-3d.html)
+The [garage assembly viewer](viz/latest/garage-3d.html)
 shows the frame, enclosure, and shop layout with category controls. The current
-interactive analysis frame is available at
-[`viz/latest/lean-to-frame-3d.html`](viz/latest/lean-to-frame-3d.html). Visualization
+coupled roof and garage analysis is available in
+[`viz/latest/analysis.json`](viz/latest/analysis.json). Visualization
 release directories use `YYYYMMDD.NN-<slug>`; see [`viz/README.md`](viz/README.md)
 for revision and rollback rules.
 

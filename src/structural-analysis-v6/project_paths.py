@@ -9,7 +9,7 @@ MODEL_DIR = DATA_DIR / 'model'
 REPORT_DIR = PROJECT_ROOT / 'report'
 STUDIES_DIR = PROJECT_ROOT / 'studies'
 VIZ_ROOT = PROJECT_ROOT / 'viz'
-# ``latest`` is an intentional, repository-tracked symlink. Repointing it rolls
-# the working visualization forward or back without renaming a release.
-VIZ_DIR = VIZ_ROOT / 'latest'
+# The older lean-to analysis tools rebuild their own release. The accepted
+# coupled roof build owns viz/latest and its separate analysis files.
+VIZ_DIR = VIZ_ROOT / '20260924.01-lean-to-frame'
 ANALYSIS_STUDY_DIR = STUDIES_DIR / '20260924.01-lean-to-frame-development'

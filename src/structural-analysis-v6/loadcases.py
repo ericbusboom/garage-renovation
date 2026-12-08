@@ -53,11 +53,13 @@ class Applied:
 
 class LoadBuilder:
     def __init__(self, frame: framemod.Frame, model, index: dict[str, list[str]],
-                 params: dict, exposure: str | None = None):
+                 params: dict, exposure: str | None = None, *, omit_surfaces=()):
         self.frame, self.model, self.index = frame, model, index
         self.params = params
         self.exposure = exposure or L.WIND['exposure']
         self.surfaces = surf.build_surfaces(frame, params)
+        for name in omit_surfaces:
+            self.surfaces.pop(name)
         # Canopy members are loaded directly, so they must not also pick up
         # tributary area from any surface they happen to pass through.
         self._canopy_set = set(self._canopy_members())
@@ -163,10 +165,7 @@ class LoadBuilder:
     def dead(self, case: str = 'D'):
         """Frame self weight plus superimposed dead load on every surface."""
         self.model.add_member_self_weight('FY', -1.0, case=case)
-        sw = sum(self.frame.section_of[n.rsplit('#', 1)[0]].A
-                 * framemod.MATERIALS[self.frame.material(n.rsplit('#', 1)[0])]['rho']
-                 * el.L() for n, el in self.model.members.items()
-                 if not n.startswith('LINK#'))
+        sw = sum(el.section.A * el.material.rho * el.L() for el in self.model.members.values())
         a = self.applied.setdefault(case, Applied(case))
         a.fy -= sw
         a.detail['self_weight_lb'] = round(sw, 1)
@@ -385,4 +384,7 @@ class LoadBuilder:
                     q = -(dl[1] + dl[2]) / 2.0 * el.L()
                     w[el.i_node.name] += q / 2.0
                     w[el.j_node.name] += q / 2.0
+        for name, node in self.model.nodes.items():
+            w[name] -= sum(force for direction, force, case in node.NodeLoads
+                           if direction == 'FY' and case == 'D')
         return {n: v for n, v in w.items() if v > 0}

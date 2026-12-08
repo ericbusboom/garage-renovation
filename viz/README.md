@@ -8,13 +8,14 @@ The authoritative working release is always [`latest`](latest), a relative
 symlink that can point to any retained release. Do not infer current status from
 the largest version number or newest modification time. The current 3-D frame is:
 
-- [Latest structural frame](latest/lean-to-frame-3d.html)
+- [Latest structural frame](latest/garage-3d.html)
 - [Release notes](latest/README.md)
 - [Analysis results](latest/analysis.json)
 - [Geometry](latest/geometry.json)
 
-The [accepted garage assembly](20261207.02-openscad-garage/garage-3d.html) uses
-OpenSCAD and three.js for category visibility, sections, and measurement. The
+The [accepted garage assembly](20261207.09-accepted-decked-garage/garage-3d.html) uses
+OpenSCAD and three.js for category visibility, sections, and measurement.
+The [previous assembly](20261207.02-openscad-garage/garage-3d.html) retains the flat cap framing. The
 [model registry](assembly-models.json) links the accepted assembly and separate
 experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html),
 the [roof joint trial](20261207.04-connection-load-paths/garage-3d.html),

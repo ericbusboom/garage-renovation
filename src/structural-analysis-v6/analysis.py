@@ -121,13 +121,13 @@ def run(frame: framemod.Frame, params: dict, live_case: str = 'L40',
         exposure: str | None = None, omit: set[str] | None = None,
         override: dict[str, sections.Section] | None = None,
         hoist_node: str | None = None, combos: dict | None = None,
-        with_service: bool = True, second_order: bool = False) -> Result:
+        with_service: bool = True, second_order: bool = False, load_builder=None) -> Result:
     omit = set(omit or ())
     exposure = exposure or L.WIND['exposure']
     res = Result(frame.version, live_case, exposure)
 
     model, index = framemod.build(frame, omit=omit, override=override)
-    b = loadcases.LoadBuilder(frame, model, index, params, exposure)
+    b = (load_builder or loadcases.LoadBuilder)(frame, model, index, params, exposure)
 
     b.dead()
     b.separate_structure()

@@ -1,6 +1,6 @@
 # Garage OpenSCAD build
 
-The frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and the Python design revisions used by PyNite. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
+The retained frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and its Python design revisions. The default build replaces the flat cap framing with the decked angle roof in one coupled PyNite model. Use `--flat-cap` to rebuild the previous assembly. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
 
 - [`walls.scad`](walls.scad) defines the walls, doors, glazing, and stairwell partition. It uses frame datums and the retained opening measurements from `data/model/parameters.json`. The retained south wall follows the structural visualization’s 5 in. thickness.
 - [`roofs.scad`](roofs.scad) defines the solar roof, hipped cap, lean-to, trim, and skylight from frame datums.
@@ -20,10 +20,10 @@ Open [the viewer](http://127.0.0.1:8765/garage-3d.html) while the server is runn
 | Output | Use |
 |---|---|
 | `garage.scad` | Standalone generated assembly. Set `part` and `piece` to isolate a component. Edit the source modules for changes you want to keep. |
-| `*.stl` | Separate OpenSCAD exports in millimetres, with X east, Y north, and Z up. |
+| `*.stl` | Separate nonframe OpenSCAD component exports in millimetres, with X east, Y north, and Z up. |
 | `garage.glb` | Textured glTF binary in metres, with named components and category metadata. Uses glTF’s Y-up convention. |
 | `garage-3d.html` | The Robot Garage reference viewer with category presets and member-level structural colors. Meshes and the stairwell texture are embedded. The page loads three.js 0.147.0 from jsDelivr. |
 
-The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The build compares the saved geometry and analysis in `viz/latest` with the frame it exports before enabling the numerical color modes.
+The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The accepted build colors the exported members from its own first-order solve. It also writes the coupled geometry, first-order results and second-order results as JSON.
 
 The mural is a detail from Diego Rivera’s *Detroit Industry*, photographed by Mary Ann Sullivan. The reference image in `data/images/rivera-north-main-scene.jpg` is for personal and educational use.
