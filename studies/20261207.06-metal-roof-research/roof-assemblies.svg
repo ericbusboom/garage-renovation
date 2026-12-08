@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="602" viewBox="0 0 1150 602" role="img" aria-labelledby="title desc">
+<title id="title">Hip trusses, roof sheathing and an open valley</title>
+<desc id="desc">A hip end uses step-down trusses, a girder and jack trusses. The section shows standing seam, clips, underlayment, structural deck and a supported open valley.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6z" fill="#08758a"/></marker>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172d3d}.heading{font-size:29px;font-weight:bold}.name{font-size:21px;font-weight:bold}.note{font-size:16px}.small{font-size:15px}
+    .truss{stroke:#375879;stroke-width:3;fill:none}.girder{stroke:#343470;stroke-width:5}.hip{stroke:#96601f;stroke-width:3;stroke-dasharray:8 5;fill:none}
+    .metal{stroke:#2c637e;stroke-width:5;fill:none;stroke-linejoin:round}.deck{stroke:#926527;stroke-width:12;fill:none}.membrane{stroke:#4e7b68;stroke-width:3;fill:none}.leader{stroke:#526878;stroke-width:1.4;fill:none}
+  </style>
+</defs>
+<rect width="1150" height="602" fill="#f8faf9"/>
+<text x="32" y="43" class="heading">How the framing and roof layers fit together</text>
+<text x="32" y="69" class="note">Conceptual details · dimensions, connections and fasteners come from the selected systems</text>
+
+<g transform="translate(33 113)">
+  <text class="name">Hip end with a girder and jacks</text>
+  <text class="note" y="26">Plan of one end of a prefabricated truss layout</text>
+  <g transform="translate(4 54)">
+    <rect x="0" y="0" width="346" height="220" fill="#edf2f3" stroke="#526878" stroke-width="2"/>
+    <path class="truss" d="M40 0V220 M92 0V220 M145 0V220"/>
+    <path class="girder" d="M217 0V220"/>
+    <path class="truss" d="M217 81H346 M217 110H346 M217 139H346 M249 0V41 M249 220V179 M275 0V30 M275 220V190"/>
+    <path class="hip" d="M346 0 84 110 346 220"/>
+    <path d="M0 110H84" stroke="#343470" stroke-width="2" stroke-dasharray="4 5"/>
+    <path class="leader" d="M145 222v17H14 M217 222v36h-75 M327 139h34v60"/>
+    <text x="0" y="260" class="small">Step-down trusses</text>
+    <text x="140" y="278" class="small">Hip girder</text>
+    <text x="366" y="204" class="small">End jacks</text>
+    <text x="366" y="225" class="small">End wall</text>
+    <path class="leader" d="M346 212h14"/>
+  </g>
+  <text class="small" y="361">The girder collects jack and hip framing loads.</text>
+  <g transform="translate(9 389)">
+    <path class="truss" d="M2 72 116 22H204L318 72Z M2 72H318 M68 72 116 22 159 72 204 22 252 72"/>
+    <path d="M2 73-4 83H8Z M318 73l-6 10h12Z" fill="#526878"/>
+    <text class="small" x="122" y="15">Top chord</text>
+    <text class="small" x="139" y="53">Webs</text>
+    <text class="small" x="83" y="91">Bottom chord</text>
+    <text class="small" x="330" y="72">Bearing</text>
+    <text class="small" x="330" y="29">Step-down truss</text>
+    <text class="small" x="330" y="48">Elevation</text>
+    <path class="leader" d="M322 73h6"/>
+  </g>
+</g>
+<g transform="translate(557 113)">
+  <text class="name">Open valley over a solid deck</text>
+  <text class="note" y="26">Section across the valley · flow runs along the pan</text>
+  <g transform="translate(15 49)">
+    <path d="M48 119 246 207 444 119 444 140 246 228 48 140Z" fill="#d9e1e6"/>
+    <path d="M211 194 246 210 281 194V230H211Z" fill="#c4cdd6" stroke="#526878" stroke-width="2"/>
+    <path class="deck" d="M42 108 246 200 450 108"/>
+    <path class="membrane" d="M42 101 246 192 450 101"/>
+    <path d="M157 149 246 188 335 149" stroke="#4e7b68" stroke-width="6" fill="none"/>
+    <path d="M155 134 246 176 337 134" stroke="#08758a" stroke-width="5" fill="none"/>
+    <path class="metal" d="M43 86 79 102 79 85 86 88 86 105 175 145 173 153 164 149 M449 86 413 102 413 85 406 88 406 105 317 145 319 153 328 149"/>
+    <path d="M91 122 84 119V102 M401 122 408 119V102" stroke="#343470" stroke-width="2.5" fill="none"/>
+    <path class="leader" d="M84 86V46H26 M90 117l24 19v88H22 M246 175V61h-52 M332 158l42 26h98 M380 140l56 53v33h37 M263 221v43h39"/>
+    <text class="small" x="25" y="41">Standing seam panel</text>
+    <text class="small" x="22" y="244">Concealed clip</text>
+    <text class="small" x="191" y="55">Open metal valley pan</text>
+    <text class="small" x="375" y="179">Valley membrane</text>
+    <text class="small" x="435" y="244">Structural deck</text>
+    <text class="small" x="308" y="270">Framing / blocking</text>
+    <path d="M157 107 197 126" stroke="#08758a" stroke-width="2" marker-end="url(#arrow)"/><path d="M335 107 295 126" stroke="#08758a" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <text class="small" y="361">Cut panels drain into the pan. The deck and framing support it.</text>
+</g>
+</svg>

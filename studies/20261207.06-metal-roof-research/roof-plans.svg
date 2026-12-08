@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="420" viewBox="0 0 1150 420" role="img" aria-labelledby="title desc">
+<title id="title">Three hip and valley roof plans</title>
+<desc id="desc">The garage hip cap has four hips, one ridge and no valleys. An L-shaped hip roof has one valley. A T-shaped cross hip has two valleys that drain from the wing ridge to inside corners.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6z" fill="#08758a"/></marker>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172d3d}.heading{font-size:29px;font-weight:bold}.name{font-size:21px;font-weight:bold}.note{font-size:16px}.small{font-size:15px}
+    .roof{fill:#e2edf0;stroke:#526878;stroke-width:2}.face{fill:#c5dce3}.ridge{stroke:#343470;stroke-width:4;fill:none}.hip{stroke:#96601f;stroke-width:3;fill:none}.valley{stroke:#09798f;stroke-width:4;stroke-dasharray:7 4;fill:none}.water{stroke:#08758a;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1150" height="420" fill="#f8faf9"/>
+<text x="32" y="42" class="heading">How roof shape changes drainage</text>
+<text x="32" y="67" class="note">Schematic plans · equal face pitches and level eaves · blue arrows show runoff</text>
+
+<g transform="translate(32 109)">
+  <text class="name" y="0">Garage upper cap</text>
+  <text class="note" y="25">Four hips, one short ridge</text>
+  <svg x="10" y="49" width="290" height="205" viewBox="-3 -20 246 205">
+    <path class="roof" d="M0 0H240V180H0Z"/>
+    <path class="face" d="M0 0 90 90 0 180Z M240 0 150 90 240 180Z"/>
+    <path class="hip" d="M0 0 90 90 0 180 M240 0 150 90 240 180"/>
+    <path class="ridge" d="M90 90H150"/>
+    <path class="water" d="M120 73V28"/><path class="water" d="M120 107V152"/>
+    <path class="water" d="M62 90H22"/><path class="water" d="M178 90H218"/>
+  </svg>
+  <text class="small" x="0" y="270">Every face drains to a perimeter eave.</text>
+</g>
+<g transform="translate(410 109)">
+  <text class="name" y="0">L-shaped hip roof</text>
+  <text class="note" y="25">Two ridge legs, one valley</text>
+  <svg x="4" y="49" width="285" height="205" viewBox="-4 -4 228 213">
+    <path class="roof" d="M0 0H220V100H100V205H0Z"/>
+    <path class="face" d="M0 0H220L170 50H50Z M0 0 50 50V155L0 205Z M100 205 50 155 0 205Z"/>
+    <path class="hip" d="M0 0 50 50 M220 0 170 50 220 100 M0 205 50 155 100 205"/>
+    <path class="ridge" d="M170 50H50V155"/>
+    <path class="valley" d="M50 50 100 100"/>
+    <path class="water" d="M76 56V72"/><path class="water" d="M55 77H71"/><path class="water" d="M83 84 96 97"/>
+  </svg>
+  <text class="small" x="0" y="270">The valley drains at the inside corner.</text>
+</g>
+<g transform="translate(790 109)">
+  <text class="name" y="0">T-shaped cross hip</text>
+  <text class="note" y="25">Main ridge and wing ridge, two valleys</text>
+  <svg x="0" y="49" width="295" height="205" viewBox="-4 -4 248 203">
+    <path class="roof" d="M0 0H240V100H165V195H75V100H0Z"/>
+    <path class="face" d="M0 0 50 50 0 100Z M240 0 190 50 240 100Z M120 150 165 195H75Z M120 55 165 100V195L120 150Z"/>
+    <path class="hip" d="M0 0 50 50 0 100 M240 0 190 50 240 100 M75 195 120 150 165 195"/>
+    <path class="ridge" d="M50 50H190 M120 55V150"/>
+    <path class="valley" d="M75 100 120 55 165 100"/>
+    <path class="water" d="M92 82 79 96"/><path class="water" d="M148 82 161 96"/><path class="water" d="M119 168V187"/>
+    <path class="water" d="M112 106H84"/><path class="water" d="M128 106H156"/>
+  </svg>
+  <text class="small" x="0" y="270">The narrower wing meets the main slope.</text>
+</g>
+<g transform="translate(32 403)">
+  <path class="ridge" d="M0 0H23"/><text class="small" x="32" y="5">Ridge</text>
+  <path class="hip" d="M110 0H133"/><text class="small" x="142" y="5">Hip</text>
+  <path class="valley" d="M200 0H223"/><text class="small" x="232" y="5">Valley</text>
+  <path d="M310 0H333" stroke="#526878" stroke-width="2"/><text class="small" x="342" y="5">Eave</text>
+</g>
+</svg>
