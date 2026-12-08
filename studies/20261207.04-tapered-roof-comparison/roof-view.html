@@ -19,17 +19,18 @@ main{position:relative;min-height:0;overflow:hidden}canvas{display:block;positio
 </style>
 <header>
   <a href="../20261207.02-openscad-garage/garage-3d.html">Accepted garage</a>
-  <h1>Roof framing options</h1>
+  <h1>Garage roof</h1>
   <div class="toolbar">
-    <div role="group" aria-label="Roof model"><button data-option="rafters" aria-pressed="true">Tapered rafters</button><button data-option="hips" aria-pressed="false">Hip trusses</button></div>
-    <div role="group" aria-label="Camera"><button data-camera="iso" aria-pressed="true">3D</button><button data-camera="side" aria-pressed="false">Side profile</button><button data-camera="plan" aria-pressed="false">Plan</button></div>
+    <div role="group" aria-label="Roof framing"><button data-option="trusses" aria-pressed="true">Tapered trusses</button><button data-option="rafters" aria-pressed="false">Tapered rafters</button></div>
+    <div role="group" aria-label="Roof skin"><button data-skin="on" aria-pressed="false">Roof on</button><button data-skin="ghost" aria-pressed="true">Roof ghost</button><button data-skin="off" aria-pressed="false">Roof off</button></div>
+    <div role="group" aria-label="Camera"><button data-camera="iso" aria-pressed="true">Garage view</button><button data-camera="close" aria-pressed="false">Roof close-up</button><button data-camera="side" aria-pressed="false">Side profile</button></div>
   </div>
   <p id="description"></p>
 </header>
 <main aria-label="Interactive roof framing model"><p id="status" role="status">Loading roof geometry…</p></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.module.js"}}</script>
 <script type="module">
-const parts = /*DATA*/;
+const {parts, context} = /*DATA*/;
 const status = document.querySelector('#status');
 try {
   const [THREE, {OrbitControls}, {STLLoader}] = await Promise.all([
@@ -51,14 +52,24 @@ try {
   const light=new THREE.DirectionalLight(0xffffff,1.1);
   light.position.set(-6000,-7000,8500);
   scene.add(light);
-  const model = {rafters:new THREE.Group(),hips:new THREE.Group()};
+  const model = {rafters:new THREE.Group(),trusses:new THREE.Group(),skin:new THREE.Group(),context:new THREE.Group()};
+  const bytesOf = text => Uint8Array.from(atob(text), c=>c.charCodeAt(0)).buffer;
   for(const part of parts) {
-    const bytes=Uint8Array.from(atob(part.stl),c=>c.charCodeAt(0));
-    const geo=new STLLoader().parse(bytes.buffer);
+    const geo=new STLLoader().parse(bytesOf(part.stl));
     const material=new THREE.MeshStandardMaterial({color:new THREE.Color(part.color).convertSRGBToLinear(),roughness:.65});
     const mesh=new THREE.Mesh(geo,material);
     const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),new THREE.LineBasicMaterial({color:0x25333e,transparent:true,opacity:.38}));
     model[part.option].add(mesh,edges);
+  }
+  for (const [name,data] of Object.entries(context)) {
+    const geo=new THREE.BufferGeometry();
+    const packed=new Int32Array(bytesOf(data.p));
+    geo.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(packed,x=>x*.01),3));
+    const index=data.w===2 ? new Uint16Array(bytesOf(data.i)) : new Uint32Array(bytesOf(data.i));
+    geo.setIndex(new THREE.BufferAttribute(index,1));
+    const surface=name==='Solar roof' ? '#51616a' : data.category==='frame' ? '#8d989d' : data.color;
+    const material=new THREE.MeshStandardMaterial({color:new THREE.Color(surface).convertSRGBToLinear(),roughness:.85,flatShading:true});
+    model.context.add(new THREE.Mesh(geo,material));
   }
   scene.add(...Object.values(model));
   const roof = new THREE.Box3().setFromObject(model.rafters);
@@ -67,20 +78,21 @@ try {
     element.className='marker'; element.textContent=text; stage.append(element);
     return {element, point:new THREE.Vector3(roof.max.x,(1-span)*roof.min.y+span*roof.max.y,roof.max.z)};
   });
-  let option='rafters', view='iso';
+  let option='trusses', view='iso';
   function draw() {
     renderer.render(scene,camera);
     for(const {element,point} of labels){
       const p=point.clone().project(camera);
-      element.hidden=option!=='rafters'||view==='plan'||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z>1||p.z< -1;
+      element.hidden=option!=='rafters'||view==='iso'||Math.abs(p.x)>1||Math.abs(p.y)>1||p.z>1||p.z< -1;
       element.style.left=`${(p.x+1)*50}%`;
       element.style.top=`${(1-p.y)*50}%`;
     }
   }
   function fit() {
-    const box=new THREE.Box3().setFromObject(model[option]);
+    const box=new THREE.Box3().setFromObject(view==='iso' ? model.context : model[option]);
+    if(view==='iso') box.union(new THREE.Box3().setFromObject(model.skin));
     const center=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3());
-    const direction=new THREE.Vector3(...{iso:[1,-.48,.36],side:[1,0,.045],plan:[0,-.001,1]}[view]).normalize();
+    const direction=new THREE.Vector3(...{iso:[1,-.86,.68],close:[1,-.48,.38],side:[1,0,.04]}[view]).normalize();
     const distance=size.length()*1.34/Math.min(1, Math.max(camera.aspect,.3));
     controls.target.copy(center);
     camera.position.copy(center).addScaledVector(direction,distance);
@@ -88,12 +100,24 @@ try {
   }
   function select(next) {
     option=next;
-    for(const [id,object] of Object.entries(model)) object.visible=id===option;
+    model.rafters.visible=option==='rafters';
+    model.trusses.visible=option==='trusses';
     for(const button of document.querySelectorAll('[data-option]')) button.setAttribute('aria-pressed',String(button.dataset.option===option));
     document.querySelector('#description').textContent=option==='rafters'
       ? 'Seven north–south rafters. The blue webs deepen from 4 inches at the bearings to 10 inches at midspan.'
-      : 'Four blue hip trusses rise from the corners to the short ridge. The ridge, perimeter, and ties are shown in copper.';
+      : 'Four simple tapered trusses run from the clerestory to the north eave, under the existing roof shape.';
     fit();
+  }
+  function setSkin(mode) {
+    model.skin.visible=mode!=='off';
+    for(const child of model.skin.children) {
+      child.material.transparent=mode==='ghost'||child.isLineSegments;
+      child.material.opacity=child.isLineSegments ? .55 : mode==='ghost' ? .38 : 1;
+      child.material.depthWrite=mode==='on' && !child.isLineSegments;
+      child.material.needsUpdate=true;
+    }
+    for(const button of document.querySelectorAll('[data-skin]')) button.setAttribute('aria-pressed',String(button.dataset.skin===mode));
+    draw();
   }
   function resize(){
     const {width,height}=stage.getBoundingClientRect();
@@ -101,6 +125,7 @@ try {
     renderer.setSize(width,height,false); camera.aspect=width/height; camera.updateProjectionMatrix(); draw();
   }
   for(const button of document.querySelectorAll('[data-option]')) button.addEventListener('click',()=>select(button.dataset.option));
+  for(const button of document.querySelectorAll('[data-skin]')) button.addEventListener('click',()=>setSkin(button.dataset.skin));
   for(const button of document.querySelectorAll('[data-camera]')) button.addEventListener('click',()=>{
     view=button.dataset.camera;
     for(const other of document.querySelectorAll('[data-camera]')) other.setAttribute('aria-pressed',String(other===button));
@@ -108,7 +133,7 @@ try {
   });
   controls.addEventListener('change',draw);
   new ResizeObserver(resize).observe(stage);
-  resize(); select(option); status.hidden=true;
+  resize(); select(option); setSkin('ghost'); status.hidden=true;
 } catch(error) {
   status.textContent='Could not load the 3D roof geometry.';
   console.error(error);

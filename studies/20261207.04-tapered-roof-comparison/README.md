@@ -1,6 +1,6 @@
 # Upper roof cap · tapered rafters versus hip trusses
 
-[Open the interactive 3D roof framing options](../../viz/20261207.05-roof-framing/garage-3d.html). The default view shows all seven tapered rafters. **Side profile** makes the depth change easy to see. **Hip trusses** switches to the four-hip system.
+[Open the garage roof in 3D](../../viz/20261207.05-roof-framing/garage-3d.html). The viewer shows the accepted roof skin over four simple north–south tapered trusses, with the solid-web rafters as an alternate. The simple trusses are a new geometry concept. The four-hip calculations below document the earlier experimental network.
 
 ![Side-by-side roof plans and member profiles](roof-options.svg)
 
