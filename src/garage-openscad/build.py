@@ -245,6 +245,7 @@ def export_models(openscad, model, output, frame, cuts, view_id='accepted', resu
                   current=view['id'] == view_id) for view in views]
     view = dict(title='Garage renovation', sub=current['description'], models=links,
                 initialPreset='assembly' if view_id == 'accepted' else 'frame',
+                initialColor=current.get('color', 'white'),
                 dims=' × '.join(f'{size/1000:.2f}' for size in upper-lower) + ' m (E–W × N–S × H)',
                 lower=lower.tolist(), upper=upper.tolist(),
                 hasResults=bool(results), utilisation=visualize.UTIL_STOPS,

@@ -16,7 +16,8 @@ the largest version number or newest modification time. The current 3-D frame is
 The [accepted garage assembly](20261207.02-openscad-garage/garage-3d.html) uses
 OpenSCAD and three.js for category visibility, sections, and measurement. The
 [model registry](assembly-models.json) links the accepted assembly and separate
-experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html).
+experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html)
+and [roof joint trial](20261207.04-connection-load-paths/garage-3d.html).
 
 ## Revision workflow
 

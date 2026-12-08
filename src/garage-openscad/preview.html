@@ -546,7 +546,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   $('edges').addEventListener('change', e => { edgesOn = e.target.checked; ITEMS.forEach(applyItem); });
   $('grid').addEventListener('change', e => { gridHolder.visible = e.target.checked; queueDraw(); });
   $('reset').addEventListener('click', () => {
-    applyPreset(VIEW.initialPreset ?? 'assembly'); applyColor('white');
+    applyPreset(VIEW.initialPreset ?? 'assembly'); applyColor(VIEW.initialColor ?? 'white');
     explode = 0; $('explode').value = 0; $('explodeVal').textContent = '0 mm';
     cutAxis = 'none'; cutFlip = false; cutPos = 0; $('cut').value = 'none'; edgesOn = true; $('edges').checked = true;
     $('grid').checked = gridHolder.visible = true;
@@ -662,7 +662,8 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  resize(); applyTheme(); applyPreset(VIEW.initialPreset ?? 'assembly'); applyCut(); setView('iso');
+  resize(); applyTheme(); applyPreset(VIEW.initialPreset ?? 'assembly');
+  applyColor(VIEW.initialColor ?? 'white'); applyCut(); setView('iso');
 })();
 </script>
 </body>
