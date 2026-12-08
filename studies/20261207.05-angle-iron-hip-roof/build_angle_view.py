@@ -51,7 +51,7 @@ def main():
                               stl=b64encode(stl.read_bytes()).decode('ascii')))
 
     data = dict(parts=parts, context=context_meshes(), configuration=CONFIGURATION)
-    template = (ROOF_STUDY / 'roof-view.html').read_text()
+    template = (ROOF_STUDY / 'roof-view.html.in').read_text()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(template.replace('/*DATA*/', json.dumps(data)))
 

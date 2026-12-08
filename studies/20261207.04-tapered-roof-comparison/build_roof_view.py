@@ -101,7 +101,7 @@ def main():
         path=out/f'{part.kind}.stl'
         export_stl(args.openscad,model,path,part)
         parts.append(dict(name=part.name,option=part.category,color=part.color,stl=b64encode(path.read_bytes()).decode('ascii')))
-    html=(HERE/'roof-view.html').read_text().replace('/*DATA*/',json.dumps(dict(parts=parts, context=context_meshes(), rafterLabels=labels)))
+    html=(HERE/'roof-view.html.in').read_text().replace('/*DATA*/',json.dumps(dict(parts=parts, context=context_meshes(), rafterLabels=labels)))
     (out/'garage-3d.html').write_text(html)
 
 
