@@ -132,7 +132,12 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 </head>
 <body>
 
-<div class="app">
+<main id="viewer-status" class="panel" hidden aria-live="polite"></main>
+<template id="template-help">
+  <h1>Garage viewer source template</h1>
+  <p>Open the generated <a href="../../viz/20261207.02-openscad-garage/garage-3d.html">garage viewer</a> to see the model.</p>
+</template>
+<div class="app" id="viewer-app">
   <aside class="panel" aria-label="Parts and view controls">
     <header>
       <nav class="nav" id="model-views" aria-label="Garage models" hidden></nav>
@@ -217,6 +222,17 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 <script>/*DATA*/</script>
 <script>
 (() => {
+  if (typeof VIEW === 'undefined' || typeof THREE === 'undefined' || !THREE.OrbitControls) {
+    document.getElementById('viewer-app').hidden = true;
+    const status = document.getElementById('viewer-status');
+    status.hidden = false;
+    if (typeof VIEW === 'undefined') {
+      status.append(document.getElementById('template-help').content.cloneNode(true));
+    } else {
+      status.textContent = 'The 3D library could not load. Check the connection to cdn.jsdelivr.net and reload the viewer.';
+    }
+    return;
+  }
   const GROUPS = [
     {id: 'building', name: 'Building', items: [
       {id: 'frame', label: 'Frame'},
