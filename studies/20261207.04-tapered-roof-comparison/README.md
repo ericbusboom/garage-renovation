@@ -32,6 +32,23 @@ I rerouted the accepted upper cap’s dead and roof live loads to the two propos
 
 The tapered system is the lighter primary-member trial. The hip system produces the clearer shift away from the clerestory beam, with a heavier trial takeoff. The weights have different boundaries because the modeled space truss includes ties and perimeter bars, while the tapered beam takeoff excludes its collectors. Neither roof is selected for the accepted model.
 
+## Purchase options · December 7, 2026
+
+Buy the finished roof framing. The experimental members in this study communicate the envelope to suppliers. Once a system is selected, use the supplier's engineered layout and submittal to define the garage model.
+
+| Supplier | What to request |
+|---|---|
+| **Integra Steel Truss** · Banning, California · **951-922-8430** | First quote. Integra offers cold-formed steel roof truss design, shop fabrication, and sealed drawings. Ask whether its standard low-profile truss family can be used for a small San Diego roof package, or whether it can supply the complete hip set to order. [Fabrication and engineering](https://www.integrasteeltruss.com/about-us/) · [California contact](https://www.integrasteeltruss.com/contact/) |
+| **Steel Truss & Supply** · Palo Cedro, California · **530-365-3700** | Comparison quote. It offers standard open-web and specialty cold-formed steel trusses with in-house engineering. Confirm whether it will take a small order for delivery to San Diego. [Truss services and contact](https://steeltrusssupply.com/steel-trusses/) |
+
+Stock steel trusses exist. Best Buy Metals publishes standard 4:12 gables and 1:12 lean-to trusses, with other gable slopes by special order. I did not verify a stock truss that fits the accepted shallow hip cap and the modeled bearing locations. [Stock and special-order brochure](https://www.bestbuymetalroofing.com/wp-content/uploads/sites/2/2022/05/steel-trusses-brochure-bbm-2022.pdf#page=2)
+
+### Quote brief
+
+> Please quote a complete shop-built, cold-formed steel truss package for the upper hip cap of a garage in San Diego, CA 92109. The current bearing centerlines are 16 ft 5 in. apart north–south. The outer cap plan is approximately 21 ft 8½ in. by 17 ft 8 in., with 18 in. from eave to ridge and a short east–west ridge. We can send the model and bearing layout. Please propose the lowest-cost standard truss system that fits the envelope, including its required hip/end framing. If a supplier-engineered set is the better fit, quote it as a completed package. Please identify what is included, truss profiles and spacing, bearing and uplift reactions, permanent bracing, sealed submittals, delivery cost, lead time, and any minimum order. The solar slope and east lean-to are outside this quote.
+
+The 197 in. dimension is between modeled bearing centerlines. The supplier and project engineer should confirm clear span, seat geometry on the steel, and project design loads from the drawings before a system is selected. No vendor has confirmed a fit, price, or lead time.
+
 ## Reproduce
 
 From the repository root, use the garage Python environment and run `python studies/20261207.04-tapered-roof-comparison/compare.py` and then `python studies/20261207.04-tapered-roof-comparison/draw.py`. [Calculation results](comparison.json).
