@@ -22,7 +22,7 @@ PARTS = [
 ]
 
 
-def simple_trusses(frame, pairs):
+def roof_profiles(frame, pairs):
     nodes, _, rise = concept.geometry()
     fascia, soffit, lip = concept.scad_dimensions('roofs.scad', ('fascia_depth', 'soffit_overhang', 'fascia_thickness'))
     post_half, = concept.scad_dimensions('walls.scad', ('post_half',))
@@ -32,20 +32,27 @@ def simple_trusses(frame, pairs):
     east, north = ne[:2] + overhang
     run = (north-south)/2
     eave = max(concept.roof_beam_top(frame,n) for n in ('R-W3','R-W4','E.top','W.top')) + fascia
-    out = []
-    for s, n in [*pairs[1:3], *pairs[-3:-1]]:
+    profiles = []
+    for s, n in pairs:
         x, y0, z0 = frame.xyz(s)
         y1 = frame.xyz(n)[1]
         shoulder = min(x-west,east-x,run)
         mid = (y0+y1)/2
         stations = sorted({y0, y1, mid, south+shoulder, north-shoulder})
         stations = [y for y in stations if y0 <= y <= y1]
-        bottom = [[x,y,z0+1] for y in stations]
-        top = [[x,y,eave + rise*min(shoulder,y-south,north-y)/run-1.5] for y in stations]
+        profiles.append((x,z0,[[y,eave + rise*min(shoulder,y-south,north-y)/run] for y in stations]))
+    return profiles
+
+
+def simple_trusses(profiles):
+    out = []
+    for x,z0,profile in [*profiles[1:3], *profiles[-3:-1]]:
+        bottom = [[x,y,z0+1] for y,_ in profile]
+        top = [[x,y,z-1.5] for y,z in profile]
         out += [[a,b,2] for chord in (bottom,top) for a,b in zip(chord,chord[1:])]
         out += [[a,b,1.5] for a,b in zip(bottom,top)]
-        out += [[bottom[i],top[i+1],1.5] if i < (len(stations)-1)/2 else [top[i],bottom[i+1],1.5]
-                for i in range(len(stations)-1)]
+        out += [[bottom[i],top[i+1],1.5] if i < (len(top)-1)/2 else [top[i],bottom[i+1],1.5]
+                for i in range(len(top)-1)]
     return out
 
 
@@ -53,20 +60,22 @@ def write_model(path):
     results = json.loads((HERE / 'comparison.json').read_text())
     rafter = results['tapered_rafters']['typical']
     frame, _, info = lean_to_rafters.build()
-    ends, middle = rafter['depth_in']
+    ends = rafter['depth_in'][0]
     profile = rafter['profile']
-    roof_ends = []
-    pairs = cap_bearing_pairs(frame)
-    for south, north in pairs:
-        a, b = frame.xyz(south), frame.xyz(north)
-        roof_ends.append([a[0], a[1], b[1], a[2]])
-    data = dict(end_depth=ends, mid_depth=middle, flange_width=profile['flange_width'],
+    profiles = roof_profiles(frame, cap_bearing_pairs(frame))
+    rafters = [[x,[[y,z-.5] for y,z in points]] for x,_,points in profiles]
+    data = dict(end_depth=ends, flange_width=profile['flange_width'],
                 flange_thickness=profile['flange_t'], web_thickness=profile['web_t'],
-                rafters=roof_ends, truss_members=simple_trusses(frame,pairs),
+                rafters=rafters, truss_members=simple_trusses(profiles),
                 frame_members=frame_data(frame,info['cuts']))
     definitions = '\n'.join(f'{k} = {json.dumps(v)};' for k,v in data.items())
     modules = [(SOURCE/name).read_text() for name in ('frame.scad','walls.scad','roofs.scad')]
     path.write_text('\n'.join([definitions,*modules,(HERE/'roof-framing.scad').read_text()]))
+    x, points = rafters[len(rafters)//2]
+    bottom = points[0][1] - ends
+    mid = points[len(points)//2]
+    return [dict(text='4 in. at the bearing', point=[v*25.4 for v in (x,*points[-1])]),
+            dict(text=f'{mid[1]-bottom:.1f} in. at the center', point=[v*25.4 for v in (x,*mid)])]
 
 
 def context_meshes():
@@ -86,13 +95,13 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True,exist_ok=True)
     model=out/'roof-framing.scad'
-    write_model(model)
+    labels = write_model(model)
     parts=[]
     for part in PARTS:
         path=out/f'{part.kind}.stl'
         export_stl(args.openscad,model,path,part)
         parts.append(dict(name=part.name,option=part.category,color=part.color,stl=b64encode(path.read_bytes()).decode('ascii')))
-    html=(HERE/'roof-view.html').read_text().replace('/*DATA*/',json.dumps(dict(parts=parts, context=context_meshes())))
+    html=(HERE/'roof-view.html').read_text().replace('/*DATA*/',json.dumps(dict(parts=parts, context=context_meshes(), rafterLabels=labels)))
     (out/'garage-3d.html').write_text(html)
 
 

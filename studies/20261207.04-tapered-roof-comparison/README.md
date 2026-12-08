@@ -1,6 +1,6 @@
 # Upper roof cap · tapered rafters versus hip trusses
 
-[Open the garage roof in 3D](../../viz/20261207.05-roof-framing/garage-3d.html). The viewer shows the accepted roof skin over four simple north–south tapered trusses, with the solid-web rafters as an alternate. The simple trusses are a new geometry concept. The four-hip calculations below document the earlier experimental network.
+[Open the garage roof in 3D](../../viz/20261207.05-roof-framing/garage-3d.html). The viewer shows the accepted roof skin over four simple north–south tapered trusses, with the solid-web rafters as an alternate. The simple trusses are a new geometry concept. The four-hip calculations below document the earlier experimental network. The solid-web CAD option now follows each local hip profile with a level bottom flange. The 4-to-10 in. beam calculation below is the earlier idealized sizing study.
 
 ![Side-by-side roof plans and member profiles](roof-options.svg)
 

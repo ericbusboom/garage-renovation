@@ -30,7 +30,7 @@ main{position:relative;min-height:0;overflow:hidden}canvas{display:block;positio
 <main aria-label="Interactive roof framing model"><p id="status" role="status">Loading roof geometry…</p></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.module.js"}}</script>
 <script type="module">
-const {parts, context} = /*DATA*/;
+const {parts, context, rafterLabels} = /*DATA*/;
 const status = document.querySelector('#status');
 try {
   const [THREE, {OrbitControls}, {STLLoader}] = await Promise.all([
@@ -72,13 +72,14 @@ try {
     model.context.add(new THREE.Mesh(geo,material));
   }
   scene.add(...Object.values(model));
-  const roof = new THREE.Box3().setFromObject(model.rafters);
-  const labels = [[1,'4 in. at the end'],[.5,'10 in. at midspan']].map(([span,text])=>{
+  const labels = rafterLabels.map(({text,point})=>{
     const element=document.createElement('span');
     element.className='marker'; element.textContent=text; stage.append(element);
-    return {element, point:new THREE.Vector3(roof.max.x,(1-span)*roof.min.y+span*roof.max.y,roof.max.z)};
+    return {element, point:new THREE.Vector3(...point)};
   });
-  let option='trusses', view='iso';
+  const params = new URLSearchParams(location.search);
+  let option=params.get('framing')==='rafters' ? 'rafters' : 'trusses';
+  let view=['close','side'].includes(params.get('view')) ? params.get('view') : 'iso';
   function draw() {
     renderer.render(scene,camera);
     for(const {element,point} of labels){
@@ -104,7 +105,7 @@ try {
     model.trusses.visible=option==='trusses';
     for(const button of document.querySelectorAll('[data-option]')) button.setAttribute('aria-pressed',String(button.dataset.option===option));
     document.querySelector('#description').textContent=option==='rafters'
-      ? 'Seven north–south rafters. The blue webs deepen from 4 inches at the bearings to 10 inches at midspan.'
+      ? 'Seven north–south rafters. The top flanges follow the hip roof, and the bottom flanges stay level.'
       : 'Four simple tapered trusses run from the clerestory to the north eave, under the existing roof shape.';
     fit();
   }
@@ -133,6 +134,7 @@ try {
   });
   controls.addEventListener('change',draw);
   new ResizeObserver(resize).observe(stage);
+  for(const button of document.querySelectorAll('[data-camera]')) button.setAttribute('aria-pressed',String(button.dataset.camera===view));
   resize(); select(option); setSkin('ghost'); status.hidden=true;
 } catch(error) {
   status.textContent='Could not load the 3D roof geometry.';

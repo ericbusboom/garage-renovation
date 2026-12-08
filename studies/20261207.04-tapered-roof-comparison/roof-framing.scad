@@ -6,22 +6,24 @@ module web_profile(x, points, thickness) {
         linear_extrude(height=thickness) polygon(points);
 }
 
-module tapered_rafter(x, south, north, top, detail) {
-    middle = (south+north)/2;
-    bottom = [[south,top-end_depth], [middle,top-mid_depth], [north,top-end_depth]];
+module tapered_rafter(x, top, detail) {
+    south = top[0].x;
+    north = top[len(top)-1].x;
+    bottom = top[0].y-end_depth;
+    underside = [for (i=[len(top)-1:-1:0]) [top[i].x,top[i].y-flange_thickness]];
     if (detail == "webs")
-        web_profile(x, concat([for (p=bottom) [p.x,p.y+flange_thickness]],
-                             [[north,top-flange_thickness], [south,top-flange_thickness]]), web_thickness);
+        web_profile(x, concat([[south,bottom+flange_thickness],[north,bottom+flange_thickness]],
+                              underside), web_thickness);
     else {
-        translate([x-flange_width/2,south,top-flange_thickness])
+        translate([x-flange_width/2,south,bottom])
             cube([flange_width,north-south,flange_thickness]);
-        web_profile(x, concat(bottom,[for (i=[2:-1:0]) [bottom[i].x,bottom[i].y+flange_thickness]]), flange_width);
+        web_profile(x, concat(top,underside), flange_width);
     }
 }
 
 scale(25.4) {
     if (part == "webs" || part == "flanges")
-        for (rafter=rafters) tapered_rafter(rafter[0],rafter[1],rafter[2],rafter[3],part);
+        for (rafter=rafters) tapered_rafter(rafter[0],rafter[1],part);
     if (part == "trusses")
         for (member=truss_members) {
             // Overlap members at the joint so the rendering mesh stays closed.
