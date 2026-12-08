@@ -46,6 +46,17 @@ lean_low = [member_start("BE").x + member_width("BE") / 2, steel_top("BE")];
 function lean_soffit(x) = lean_high.y + (x - lean_high.x) *
     (lean_low.y - lean_high.y) / (lean_low.x - lean_high.x);
 
+function stair_partition_thickness() = [member_start("BWI").x-wall_thickness, member_start("BWI").x];
+function stair_partition_outline() =
+    let(y = member_start("BWI").y, z = steel_top("BWI"),
+        clerestory = roof_clerestory(), sill = solar_soffit(clerestory)-1.8)
+    [[y,z], [stair_head,z], [stair_head,sill], [clerestory,sill], [y,solar_soffit(y)-3]];
+
+module stair_mural() {
+    x = stair_partition_thickness()[0] - 0.05;
+    panel("x", [x, x + 0.01], stair_partition_outline());
+}
+
 module garage_walls(kind="walls", id="") {
     west = member_start("BW").x;
     east_upper = member_start("BE.upper").x;
@@ -53,7 +64,7 @@ module garage_walls(kind="walls", id="") {
     south = member_start("B-SO").y;
     north = member_start("B-N").y;
     clerestory = slope_ends[1].y;
-    roof_top = max([for (member = ["R-W3", "R-W4", "E.top", "W.top"]) steel_top(member)]);
+    roof_top = flat_roof_top();
     loft_top = steel_top("B-1") + loft_deck_thickness;
     be_top = steel_top("BE");
     north_soffit = member_start("B-N").z - member_depth("B-N") / 2;
@@ -79,8 +90,6 @@ module garage_walls(kind="walls", id="") {
     euw = outside(eui, 1);
     west_glass = [wi - wall_thickness + 0.5, wi - 0.5];
     door_y = [ni, ni + wall_thickness - 0.5];
-    bwi = member_start("BWI");
-    sill = solar_soffit(clerestory) - 1.8;
     stops = concat([west], [for (i = [1:5]) member_start(str("CT.mullion.", i)).x], [east_upper]);
     cy = clerestory + 1.25;
     assert(member_start("E-S2").y == shed_south, "Shed posts must share the south wall line");
@@ -92,9 +101,7 @@ module garage_walls(kind="walls", id="") {
         ["WU3", "glazing", "x", west_glass, rectangle(clerestory, stair_head - decor_post_width / 2, loft_top, roof_top)],
         ["WU3B", "walls", "x", ww, rectangle(stair_head, w3, loft_split, roof_top)],
         ["WU4", "walls", "x", ww, rectangle(w3, north, loft_split, roof_top)],
-        ["IU1", "walls", "x", [bwi.x - wall_thickness, bwi.x],
-         [[bwi.y,steel_top("BWI")], [stair_head,steel_top("BWI")], [stair_head,sill],
-          [clerestory,sill], [bwi.y,solar_soffit(bwi.y) - 3]]],
+        ["IU1", "walls", "x", stair_partition_thickness(), stair_partition_outline()],
         ["NL1", "walls", "y", nw, rectangle(west, n1, 0, loft_split)],
         ["NL2", "doors", "y", door_y, rectangle(n1 + post_half, jamb - jamb_width / 2, 0, north_soffit)],
         ["NL3", "doors", "y", door_y, rectangle(jamb + jamb_width / 2, n2 - post_half, 0, north_soffit)],

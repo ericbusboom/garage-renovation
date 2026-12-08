@@ -13,6 +13,9 @@ the largest version number or newest modification time. The current 3-D frame is
 - [Analysis results](latest/analysis.json)
 - [Geometry](latest/geometry.json)
 
+The [garage assembly viewer](20261207.02-openscad-garage/garage-3d.html) uses
+OpenSCAD and three.js for category visibility, sections, and measurement.
+
 ## Revision workflow
 
 Small corrections to the active design regenerate files in the directory to

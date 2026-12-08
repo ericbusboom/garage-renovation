@@ -1,22 +1,27 @@
 # Garage OpenSCAD build
 
-The frame comes from the same `lean_to_rafters.build()` function used for the working structural view. It resolves the COMPAS baseline and the Python design revisions used by PyNite. `build.py` passes member IDs, endpoints, section dimensions, and rafter cut profiles to [`frame.scad`](frame.scad). The OpenSCAD profiles are display envelopes. HSS sections use their outside dimensions, and welds and connection hardware are outside this model’s scope.
+The frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and the Python design revisions used by PyNite. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
 
-[`walls.scad`](walls.scad) is the editable source for this build’s wall layout, including doors, glazing, the stairwell partition, and the nonstructural posts at the door and stairwell. It takes frame datums from the generated member records and retained opening measurements from `data/model/parameters.json` via `existing.py`. The retained south wall follows the working visualization’s 5 in. thickness. OpenSCAD extrudes the panels and cuts the openings.
+- [`walls.scad`](walls.scad) defines the walls, doors, glazing, and stairwell partition. It uses frame datums and the retained opening measurements from `data/model/parameters.json`. The retained south wall follows the structural visualization’s 5 in. thickness.
+- [`roofs.scad`](roofs.scad) defines the solar roof, hipped cap, lean-to, trim, and skylight from frame datums.
+- [`layout.scad`](layout.scad) defines the floors and editable location and size records for the cabinets, equipment envelopes, work surfaces, walkways, and machine clearance. Loft furniture and walkways follow the loft floor elevation. The placement records use the coordinate system of the current shop layout.
 
-## Build
+## Build and view
 
-Use a Python environment with PyNiteFEA 3.2.0, numpy, plotly, pillow, shapely, matplotlib, and trimesh. Use OpenSCAD with the Manifold backend. The command uses `openscad` from `PATH` or `/Applications/OpenSCAD.app` by default, and accepts `--openscad /path/to/openscad`.
+Use a Python environment with `PyNiteFEA==3.2.0`, numpy, plotly, pillow, shapely, matplotlib, and trimesh. The build uses OpenSCAD with the Manifold backend. It finds `openscad` on `PATH` or in `/Applications/OpenSCAD.app` and accepts `--openscad /path/to/openscad`.
 
 ```sh
 python src/garage-openscad/build.py /tmp/garage-openscad
+python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/garage-openscad
 ```
+
+Open [the viewer](http://127.0.0.1:8765/garage-3d.html) while the server is running.
 
 | Output | Use |
 |---|---|
-| `garage.scad` | Standalone generated assembly. To make a lasting change, edit `walls.scad` or the frame source, then rebuild. Set `part` to choose a category and `piece` to draw one member or panel. |
-| `frame.stl`, `walls.stl`, `doors.stl`, `glazing.stl` | OpenSCAD exports in millimetres, X east, Y north, Z up. |
-| `garage.glb` | Four named nodes in metres, with glTF’s Y-up convention. The southwest origin is shared with the structural model. |
-| `frame-and-walls.html` | Orbit preview with the GLB embedded. The page loads three.js 0.147.0 from jsDelivr. |
+| `garage.scad` | Standalone generated assembly. Set `part` and `piece` to isolate a component. Edit the source modules for changes you want to keep. |
+| `*.stl` | Separate OpenSCAD exports in millimetres, with X east, Y north, and Z up. |
+| `garage.glb` | Textured glTF binary in metres, with named components and category metadata. Uses glTF’s Y-up convention. |
+| `garage-3d.html` | The Robot Garage reference viewer adapted to whole-building categories. Meshes and the stairwell texture are embedded. The page loads three.js 0.147.0 from jsDelivr. |
 
-The September Plotly viewer still carries the engineering overlays, roof surfaces, floor and cabinet layout, equipment, and mural. This build starts the OpenSCAD migration with the frame and walls. The three.js sidebar will follow separately.
+The mural is a detail from Diego Rivera’s *Detroit Industry*, photographed by Mary Ann Sullivan. The reference image in `data/images/rivera-north-main-scene.jpg` is for personal and educational use.
