@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage frame and walls</title>
+<style>
+  :root{font:16px system-ui;color-scheme:light dark}
+  body{margin:0;display:grid;grid-template-rows:auto 1fr;min-height:100dvh}
+  header{padding:.8rem 1.25rem}
+  h1{font-size:1.2rem;margin:0 0 .25rem}
+  p{font-size:.875rem;margin:0}
+  main{position:relative;min-height:320px;background:#e6eaeb}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #status{position:absolute;margin:1rem;color:#1d2226}
+</style>
+<header><h1>Garage frame and walls</h1><p>Drag to orbit · Right-drag to pan · Scroll to zoom</p></header>
+<main aria-label="Interactive 3D view"><p id="status" role="status">Loading model…</p></main>
+<script type="importmap">
+  {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.module.js"}}
+</script>
+<script type="module">
+  const status = document.querySelector('#status');
+  try {
+    const vendor = 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/jsm/';
+    const [THREE, {OrbitControls}, {GLTFLoader}] = await Promise.all([
+      import('three'), import(vendor + 'controls/OrbitControls.js'),
+      import(vendor + 'loaders/GLTFLoader.js'),
+    ]);
+    const target = document.querySelector('main');
+    const renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    target.append(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#e6eaeb');
+    const camera = new THREE.PerspectiveCamera(35, 1, .05, 120);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9093, .7));
+    const key = new THREE.DirectionalLight(0xfff8ed, .8);
+    key.position.set(-6, 12, 8);
+    scene.add(key);
+    const bytes = Uint8Array.from(atob('/*GLB*/'), c => c.charCodeAt(0));
+    const {scene: garage} = await new GLTFLoader().parseAsync(bytes.buffer, '');
+    scene.add(garage);
+    const bounds = new THREE.Box3().setFromObject(garage);
+    const center = bounds.getCenter(new THREE.Vector3());
+    const span = bounds.getSize(new THREE.Vector3()).length();
+    const grid = new THREE.GridHelper(15, 15, 0xb5bec0, 0xcfd6d7);
+    grid.position.set(center.x, bounds.min.y - .02, center.z);
+    scene.add(grid);
+    controls.target.copy(center);
+    const direction = new THREE.Vector3(-1, .72, 1.25).normalize();
+    const distance = span * 1.72;
+    camera.position.copy(center).addScaledVector(direction, distance);
+    controls.update();
+    const draw = () => renderer.render(scene, camera);
+    controls.addEventListener('change', draw);
+    const resize = () => {
+      const {width, height} = target.getBoundingClientRect();
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+      draw();
+    };
+    const initialAspect = target.clientWidth / target.clientHeight;
+    if (initialAspect < .8) {
+      camera.position.copy(center).addScaledVector(direction, distance * .8 / initialAspect);
+      controls.update();
+    }
+    new ResizeObserver(resize).observe(target);
+    resize();
+    status.hidden = true;
+  } catch (error) {
+    status.textContent = 'The 3D model could not load.';
+    console.error(error);
+  }
+</script>
+</html>
