@@ -4,7 +4,7 @@ December 9, 2026 · Revision to [option B](../20261209.02-southeast-shed-opening
 using Eric's cyan laundry and red sink/bench markup. The current
 revision adds the outward swing and west-wall equipment elevation.
 
-[Top-down plan and west-wall elevation](../../viz/20261209.03-southeast-utility-layout/southeast-utility-plan.png)
+[Accepted drawing](../../plans/southeast-entry-utility.png) · [Study plan and west-wall elevation](../../viz/20261209.03-southeast-utility-layout/southeast-utility-plan.png)
 
 ## Entry and framing
 

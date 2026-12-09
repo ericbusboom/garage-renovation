@@ -17,9 +17,9 @@ Working files for the garage renovation, including the controlled report, COMPAS
 See [archive/reorganization-manifest.csv](archive/reorganization-manifest.csv) for the 2026-09-21 move record. Structural analyses in this repository are preliminary unless signed and sealed by the responsible engineer.
 
 The [garage assembly viewer](viz/latest/garage-3d.html)
-shows the frame, enclosure, and shop layout with category controls. The current
-coupled roof and garage analysis is available in
-[`viz/latest/analysis.json`](viz/latest/analysis.json). Visualization
+shows the frame, enclosure, and shop layout with category controls. The [accepted southeast drawing](plans/southeast-entry-utility.png) shows the
+entry and shed utility layout. The [coupled roof screening](viz/20261207.09-accepted-decked-garage/README.md)
+records the analysis of the previous layout. Visualization
 release directories use `YYYYMMDD.NN-<slug>`; see [`viz/README.md`](viz/README.md)
 for revision and rollback rules.
 

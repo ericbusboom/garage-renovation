@@ -8,6 +8,9 @@ stair_head = 128;
 decor_post_width = 3;
 jamb_width = 2;
 cut_overlap = 0.01;
+revised_shed = !is_undef(southeast_door);
+
+function shed_west_edge() = revised_shed ? southeast_door[1] : member_start("S1").x;
 
 function rectangle(a, b, sill, head) = [[a,sill], [b,sill], [b,head], [a,head]];
 function outside(face, direction) = direction > 0 ? [face, face + wall_thickness]
@@ -35,6 +38,12 @@ module retained_wall(axis, across, start, end, top, openings, kind) {
         if ((opening[2] == 0 && kind == "doors") || (opening[2] > 0 && kind == "glazing"))
             panel(axis, [across[0] + 1, across[1] - 1],
                   rectangle(opening[0], opening[1], opening[2], opening[3]));
+}
+
+module south_entry_leaf() {
+    height = [for (opening = south_openings) if (opening[2] == 0) opening[3]][0];
+    translate([southeast_door[0], southeast_door[2], 0])
+        cube([southeast_door[1] - southeast_door[0], southeast_door[3], height]);
 }
 
 slope_ends = [member_start("W.slope"), member_end("W.slope")];
@@ -85,7 +94,7 @@ module garage_walls(kind="walls", id="") {
     upper_left = shifted_door ? lower_left : nm2+1.5;
     upper_right = shifted_door ? jamb-center_half : nm-1.5;
     upper_head = shifted_door ? loft_top+north_soffit : roof_top;
-    shed_west = min(member_start("S1").x, member_start("E-S2").x);
+    shed_west = shed_west_edge();
     shed_east = max(member_start("S1").x, member_start("E-S2").x);
     shed_south = member_start("S1").y;
     wi = west + post_half;
@@ -136,7 +145,8 @@ module garage_walls(kind="walls", id="") {
              rectangle(stops[i], stops[i+1], solar_soffit(clerestory) - 2, roof_top)]
     ];
     for (row = panels)
-        if (row[1] == kind && (id == "" || id == row[0])) panel(row[2], row[3], row[4]);
+        if (row[1] == kind && (id == "" || id == row[0] || (kind == "doors" && id == "north-doors")))
+            panel(row[2], row[3], row[4]);
 
     if (id == "" || id == "WL1")
         retained_wall("x", [0, existing_west_thickness], 0, w3, loft_split, west_openings, kind);
@@ -144,7 +154,14 @@ module garage_walls(kind="walls", id="") {
         retained_wall("x", [existing_width - existing_east_thickness, existing_width],
                       0, existing_length, be_top, east_openings, kind);
     if (id == "" || id == "SL2")
-        retained_wall("y", [0, existing_south_thickness], 0, existing_width, loft_split, south_openings, kind);
+        retained_wall("y", [0, existing_south_thickness], 0,
+                      revised_shed ? southeast_door[0] : existing_width, loft_split, south_openings, kind);
+    if (revised_shed && kind == "walls" && (id == "" || id == "shed-west"))
+        panel("x", [shed_west, shed_west + southeast_wall_thickness],
+              rectangle(shed_south, existing_south_thickness, 0,
+                        member_start("Shed west beam").z - member_depth("Shed west beam") / 2));
+    if (revised_shed && kind == "doors" && (id == "" || id == "south-entry"))
+        south_entry_leaf();
 
     // Door stop and stairwell-window post are enclosure details.
     if (kind == "walls" && (id == "" || id == "NJ"))

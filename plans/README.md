@@ -1,5 +1,13 @@
-# Approved Plans
+# Accepted drawings
 
-This directory is reserved for approved drawings, primarily orthographic, isometric, and two-dimensional plan material.
+- [Southeast entry and shed utility layout](southeast-entry-utility.png) ·
+  Design layout accepted December 9, 2026. The drawing shows the 40-inch
+  outward-swinging entry, relocated S1 framing, and west-wall equipment
+  heights. Structural sizing and equipment installation coordination remain open.
+  [Accepted 3D release](../viz/20261209.05-accepted-southeast-layout/README.md)
 
-It is intentionally empty of drawings. The current controlled manifest contains no `reviewed`, `verified`, or `issued` drawing suitable for promotion here. Draft and exploratory drawings remain in `report/` or `studies/` with their existing status.
+Rebuild the drawing using the OpenSCAD environment's Matplotlib install.
+
+```sh
+MPLBACKEND=Agg python studies/20261209.03-southeast-utility-layout/draw_plan.py --accepted
+```

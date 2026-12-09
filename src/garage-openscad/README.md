@@ -1,6 +1,6 @@
 # Garage OpenSCAD build
 
-The retained frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and its Python design revisions. The default build replaces the flat cap framing with the decked angle roof in one coupled PyNite model. Use `--flat-cap` to rebuild the previous assembly. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
+The retained frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and its Python design revisions. The default build uses the decked angle-iron roof and the accepted southeast plan, with the selected layout in `data/model/accepted-southeast-layout.json`. Use `--flat-cap` to rebuild the previous assembly. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
 
 - [`walls.scad`](walls.scad) defines the walls, doors, glazing, and stairwell partition. It uses frame datums and the retained opening measurements from `data/model/parameters.json`. The retained south wall follows the structural visualization’s 5 in. thickness.
 - [`roofs.scad`](roofs.scad) defines the solar roof, hipped cap, lean-to, trim, and skylight from frame datums.
@@ -24,6 +24,6 @@ Open [the viewer](http://127.0.0.1:8765/garage-3d.html) while the server is runn
 | `garage.glb` | Textured glTF binary in metres, with named components and category metadata. Uses glTF’s Y-up convention. |
 | `garage-3d.html` | The Robot Garage reference viewer with category presets and member-level structural colors. Meshes and the stairwell texture are embedded. The page loads three.js 0.147.0 from jsDelivr. |
 
-The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The accepted build colors the exported members from its own first-order solve. It also writes the coupled geometry, first-order results and second-order results as JSON.
+The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The accepted build writes its display geometry as JSON. The previous decked-roof release includes the coupled first- and second-order screening for that geometry.
 
 The mural is a detail from Diego Rivera’s *Detroit Industry*, photographed by Mary Ann Sullivan. The reference image in `data/images/rivera-north-main-scene.jpg` is for personal and educational use.

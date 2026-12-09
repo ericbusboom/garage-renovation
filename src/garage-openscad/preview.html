@@ -187,6 +187,8 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
         <button class="btn" type="button" data-preset="assembly">Assembly</button>
         <button class="btn" type="button" data-preset="frame">Frame</button>
         <button class="btn" type="button" data-preset="shop">Shop</button>
+        <button class="btn" type="button" id="shed-view" hidden>Southeast shed</button>
+        <button class="btn" type="button" id="south-door" aria-pressed="false" hidden>Open south door</button>
       </div>
     </div>
     <div id="groups"></div>
@@ -497,6 +499,39 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
 
   // ---------- panel ----------
   const $ = id => document.getElementById(id);
+  const southDoor = ITEMS.find(it => it.id === 'doors').parts.find(p => p.mesh.userData.label === 'South entry door');
+
+  function setSouthDoor(open) {
+    if (!southDoor) return;
+    const pivot = new THREE.Vector3(...VIEW.southEntry.hinge);
+    const angle = open ? THREE.MathUtils.degToRad(VIEW.southEntry.swing) : 0;
+    const rotation = new THREE.Matrix4().makeRotationZ(angle);
+    const offset = pivot.clone().sub(pivot.clone().applyMatrix4(rotation));
+    for (const object of [southDoor.mesh, southDoor.edges, southDoor.back, southDoor.front]) {
+      object.rotation.z = angle;
+      object.position.copy(offset);
+    }
+    $('south-door').setAttribute('aria-pressed', String(open));
+    $('south-door').textContent = open ? 'Close south door' : 'Open south door';
+    clearPts();
+    queueDraw();
+  }
+  if (southDoor) {
+    $('south-door').hidden = $('shed-view').hidden = false;
+    $('south-door').addEventListener('click', () => setSouthDoor($('south-door').getAttribute('aria-pressed') === 'false'));
+    $('shed-view').addEventListener('click', () => {
+      applyPreset('shop');
+      const doorItem = southDoor.mesh.userData.item;
+      doorItem.mode = 'on';
+      applyItem(doorItem);
+      syncPresets();
+      const hinge = new THREE.Vector3(...VIEW.southEntry.hinge);
+      controls.target.copy(hinge).add(new THREE.Vector3(1100, -390, 1150));
+      camera.position.copy(controls.target).add(new THREE.Vector3(300, -6900, 2200));
+      controls.update();
+      queueDraw();
+    });
+  }
   const frameItem = ITEMS.find(it => it.id === 'frame');
   const jointMarkers = (VIEW.joints ?? []).map((joint, index) => {
     const marker = document.createElement('span');
@@ -621,6 +656,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   $('grid').addEventListener('change', e => { gridHolder.visible = e.target.checked; queueDraw(); });
   $('reset').addEventListener('click', () => {
     applyPreset(VIEW.initialPreset ?? 'assembly'); applyColor(VIEW.initialColor ?? 'white');
+    setSouthDoor(false);
     explode = 0; $('explode').value = 0; $('explodeVal').textContent = '0 mm';
     cutAxis = 'none'; cutFlip = false; cutPos = 0; $('cut').value = 'none'; edgesOn = true; $('edges').checked = true;
     $('grid').checked = gridHolder.visible = true;

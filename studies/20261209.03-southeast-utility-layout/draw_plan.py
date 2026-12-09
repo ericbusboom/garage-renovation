@@ -1,5 +1,6 @@
 """Draw the southeast shed and utility layout study in model inches."""
 
+import argparse
 import json
 from pathlib import Path
 import re
@@ -87,41 +88,43 @@ EAST_AXIS, BS_Y = xy("EF@-6.base")
 BENCH = footprint("B-S · south-wall bench top")
 GF_C1 = footprint("GF-C1 lower")
 
-DOOR_WIDTH = 40  # Owner request, represented as a modeled opening.
-WEST_JAMB = DOOR_WEST  # Hold the jamb beside the existing B-S bench.
-EAST_JAMB = WEST_JAMB + DOOR_WIDTH
-WALL_T = 5  # Concept wall/post envelope, consistent with the study's shed pad offset.
+SELECTED = json.loads((ROOT / "data/model/accepted-southeast-layout.json").read_text())
+DOOR = SELECTED["door"]
+WEST_JAMB, EAST_JAMB = DOOR["west_jamb"], DOOR["east_jamb"]
+DOOR_WIDTH = EAST_JAMB - WEST_JAMB
+WALL_T = SELECTED["shed"]["wall_thickness"]
 NEW_AXIS = EAST_JAMB + WALL_T / 2
 WEST_INSIDE = EAST_JAMB + WALL_T
 SHIFT = OLD_AXIS - NEW_AXIS
 
-# Fit concept footprints to the owner's cyan and red zones.
+ITEMS = {row[0]: (row[4], row[5]) for row in SELECTED["layout"]}
+
+
+def selected_footprint(name):
+    (x, y, _), (w, h, _) = ITEMS[name]
+    return x, y, w, h
+
+
+LC = selected_footprint("LC laundry cabinet")
+UTILITY_FRONT, UTILITY_JOIN, LC_D, LC_W = LC
+LC_NORTH = UTILITY_JOIN + LC_W
+WORKTOP = selected_footprint("shed sink bench")
+SINK = selected_footprint("shed sink")
+SINK_NORTH = SINK[1] + SINK[3]
+heater_x, heater_y, heater_d, _ = selected_footprint("shed WH")
+HEATER_R = heater_d / 2
+HEATER_XY = (heater_x + HEATER_R, heater_y + HEATER_R)
+PW, PANEL, RACK = map(selected_footprint, ("shed PW", "shed EP", "shed RACK"))
+PW_D, PW_W = PW[2:]
+EP_D, EP_W = PANEL[2:]
+RACK_D, RACK_W = RACK[2:]
+PW_BOTTOM, PANEL_BOTTOM, RACK_BOTTOM = (ITEMS[name][0][2]
+                                     for name in ("shed PW", "shed EP", "shed RACK"))
+PW_H, EP_H, RACK_H = (ITEMS[name][1][2] for name in ("shed PW", "shed EP", "shed RACK"))
+CONTROL_LOW, CONTROL_HIGH = SELECTED["shed"]["panel_control_heights"]
 EAST_SHED_FACE = EAST_AXIS - 5
-LC_W, LC_D = footprint("LC laundry cabinet")[2:]
-LC_NORTH = GF_C1[1] - 2  # Layout allowance between cabinets.
-UTILITY_FRONT = EAST_SHED_FACE - LC_D
-UTILITY_JOIN = LC_NORTH - LC_W
 SOUTH_FACE = SOUTH_Y + 5
-SINK_NORTH = SOUTH_FACE + 22  # Illustrative sink bay.
-LC = (UTILITY_FRONT, UTILITY_JOIN, LC_D, LC_W)
-WORKTOP = (UTILITY_FRONT, SOUTH_FACE, LC_D, UTILITY_JOIN - SOUTH_FACE)
-HEATER_XY = (UTILITY_FRONT + LC_D/2, -17)
-HEATER_R = footprint("shed WH")[2] / 2
-# Equipment is mounted on the inside face of the west shed wall, facing east.
-PW_D, PW_W, PW_H = layout_row("shed PW")[4]
-EP_W, EP_D, EP_H = layout_row("shed EP")[4]
-RACK_W, RACK_D, RACK_H = layout_row("shed RACK")[4]
-PW = (WEST_INSIDE, -28, PW_D, PW_W)
-PANEL = (WEST_INSIDE, -53, EP_D, EP_W)
-RACK = (WEST_INSIDE, PW[1] + (PW_W-RACK_W)/2, RACK_D, RACK_W)
-
-# Illustrative enclosure positions, measured from the shed floor.
-CONTROL_LOW, CONTROL_HIGH = 48, 72
-PANEL_BOTTOM = (CONTROL_LOW+CONTROL_HIGH-EP_H)/2
-PW_BOTTOM = 4
-RACK_BOTTOM = 76
 BEAM_SOFFIT = 106.5  # Schematic, at the existing door-post top in build.py.
-
 
 assert SHIFT == 15.5 and EAST_JAMB - OLD_DOOR_EAST == 8
 assert UTILITY_JOIN == -3.5 and LC_NORTH < GF_C1[1]
@@ -162,7 +165,7 @@ def plan(ax):
 
     box(ax, (EAST_JAMB, SOUTH_Y, WALL_T, 5-SOUTH_Y), "#b3d9d2", TEAL)
     # Place the hinge on the exterior edge of the new east jamb.
-    hinge_y = BS_Y - WALL_T/2
+    hinge_y = DOOR["hinge_y"]
     ax.plot([WEST_JAMB, EAST_JAMB], [hinge_y, hinge_y], color="#a4885d", lw=1.4, zorder=6)
     ax.add_patch(Arc((EAST_JAMB, hinge_y), 2*DOOR_WIDTH, 2*DOOR_WIDTH,
                      theta1=180, theta2=270, lw=1, ls=":", color=GRAY, zorder=6))
@@ -177,8 +180,8 @@ def plan(ax):
     label(ax, "LC laundry", UTILITY_FRONT+LC_D/2, 25, weight="bold")
     label(ax, "58″ × 30″", UTILITY_FRONT+LC_D/2, 17, size=9)
     box(ax, WORKTOP, RED, "#9c5048")
-    box(ax, (UTILITY_FRONT+5, SOUTH_FACE+4, LC_D-10, 15), "#fff3ed", "#9c5048", z=4)
-    label(ax, "Sink", UTILITY_FRONT+LC_D/2, SOUTH_FACE+11.5, size=9, weight="bold")
+    box(ax, SINK, "#fff3ed", "#9c5048", z=4)
+    label(ax, "Sink", UTILITY_FRONT+LC_D/2, SINK[1]+SINK[3]/2, size=9, weight="bold")
     ax.add_patch(Circle(HEATER_XY, HEATER_R, facecolor="#f8ddce", edgecolor="#80473f",
                         linestyle="--", zorder=4))
     label(ax, "WH", *HEATER_XY, size=9)
@@ -243,23 +246,39 @@ def west_wall_elevation(ax):
     label(ax, "NORTH", BS_Y, -12, color=GRAY, size=8)
 
 
-fig = plt.figure(figsize=(14, 8.4), facecolor=PAPER)
-fig.text(.055, .929, "Southeast shed · entry and equipment", size=27, color=INK, weight="bold")
-fig.text(.057, .882, "December 9, 2026", size=12, color=GRAY)
-fig.text(.945, .937, "CONCEPT STUDY", size=10, weight="bold", ha="right", color=TEAL)
 
-fig.text(.055, .818, "Ground-floor plan", size=17, weight="bold", color=INK)
-fig.text(.055, .784, "40-inch south entry and east-side utility run", size=11, color=GRAY)
-plan(fig.add_axes([.055, .18, .49, .585]))
-fig.text(.59, .818, "Inside face of west shed wall", size=17, weight="bold", color=INK)
-fig.text(.59, .784, "Looking west from the shed aisle", size=11, color=GRAY)
-west_wall_elevation(fig.add_axes([.57, .23, .395, .49]))
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--accepted", action="store_true", help="Write the accepted drawing")
+    args = parser.parse_args()
+    if args.accepted:
+        output = ROOT / "plans/southeast-entry-utility.png"
+        status = "ACCEPTED DESIGN LAYOUT"
+    else:
+        output = RELEASE / "southeast-utility-plan.png"
+        status = "CONCEPT STUDY"
 
-fig.add_artist(Line2D([.055, .945], [.155, .155], transform=fig.transFigure,
-                      color="#c8d0cd", lw=0.8))
-fig.text(.055, .114, "Door", size=11, color=INK, weight="bold")
-fig.text(.055, .052, "The new east post carries the hinge. The leaf swings south,\nwith B-S remaining over the entry.", size=10, color=GRAY)
-fig.text(.59, .114, "Equipment mounts", size=11, color=INK, weight="bold")
-fig.text(.59, .052, "The panel is nearer S1. Verify the rack installation\nabove the Powerwall with the installer.", size=10, color=GRAY)
-fig.savefig(RELEASE / "southeast-utility-plan.png", dpi=160, facecolor=PAPER)
-plt.close(fig)
+    fig = plt.figure(figsize=(14, 8.4), facecolor=PAPER)
+    fig.text(.055, .929, "Southeast shed · entry and equipment", size=27, color=INK, weight="bold")
+    fig.text(.057, .882, "December 9, 2026", size=12, color=GRAY)
+    fig.text(.945, .937, status, size=10, weight="bold", ha="right", color=TEAL)
+
+    fig.text(.055, .818, "Ground-floor plan", size=17, weight="bold", color=INK)
+    fig.text(.055, .784, "40-inch south entry and east-side utility run", size=11, color=GRAY)
+    plan(fig.add_axes([.055, .18, .49, .585]))
+    fig.text(.59, .818, "Inside face of west shed wall", size=17, weight="bold", color=INK)
+    fig.text(.59, .784, "Looking west from the shed aisle", size=11, color=GRAY)
+    west_wall_elevation(fig.add_axes([.57, .23, .395, .49]))
+
+    fig.add_artist(Line2D([.055, .945], [.155, .155], transform=fig.transFigure,
+                          color="#c8d0cd", lw=0.8))
+    fig.text(.055, .114, "Door", size=11, color=INK, weight="bold")
+    fig.text(.055, .052, "The new east post carries the hinge. The leaf swings south,\nwith B-S remaining over the entry.", size=10, color=GRAY)
+    fig.text(.59, .114, "Equipment mounts", size=11, color=INK, weight="bold")
+    fig.text(.59, .052, "The panel is nearer S1. Verify the rack installation\nabove the Powerwall with the installer.", size=10, color=GRAY)
+    fig.savefig(output, dpi=160, facecolor=PAPER)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()

@@ -80,10 +80,28 @@ clearances = [
     ["TORMACH operator zone", "#bfe3d4", 0.7, [6.5, 217.5, 0.0], [36.0, 46.0, 0.3], false]
 ];
 
-layout_groups = [
+base_layout_groups = [
     ["walkways", walkways], ["cabinets", cabinets], ["workbenches", workbenches],
     ["equipment", equipment], ["clearances", clearances]
 ];
+
+selected_shed_items = revised_shed ? southeast_items : [];
+layout_groups = [for (group = base_layout_groups)
+    [group[0], concat(
+        [for (row = group[1]) if (!len([for (item = selected_shed_items) if (row[0] == item[0]) 1])) row],
+        [for (item = selected_shed_items) if (item[1] == group[0])
+            [item[0], item[2], item[3], item[4], item[5], item[6]]]
+    )]];
+
+module sink_bench(row) {
+    sink = selected_shed_items[search(["shed sink"], selected_shed_items)[0]];
+    position = sink[4] - row[3];
+    difference() {
+        cube(row[4]);
+        translate([position.x + 0.5, position.y + 0.5, -cut_overlap])
+            cube([sink[5].x - 1, sink[5].y - 1, row[4].z + 2*cut_overlap]);
+    }
+}
 
 module layout_parts(id, catalogue=false) {
     for (group = layout_groups, row = group[1])
@@ -94,6 +112,13 @@ module layout_parts(id, catalogue=false) {
                 if (row[5])
                     translate([row[4].x/2,row[4].y/2,0])
                         scale([row[4].x,row[4].y,1]) cylinder(h=row[4].z, d=1, $fn=36);
+                else if (row[0] == "shed sink bench") sink_bench(row);
+                else if (row[0] == "shed sink")
+                    difference() {
+                        cube(row[4]);
+                        translate([0.5, 0.5, 0.75])
+                            cube([row[4].x-1, row[4].y-1, row[4].z]);
+                    }
                 else cube(row[4]);
 }
 
@@ -102,7 +127,7 @@ module garage_floors(id) {
     east = member_start("BE").x;
     north = member_start("B-N").y;
     west_extension = member_start("W3").y;
-    shed_west = min(member_start("S1").x, member_start("E-S2").x);
+    shed_west = shed_west_edge();
     shed_east = max(member_start("S1").x, member_start("E-S2").x);
     shed_south = member_start("S1").y;
     if (id == "" || id == "loft-floor")

@@ -1,4 +1,6 @@
-# Accepted garage with the decked angle-iron roof
+# Decked angle-iron roof and previous garage layout
+
+[Current accepted southeast layout](../latest/README.md)
 
 [Open the full garage in 3D](garage-3d.html). Select **Frame** to expose the
 roof framing and **How hard is it working?** to see first-order demand colors.
@@ -60,8 +62,5 @@ include measured imperfections or geometric stiffness in the deck shells.
 [Coupled geometry and seat connections](geometry.json) ·
 [Previous garage assembly](../20261207.02-openscad-garage/garage-3d.html)
 
-Rebuild with the [garage OpenSCAD environment](../../src/garage-openscad/README.md).
-
-```sh
-python src/garage-openscad/build.py /tmp/garage-accepted
-```
+The archived screen was built from source at revision
+[`b357b99`](https://github.com/ericbusboom/garage-renovation/tree/b357b99).
