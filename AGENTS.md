@@ -8,6 +8,8 @@ Keep the repository checked in during substantial work. At coherent, tested chec
 
 The accepted garage assembly is listed in `viz/assembly-models.json` (Eric, 2026-12-07). Build experimental designs as separate studies and linked visualization releases. Promote a study to the accepted view only after Eric selects it.
 
+Show only the accepted model in the garage web viewer's navigation (Eric, 2026-12-09). Keep historical and trial viewers available through their study links.
+
 Buy the garage roof framing as finished structural products (Eric, 2026-12-07). Prefer a standard supplier system that fits the roof and bearings, or have a truss manufacturer engineer and deliver complete assemblies. Update the model from the supplier’s submittal. The experimental shapes are for comparison and vendor coordination.
 
 ## Robot Garage wiki

@@ -211,9 +211,11 @@ class CoupledLoads(loadcases.LoadBuilder):
         self.applied[case].detail['hip_cap_vertical_lb'] = round(float(cap_force[2]), 1)
 
 
-def run(cap, deck_shear, *, second_order):
+def run(cap, deck_shear, *, second_order, configure=None):
     def factory(*args):
         factory.builder = CoupledLoads(*args, cap=cap, deck_shear=deck_shear)
+        if configure is not None:
+            configure(factory.builder)
         return factory.builder
 
     summary = analysis.run(cap.frame, cap.params, loads.DESIGN_LIVE_CASE, omit=cap.removed,
@@ -239,10 +241,7 @@ def run(cap, deck_shear, *, second_order):
     return output
 
 
-def write_release(cap, output, analyses, openscad):
-    """Build the accepted assembly and write results keyed to its named members."""
-    primary = analyses[20_000, False]
-    second_order = analyses[20_000, True]
+def display_frame(cap):
     rows, added = [], {}
     colors = {'Cross W': '#235b85', 'Cross E': '#235b85',
               'Center ridge': '#67439a', 'Lower ridge tie': '#67439a'}
@@ -253,7 +252,14 @@ def write_release(cap, output, analyses, openscad):
                  else '#4f5d65' if bar.role in {'bearing','seat'} else '#3c7371')
         added[name] = dict(section=section_name, color=color,
                            classification='simple' if bar.role in PINNED else 'unassigned')
+    return rows, added
 
+
+def write_release(cap, output, analyses, openscad):
+    """Build the accepted assembly and write results keyed to its named members."""
+    primary = analyses[20_000, False]
+    second_order = analyses[20_000, True]
+    rows, added = display_frame(cap)
     model = output / 'garage.scad'
     cad.write_scad(model, cap.frame, cap.cuts, added_frame=rows, hidden_frame=cap.removed)
     cad.export_models(openscad, model, output, cap.frame, cap.cuts, results=primary['members'],
