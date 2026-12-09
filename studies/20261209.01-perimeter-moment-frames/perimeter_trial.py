@@ -43,7 +43,21 @@ def rebuild_north(cap, third):
     for m in REMOVED:
         f.members.pop(m)
         f.section_of.pop(m)
-    f.segments = [(m,i,j) for m,i,j in f.segments if m not in REMOVED]
+    upper_right = (old_x + east_x)/2 - LOWER_DOOR_HALF_SEAM
+    upper_jamb = upper_right + f.section_of['N-M'].b/2
+    jamb_foot = completion._split(f, 'B-N', (upper_jamb, y, lower[2]), 'N-M.door.foot')
+    jamb_head = completion._split(f, 'R-W4', (upper_jamb, y, upper[2]), 'N-M.door.head')
+    brace_head = max((n for m, i, j in f.segments if m == 'BR-NU-1' for n in (i, j)),
+                     key=lambda n: f.xyz(n)[2])
+    reworked = REMOVED | {'N-M', 'BR-NU-1'}
+    f.segments = [(m, i, j) for m, i, j in f.segments if m not in reworked]
+    for member, start, end in (
+        ('N-M', jamb_foot, jamb_head),
+        ('BR-NU-1', jamb_foot, brace_head),
+    ):
+        f.segments.append((member, start, end))
+        f.members[member]['nodes'] = [start, end]
+        f.unbraced_length_overrides.pop(member, None)
     if third:
         # East return and narrow outboard north bay. Both stay clear of the door.
         for name, a, b in (
@@ -61,10 +75,10 @@ def rebuild_north(cap, third):
     f.pinned_ends = [(m,n) for m,n in f.pinned_ends if m in f.members and n in used]
     lower_left = old_x + f.section_of['N1'].b/2
     lower_right = east_x - f.section_of['N2'].b/2
-    upper_right = (old_x + east_x)/2 - LOWER_DOOR_HALF_SEAM
     return dict(lower_left_in=lower_left, lower_right_in=lower_right,
                 lower_half_seam_in=LOWER_DOOR_HALF_SEAM,
                 n1_axis_in=old_x, upper_left_in=lower_left, upper_right_in=upper_right,
+                upper_jamb_axis_in=upper_jamb,
                 roof_axis_in=upper[2], lower_head_axis_in=lower[2])
 
 
@@ -157,7 +171,7 @@ def write_view(openscad, output, cap, door, results, connections):
     roof.cad.write_scad(model,cap.frame,cap.cuts,added_frame=rows,hidden_frame=cap.removed,
                         north_door=[door[k] for k in ('lower_left_in','lower_right_in','lower_half_seam_in')])
     roof.cad.export_models(openscad,model,output,cap.frame,cap.cuts,results=results['members'],
-                           view_details=dict(sub='North door layout trial · existing steel crosses the upper opening',
+                           view_details=dict(sub='North door layout trial · clear upper opening',
                                              models=[],initialPreset='assembly',initialColor='connection',
                                              initialCamera='north'),
                            added_info=added,hidden_frame=cap.removed,classes=frame_classes)

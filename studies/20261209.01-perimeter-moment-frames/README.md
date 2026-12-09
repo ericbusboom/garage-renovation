@@ -11,10 +11,10 @@ sensitivity with the accepted roof joints.
   from the base to R-W4. The lower leaves meet at a seam without a center
   post. The upper opening is a single door to the east of N1, in the
   yellow bay of the north-wall markup. It matches the width and height
-  of the lower leaf directly below it, about 83.01 × 106.5 in. The trial
-  retains N-M at X = 88.75 in. and retains the north braces. N-M and
-  BR-NU-1 cross the enlarged upper opening in the model. The door edit
-  leaves the analyzed frame and cabinets in place. N-M2 is absorbed into N1.
+  of the lower leaf directly below it, about 83.01 × 106.5 in. N-M moves to
+  the east jamb at X = 127.3625 in. The upper diagonal BR-NU-1 runs from
+  that jamb's foot to the north beam at N2, entirely in the adjacent wall
+  bay. N-M2 is absorbed into N1.
 - Weld the intended northwest frame along W3–W4–N1 and the southeast
   frame along E-S3–E-S2–S1. The southeast outer posts reach their existing
   lean-to eave beam, while the inner northwest posts reach the upper cap's
@@ -50,13 +50,13 @@ roof continuity.
 | Model | Worst roof ratio | Worst retained-frame ratio | Peak service wind drift |
 |---|---:|---:|---:|
 | Accepted | 4.08 | 0.88 | 0.35 in. |
-| Two perimeter frames | 4.67 | 0.900 | 0.81 in. |
-| Three frames with the braced northeast return | 4.34 | 0.997 | 0.51 in. |
+| Two perimeter frames | 4.62 | 0.902 | 0.82 in. |
+| Three frames with the braced northeast return | 4.28 | 0.997 | 0.52 in. |
 
 The northeast return improves stiffness versus the two-frame trial and
 eliminates the two floor-deflection exceedances in the first-order comparison.
 The roof bottom chords still fail the preliminary screen. The P-Delta
-sensitivity flags large roof chord response in both trials. Those excursions warrant
+sensitivity flags large local roof responses in both trials. Those excursions warrant
 stability and connection verification before sizing any members from the
 results. The fully pinned arrangements give no usable member-demand results.
 
