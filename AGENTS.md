@@ -12,11 +12,13 @@ Show only the accepted model in the garage web viewer's navigation (Eric, 2026-1
 
 Buy the garage roof framing as finished structural products (Eric, 2026-12-07). Prefer a standard supplier system that fits the roof and bearings, or have a truss manufacturer engineer and deliver complete assemblies. Update the model from the supplier’s submittal. The experimental shapes are for comparison and vendor coordination.
 
-## Robot Garage wiki
+## Project documentation
 
-This project is listed on the Robot Garage wiki under CAD Design Projects:
-http://robot-garage.home/cad-design-projects/garage-renovation. Keep that page current
-when the project changes (how: http://robot-garage.home/agents). Read the
-design guidelines, tips and tricks first:
-http://robot-garage.home/cad-design-projects/guidelines, and add any new
-standing rule from Eric there, dated, as well as here.
+Keep project documents, research, and study updates organized in the internal
+Garage Renovation wiki in ChatGPT Pages (Eric, 2026-12-09). Use the Robot Garage
+Wiki's [Garage Renovation entry](http://robot-garage.home/cad-design-projects/garage-renovation)
+as the stable project reference and link to the internal hub. Update that entry
+when the project reference or hub link changes.
+
+Read the Robot Garage Wiki's [design guidelines](http://robot-garage.home/cad-design-projects/guidelines)
+before design work. Record new standing rules from Eric there and here, with dates.
