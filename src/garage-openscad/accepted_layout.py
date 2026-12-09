@@ -4,6 +4,7 @@ import json
 
 import build as cad
 import coupled_roof as roof
+import north_doors
 
 
 DATA = cad.SOURCE.parents[1] / "data/model/accepted-southeast-layout.json"
@@ -44,13 +45,14 @@ def southeast_frame(frame, cuts, layout):
 def build_accepted_layout(openscad, output):
     layout = json.loads(DATA.read_text())
     cap = roof.Cap(openscad)
+    doors = north_doors.align(cap.frame, roof.bearing_axis)
     roof_rows, roof_parts = roof.display_frame(cap)
     revised_rows, revised_parts = southeast_frame(cap.frame, cap.cuts, layout)
     rows = [*roof_rows, *revised_rows]
     hidden = cap.removed | {"DOOR-E"}
     model = output / "garage.scad"
     cad.write_scad(model, cap.frame, cap.cuts, added_frame=rows,
-                   hidden_frame=hidden, southeast=layout)
+                   hidden_frame=hidden, southeast=layout, north_door=north_doors.wall_dimensions(doors))
     cad.export_models(openscad, model, output, cap.frame, cap.cuts, results={},
                       added_info={**roof_parts, **revised_parts}, hidden_frame=hidden,
                       south_entry=layout["door"],
@@ -58,7 +60,7 @@ def build_accepted_layout(openscad, output):
 
     # Record the display geometry separately from the baseline analysis graph.
     by_name = {row[0]: row for row in cad.display_rows(cap.frame, cap.cuts, rows)}
-    geometry = dict(units="in", status="display geometry", southeast=layout,
+    geometry = dict(units="in", status="display geometry", southeast=layout, north_doors=doors,
                     members={name: dict(start=row[1], end=row[2], family=row[3],
                                         width=row[4], depth=row[5])
                              for name, row in by_name.items() if name not in hidden})

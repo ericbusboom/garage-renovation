@@ -11,6 +11,13 @@ over the opened shared wall, the relocated S1 framing, and the enlarged
 shed pad. The west wall shows the panel by S1 and the rack above the
 low Powerwall.
 
+Choose **North** to see the loft door aligned over the west leaf of the
+ground-floor pair. Both leaves measure 83.01 × 106.50 in. The ground
+leaves meet at a ⅛ in. seam without a center post. N1 extends to the
+roof beam, and the relocated N-M jamb and upper diagonal clear the
+doorway. Shelving S3 occupies Cabinet 5's former west-side spot to
+clear the loft landing. See the [door layout study](../20261209.01-perimeter-moment-frames/README.md).
+
 The [display geometry](geometry.json) includes provisional framing
 envelopes. The [earlier decked-roof screening](../20261207.09-accepted-decked-garage/README.md)
 applies to the previous S1 and door configuration. Recheck the revised
