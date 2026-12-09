@@ -2,6 +2,8 @@
 
 December 9, 2026 · Ground-floor layout and framing concept.
 
+[Follow-up plan with the 40-inch door and utility layout](../20261209.03-southeast-utility-layout/README.md)
+
 [Top-down comparison image](../../viz/20261209.02-southeast-shed-opening/southeast-shed-plan.png) ·
 [Visualization release](../../viz/20261209.02-southeast-shed-opening/README.md)
 
