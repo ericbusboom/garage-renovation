@@ -2,6 +2,7 @@
 // Each row carries name, color, opacity, southwest-bottom point, and XYZ size.
 // The last field selects a cylindrical envelope for tanks and the compressor.
 function loft_floor() = steel_top("B-1") + loft_deck_thickness;
+shelving_s3_x = is_undef(north_door_trial) ? 112.75 : 127;
 
 walkways = [
     ["walkway T1", "#c7b995", 1.0, [-32.0, 128.0, loft_floor()], [35.75, 36.0, 0.25], false],
@@ -42,7 +43,7 @@ cabinets = [
     ["crate B1", "#b8956a", 1.0, [183.5, 21.0, loft_floor()], [26.0, 50.0, 46.0], false],
     ["shelving S1", "#9ca3aa", 1.0, [185.5, 86.0, loft_floor()], [24.0, 90.0, 90.0], false],
     ["shelving S2", "#9ca3aa", 1.0, [185.5, 176.0, loft_floor()], [24.0, 90.0, 90.0], false],
-    ["shelving S3", "#9ca3aa", 1.0, [112.75, 176.0, loft_floor()], [24.0, 90.0, 90.0], false]
+    ["shelving S3", "#9ca3aa", 1.0, [shelving_s3_x, 176.0, loft_floor()], [24.0, 90.0, 90.0], false]
 ];
 
 workbenches = [
