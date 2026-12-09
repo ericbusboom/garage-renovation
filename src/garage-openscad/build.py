@@ -249,7 +249,7 @@ def export_models(openscad, model, output, frame, cuts, view_id='accepted', resu
     current = next(view for view in views if view['id'] == view_id)
     current_dir = str(Path(current['page']).parent)
     links = [dict(label=view['label'], href=relpath(view['page'], current_dir),
-                  current=view['id'] == view_id) for view in views]
+                  current=view['id'] == view_id) for view in views if view['id'] == 'accepted']
     view = dict(title='Garage renovation', sub=current['description'], models=links,
                 initialPreset='assembly' if view_id == 'accepted' else 'frame',
                 initialColor=current.get('color', 'white'),
