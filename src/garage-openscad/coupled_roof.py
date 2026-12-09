@@ -62,6 +62,8 @@ def bearing_axis(retained, edge, p):
 
 
 class Cap:
+    pinned_roles = PINNED
+
     def __init__(self, openscad):
         raw, retained = read_layout(openscad)
         _, spec, info = lean_to_rafters.build()
@@ -88,32 +90,46 @@ class Cap:
         spans = {tuple(sorted((a,b))) for _, a, b in self.strips if a != b}
         spans.discard(tuple(sorted((ridge.start, ridge.end))))
         bars.extend(Bar('Cap deck', 'purlin', *span) for span in sorted(spans))
+        self.set_bars(bars)
+
+    def set_bars(self, bars):
         counters = {}
         self.bars = {}
         self.segment_groups = {}
         points = {p for bar in bars for p in (bar.start, bar.end)}
         self.names = {p: f'Cap node {i}' for i, p in enumerate(sorted(points))}
         for bar in bars:
-            prefix = f'{bar.group} {ROLE_LABEL[bar.role]}'
+            prefix = f'{bar.group} {self.role_label(bar.role)}'
             counters[prefix] = counters.get(prefix, 0) + 1
             name = f'{prefix} {counters[prefix]:02d}'
             self.bars[name] = bar
             self.segment_groups[name] = list(split_members([bar], points))
 
+    def section(self, member):
+        return SECTIONS[self.bars[member].role]
+
+    def role_label(self, role):
+        return ROLE_LABEL[role]
+
+    def unbraced_length(self, member, segment, parent_length):
+        return parent_length if self.bars[member].role == 'bottom' else math.dist(segment.start, segment.end)
+
     def add_to(self, model, deck_shear):
         model.add_material('Cap steel', E, G, .30, STEEL_WEIGHT)
-        for role, (_, s, _) in SECTIONS.items():
-            model.add_section(f'Cap {role}', s.area, s.iy, s.iz, s.j)
+        sections = {self.section(member)[0]: self.section(member)[1] for member in self.bars}
+        for name, s in sections.items():
+            model.add_section(f'Cap {name}', s.area, s.iy, s.iz, s.j)
         for p, name in self.names.items():
             model.add_node(name, *frame.to_fe(p))
         for i, (_, node, flange, _) in enumerate(self.connections.values()):
             model.add_member(f'Cap offset {i}', node, self.names[flange], 'link', 'link')
         strips = {}
         for member, grouped in self.segment_groups.items():
+            section_name, _, _ = self.section(member)
             for k, (bar, _) in enumerate(grouped):
                 name = f'{member}#{k}'
-                model.add_member(name, self.names[bar.start], self.names[bar.end], 'Cap steel', f'Cap {bar.role}')
-                if bar.role in PINNED:
+                model.add_member(name, self.names[bar.start], self.names[bar.end], 'Cap steel', f'Cap {section_name}')
+                if bar.role in self.pinned_roles:
                     model.def_releases(name, Ryi=True, Rzi=True, Rxj=True, Ryj=True, Rzj=True)
                 if bar.role in {'purlin', 'ridge'}:
                     strips[tuple(sorted((bar.start, bar.end)))] = name
@@ -127,12 +143,12 @@ class Cap:
     def outcomes(self, model, combos):
         results = {}
         for member, bar in self.bars.items():
-            section_name, profile, _ = SECTIONS[bar.role]
+            section_name, profile, _ = self.section(member)
             length = math.dist(bar.start, bar.end)
             best = None
             for k, (segment, parent_length) in enumerate(self.segment_groups[member]):
                 el = model.members[f'{member}#{k}']
-                span = parent_length if bar.role == 'bottom' else math.dist(segment.start, segment.end)
+                span = self.unbraced_length(member, segment, parent_length)
                 axial_limit = profile.compression(span)
                 for case in combos:
                     for x in np.linspace(0, el.L(), analysis.STATIONS):
@@ -248,12 +264,12 @@ def display_frame(cap):
     colors = {'Cross W': '#235b85', 'Cross E': '#235b85',
               'Center ridge': '#67439a', 'Lower ridge tie': '#67439a'}
     for name, bar in cap.bars.items():
-        section_name, _, (family, width, depth, thickness) = SECTIONS[bar.role]
+        section_name, _, (family, width, depth, thickness) = cap.section(name)
         rows.append([name, bar.start, bar.end, family, width, depth, thickness, .5, []])
         color = (colors.get(bar.group, '#8a522a') if family == 'angle'
                  else '#4f5d65' if bar.role in {'bearing','seat'} else '#3c7371')
         added[name] = dict(section=section_name, color=color,
-                           classification='simple' if bar.role in PINNED else 'unassigned')
+                           classification='simple' if bar.role in cap.pinned_roles else 'unassigned')
     return rows, added
 
 
@@ -283,7 +299,7 @@ def write_release(cap, output, analyses, openscad):
                     sections={**{m: s.name for m, s in cap.frame.section_of.items() if m not in cap.removed},
                               **{m: d['section'] for m, d in added.items()}},
                     pinned_ends=[(m,n) for m,n in cap.frame.pinned_ends if m not in cap.removed]
-                                + [(m,cap.names[p]) for m,b in cap.bars.items() if b.role in PINNED
+                                + [(m,cap.names[p]) for m,b in cap.bars.items() if b.role in cap.pinned_roles
                                    for p in (b.start,b.end)],
                     deck_cells=[[cap.names[p] for p in cell] for cell in cap.cells], cuts=cap.cuts)
     primary['comparison'] = [

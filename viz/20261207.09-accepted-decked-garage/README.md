@@ -40,10 +40,11 @@ The northwest hip bottom chord reaches **2.12** under gravity loading.
 The retained garage members peak at **0.88** at BWI in the same run. The
 5 kip/in sensitivity also flags both transverse bottom chords.
 
-The P-Delta run at 20 kip/in produces a much larger local response in the
-east bottom chord under the northward seismic combination. Its 31.23 screen
-ratio is an instability flag for the idealized model. The first-order
-wind failure persists in both deck stiffness trials. The modeled tension
+The archived coarse P-Delta run at 20 kip/in reported an east bottom-chord
+ratio of 31.23 under a seismic combination. The later [roof chord stability
+study](../../studies/20261209.04-roof-chord-stability/README.md) traces that
+spike to member-result interpolation. The refined solution removes the
+spike and still finds roof capacity exceedances. The modeled tension
 in the added lower ridge tie reaches about **2.4 kip** in the first-order
 gravity combination with roof and loft live loads, so the tie connections
 require design too.
