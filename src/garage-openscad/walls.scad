@@ -72,16 +72,18 @@ module garage_walls(kind="walls", id="") {
     w1 = member_start("W1").y;
     s3 = member_start("S3").y;
     shifted_door = !is_undef(north_door_trial);
-    nm2 = shifted_door ? north_door_trial[2]-north_door_trial[3]/2 : member_start("N-M2").x;
-    nm = member_start("N-M").x;
     n1 = member_start("N1").x;
+    nm2 = shifted_door ? n1 : member_start("N-M2").x;
+    nm = member_start("N-M").x;
     n2 = member_start("N2").x;
     en2 = member_start("E-N2").x;
-    jamb = shifted_door ? north_door_trial[2] : (n1 + n2) / 2;
+    jamb = (n1 + n2) / 2;
     lower_left = shifted_door ? north_door_trial[0] : n1 + post_half;
     lower_right = shifted_door ? north_door_trial[1] : n2 - post_half;
-    center_half = shifted_door ? member_width("N1")/2 : jamb_width/2;
-    upper_right = shifted_door ? jamb+north_door_trial[3]/2 : nm-1.5;
+    // Show the meeting seam of the lower leaves without a center post.
+    center_half = shifted_door ? 0.0625 : jamb_width/2;
+    upper_left = shifted_door ? north_door_trial[2] : nm2+1.5;
+    upper_right = shifted_door ? north_door_trial[3] : nm-1.5;
     shed_west = min(member_start("S1").x, member_start("E-S2").x);
     shed_east = max(member_start("S1").x, member_start("E-S2").x);
     shed_south = member_start("S1").y;
@@ -107,16 +109,13 @@ module garage_walls(kind="walls", id="") {
         ["WU3B", "walls", "x", ww, rectangle(stair_head, w3, loft_split, roof_top)],
         ["WU4", "walls", "x", ww, rectangle(w3, north, loft_split, roof_top)],
         ["IU1", "walls", "x", stair_partition_thickness(), stair_partition_outline()],
-        ["NL1", "walls", "y", nw, rectangle(west, shifted_door ? lower_left : n1, 0, loft_split)],
+        ["NL1", "walls", "y", nw, rectangle(west, n1, 0, loft_split)],
         ["NL2", "doors", "y", door_y, rectangle(lower_left, jamb-center_half, 0, north_soffit)],
         ["NL3", "doors", "y", door_y, rectangle(jamb+center_half, lower_right, 0, north_soffit)],
         ["NL4", "walls", "y", nw, rectangle(n2, en2, 0, be_top)],
         ["NU1", "walls", "y", nw, rectangle(west, nm2, loft_split, roof_top)],
-        ["NU2", "doors", "y", door_y, rectangle(nm2+(shifted_door ? 0 : 1.5),
-                                              shifted_door ? jamb-center_half : upper_right, loft_top, roof_top)],
-        if (shifted_door)
-            ["NU2B", "doors", "y", door_y, rectangle(jamb+center_half, upper_right, loft_top, roof_top)],
-        ["NU3", "walls", "y", nw, rectangle(shifted_door ? upper_right : nm, n2, loft_split, roof_top)],
+        ["NU2", "doors", "y", door_y, rectangle(upper_left, upper_right, loft_top, roof_top)],
+        ["NU3", "walls", "y", nw, rectangle(nm, n2, loft_split, roof_top)],
         ["NU4", "walls", "y", nw, [[east_upper,loft_split], [ei,loft_split], [ei,lean_soffit(ei)], [east_upper,lean_soffit(east_upper)]]],
         ["EL1", "walls", "x", outside(shed_east - shed_wall_thickness, 1), rectangle(shed_south, 0, 0, be_top)],
         ["EL3", "walls", "x", ew, rectangle(existing_length, north, 0, be_top)],

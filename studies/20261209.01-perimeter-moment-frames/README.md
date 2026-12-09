@@ -1,18 +1,19 @@
 # Perimeter moment frame trial
 
 [Open the trial in 3D](../../viz/20261209.01-perimeter-moment-frames/garage-3d.html).
-Select **North** to see the aligned door pairs or **Frame** to see the
+Select **North** to see the rear doors or **Frame** to see the
 columns and braces. The result colors correspond to the three-frame
 sensitivity with the accepted roof joints.
 
 ## Layout
 
-- Move N1 to X = 125.925 in., the midpoint between the original lower
-  door jambs, merge N-M2 into it, and extend N1 from the base to R-W4.
-  Keep the lower opening's outside edges. Center the 69 in. upper opening
-  over it and split both openings around the continuous post. Remove the
-  two lower north diagonals attached to the old N1 and the upper diagonal
-  that would cross the relocated door.
+- Keep N1 at its original west jamb at X = 40.35 in. and extend it
+  from the base to R-W4. The lower leaves meet at a seam without a center
+  post. The upper opening is a single door to the east of N1, in the
+  yellow bay of the north-wall markup. N-M stays at X = 88.75 in. and
+  sets the other jamb. This leaves 44.4 in. between the two post faces in
+  the model. N-M2 is absorbed into N1. The original north braces stay in
+  their original bays.
 - Weld the intended northwest frame along W3–W4–N1 and the southeast
   frame along E-S3–E-S2–S1. The southeast outer posts reach their existing
   lean-to eave beam, while the inner northwest posts reach the upper cap's
@@ -48,14 +49,13 @@ roof continuity.
 | Model | Worst roof ratio | Worst retained-frame ratio | Peak service wind drift |
 |---|---:|---:|---:|
 | Accepted | 4.08 | 0.88 | 0.35 in. |
-| Two perimeter frames | 4.57 | 1.03 | 1.58 in. |
-| Three frames with the braced northeast return | 4.22 | 0.99 | 0.63 in. |
+| Two perimeter frames | 4.67 | 0.900 | 0.81 in. |
+| Three frames with the braced northeast return | 4.34 | 0.997 | 0.51 in. |
 
 The northeast return improves stiffness versus the two-frame trial and
 eliminates the two floor-deflection exceedances in the first-order comparison.
 The roof bottom chords still fail the preliminary screen. The P-Delta
-sensitivity flags large bottom-chord response in both trials and a large
-northeast brace response in the three-frame trial. Those excursions warrant
+sensitivity flags large roof chord response in both trials. Those excursions warrant
 stability and connection verification before sizing any members from the
 results. The fully pinned arrangements give no usable member-demand results.
 

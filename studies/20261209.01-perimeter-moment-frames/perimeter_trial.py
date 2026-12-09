@@ -22,7 +22,7 @@ SOUTHEAST = {'E-S3', 'E-S2', 'S1'}
 NORTHEAST = {'E-N2', 'N2', 'E.W3'}
 TWO_FRAME_RAILS = {'BW', 'W.top', 'B-N', 'R-W4', 'BE', 'B-SO'}
 THIRD_RAILS = {'B-N', 'R-W4', 'E.top', 'BE', 'BE.upper', 'B-2'}
-REMOVED = {'N-M2', 'BR-N-1', 'BR-N-2', 'BR-NU-1'}
+REMOVED = {'N-M2'}
 VERSION = 'perimeter-moment-frames-20261209'
 
 
@@ -31,12 +31,10 @@ def rebuild_north(cap, third):
     f.version = VERSION
     old_x, y, _ = f.xyz('N1.base')
     east_x = f.xyz('N2.base')[0]
-    center = (old_x + east_x)/2
-    lower = roof.bearing_axis(f, 'B-N', (center, y))
-    upper = roof.bearing_axis(f, 'R-W4', (center, y))
+    lower = roof.bearing_axis(f, 'B-N', (old_x, y))
+    upper = roof.bearing_axis(f, 'R-W4', (old_x, y))
     low = completion._split(f, 'B-N', lower, 'N1.floor')
     high = completion._split(f, 'R-W4', upper, 'N1.roof')
-    f.nodes['N1.base']['x'] = center
     f.segments = [(m,i,j) for m,i,j in f.segments if m != 'N1']
     f.segments.extend([('N1','N1.base',low), ('N1',low,high)])
     f.members['N1']['nodes'] = ['N1.base', low, high]
@@ -60,8 +58,12 @@ def rebuild_north(cap, third):
     f.nodes = {n: dict(f.nodes[n], members=sorted(incidence[n])) for n in used}
     f.links = [(i,j,reason) for i,j,reason in f.links if i in used and j in used]
     f.pinned_ends = [(m,n) for m,n in f.pinned_ends if m in f.members and n in used]
-    return dict(lower_left_in=old_x+2.5, lower_right_in=east_x-2.5,
-                center_in=center, upper_width_in=69.0,
+    lower_left = old_x + f.section_of['N1'].b/2
+    lower_right = east_x - f.section_of['N2'].b/2
+    nm_node = f.members['N-M']['nodes'][0]
+    upper_right = f.xyz(nm_node)[0] - f.section_of['N-M'].b/2
+    return dict(lower_left_in=lower_left, lower_right_in=lower_right,
+                n1_axis_in=old_x, upper_left_in=lower_left, upper_right_in=upper_right,
                 roof_axis_in=upper[2], lower_head_axis_in=lower[2])
 
 
@@ -152,10 +154,11 @@ def write_view(openscad, output, cap, door, results, connections):
                           if name.startswith(('BR-', 'NE '))})
     model=output/'garage.scad'
     roof.cad.write_scad(model,cap.frame,cap.cuts,added_frame=rows,hidden_frame=cap.removed,
-                        north_door=[door[k] for k in ('lower_left_in','lower_right_in','center_in','upper_width_in')])
+                        north_door=[door[k] for k in ('lower_left_in','lower_right_in','upper_left_in','upper_right_in')])
     roof.cad.export_models(openscad,model,output,cap.frame,cap.cuts,results=results['members'],
-                           view_details=dict(sub='Perimeter moment frame trial · accepted roof joint continuity',
-                                             models=[],initialPreset='assembly',initialColor='connection'),
+                           view_details=dict(sub='Perimeter moment frame trial · corrected north doors',
+                                             models=[],initialPreset='assembly',initialColor='connection',
+                                             initialCamera='north'),
                            added_info=added,hidden_frame=cap.removed,classes=frame_classes)
 
 

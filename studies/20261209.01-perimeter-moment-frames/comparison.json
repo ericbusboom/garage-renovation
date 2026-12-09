@@ -37,8 +37,9 @@
       "door": {
         "lower_left_in": 42.85,
         "lower_right_in": 209.0,
-        "center_in": 125.925,
-        "upper_width_in": 69.0,
+        "n1_axis_in": 40.35,
+        "upper_left_in": 42.85,
+        "upper_right_in": 87.25,
         "roof_axis_in": 233.25,
         "lower_head_axis_in": 112.5
       },
@@ -95,6 +96,30 @@
           [
             "BE.upper",
             "BE.small@268.0"
+          ],
+          [
+            "BR-N-1",
+            "N1.top"
+          ],
+          [
+            "BR-N-1",
+            "W4.base"
+          ],
+          [
+            "BR-N-2",
+            "@-34,268"
+          ],
+          [
+            "BR-N-2",
+            "N1.base"
+          ],
+          [
+            "BR-NU-1",
+            "@211.5,268,225.25"
+          ],
+          [
+            "BR-NU-1",
+            "@88.75,268"
           ],
           [
             "BR-S-1",
@@ -1790,10 +1815,6 @@
           ],
           [
             "W4.base",
-            "RX"
-          ],
-          [
-            "W4.base",
             "RZ"
           ],
           [
@@ -1896,9 +1917,6 @@
         "cap_ends_released": true
       },
       "removed": [
-        "BR-N-1",
-        "BR-N-2",
-        "BR-NU-1",
         "N-M2"
       ]
     },
@@ -1914,8 +1932,9 @@
       "door": {
         "lower_left_in": 42.85,
         "lower_right_in": 209.0,
-        "center_in": 125.925,
-        "upper_width_in": 69.0,
+        "n1_axis_in": 40.35,
+        "upper_left_in": 42.85,
+        "upper_right_in": 87.25,
         "roof_axis_in": 233.25,
         "lower_head_axis_in": 112.5
       },
@@ -1956,6 +1975,30 @@
           [
             "BE.upper",
             "BE.small@2.5"
+          ],
+          [
+            "BR-N-1",
+            "N1.top"
+          ],
+          [
+            "BR-N-1",
+            "W4.base"
+          ],
+          [
+            "BR-N-2",
+            "@-34,268"
+          ],
+          [
+            "BR-N-2",
+            "N1.base"
+          ],
+          [
+            "BR-NU-1",
+            "@211.5,268,225.25"
+          ],
+          [
+            "BR-NU-1",
+            "@88.75,268"
           ],
           [
             "BR-S-1",
@@ -3667,10 +3710,6 @@
           ],
           [
             "W4.base",
-            "RX"
-          ],
-          [
-            "W4.base",
             "RZ"
           ],
           [
@@ -3779,22 +3818,19 @@
         "cap_ends_released": true
       },
       "removed": [
-        "BR-N-1",
-        "BR-N-2",
-        "BR-NU-1",
         "N-M2"
       ]
     },
     "two-frames-cap-continuous": {
       "linear": {
-        "worst_member": "Cross E bottom chord 01",
-        "max_ratio": 4.56986370253753,
+        "worst_member": "Cross W bottom chord 01",
+        "max_ratio": 4.6703393585190405,
         "load_case": "C5 0.9D+1.0W [WY-.pi]",
-        "roof_ratio": 4.56986370253753,
-        "retained_ratio": 1.0292681107136086,
-        "members_over_1": 11,
-        "max_wind_drift_in": 1.5841,
-        "roof_service_in": 0.8832,
+        "roof_ratio": 4.6703393585190405,
+        "retained_ratio": 0.8998662238090771,
+        "members_over_1": 10,
+        "max_wind_drift_in": 0.8094,
+        "roof_service_in": 0.8858,
         "deflection_violations": [
           {
             "member": "B-2",
@@ -3802,8 +3838,8 @@
             "rule": "floor",
             "span_in": 281.5,
             "combo": "S2 D+L",
-            "deflection_in": -1.3237,
-            "ratio": 213.0,
+            "deflection_in": -1.3097,
+            "ratio": 215.0,
             "limit": 240.0
           },
           {
@@ -3812,7 +3848,7 @@
             "rule": "floor",
             "span_in": 281.5,
             "combo": "S2 D+L",
-            "deflection_in": -1.234,
+            "deflection_in": -1.2364,
             "ratio": 228.0,
             "limit": 240.0
           }
@@ -3820,14 +3856,14 @@
         "solved": true
       },
       "second_order": {
-        "worst_member": "Hip SE bottom chord 01",
-        "max_ratio": 31.33379705767215,
+        "worst_member": "Cross W bottom chord 01",
+        "max_ratio": 62.72870612155514,
         "load_case": "C2 1.2D+1.6L+0.5Lr",
-        "roof_ratio": 31.33379705767215,
-        "retained_ratio": 1.0292312231097804,
-        "members_over_1": 23,
-        "max_wind_drift_in": 1.6044,
-        "roof_service_in": 0.8787,
+        "roof_ratio": 62.72870612155514,
+        "retained_ratio": 0.9026595502082677,
+        "members_over_1": 22,
+        "max_wind_drift_in": 0.814,
+        "roof_service_in": 0.8811,
         "deflection_violations": [
           {
             "member": "B-2",
@@ -3835,8 +3871,8 @@
             "rule": "floor",
             "span_in": 281.5,
             "combo": "S2 D+L",
-            "deflection_in": -1.3236,
-            "ratio": 213.0,
+            "deflection_in": -1.3096,
+            "ratio": 215.0,
             "limit": 240.0
           },
           {
@@ -3845,7 +3881,7 @@
             "rule": "floor",
             "span_in": 281.5,
             "combo": "S2 D+L",
-            "deflection_in": -1.234,
+            "deflection_in": -1.2364,
             "ratio": 228.0,
             "limit": 240.0
           }
@@ -3855,8 +3891,9 @@
       "door": {
         "lower_left_in": 42.85,
         "lower_right_in": 209.0,
-        "center_in": 125.925,
-        "upper_width_in": 69.0,
+        "n1_axis_in": 40.35,
+        "upper_left_in": 42.85,
+        "upper_right_in": 87.25,
         "roof_axis_in": 233.25,
         "lower_head_axis_in": 112.5
       },
@@ -3913,6 +3950,30 @@
           [
             "BE.upper",
             "BE.small@268.0"
+          ],
+          [
+            "BR-N-1",
+            "N1.top"
+          ],
+          [
+            "BR-N-1",
+            "W4.base"
+          ],
+          [
+            "BR-N-2",
+            "@-34,268"
+          ],
+          [
+            "BR-N-2",
+            "N1.base"
+          ],
+          [
+            "BR-NU-1",
+            "@211.5,268,225.25"
+          ],
+          [
+            "BR-NU-1",
+            "@88.75,268"
           ],
           [
             "BR-S-1",
@@ -4904,10 +4965,6 @@
           ],
           [
             "W4.base",
-            "RX"
-          ],
-          [
-            "W4.base",
             "RZ"
           ]
         ],
@@ -4930,42 +4987,40 @@
         "cap_ends_released": false
       },
       "removed": [
-        "BR-N-1",
-        "BR-N-2",
-        "BR-NU-1",
         "N-M2"
       ]
     },
     "three-frames-cap-continuous": {
       "linear": {
         "worst_member": "Cross W bottom chord 01",
-        "max_ratio": 4.224504190882865,
-        "load_case": "C5 0.9D+1.0W [WX+.pi]",
-        "roof_ratio": 4.224504190882865,
-        "retained_ratio": 0.9935230024073067,
+        "max_ratio": 4.343299099808389,
+        "load_case": "C5 0.9D+1.0W [WY-.pi]",
+        "roof_ratio": 4.343299099808389,
+        "retained_ratio": 0.9968669433759393,
         "members_over_1": 9,
-        "max_wind_drift_in": 0.6261,
-        "roof_service_in": 0.7616,
+        "max_wind_drift_in": 0.508,
+        "roof_service_in": 0.7612,
         "deflection_violations": [],
         "solved": true
       },
       "second_order": {
-        "worst_member": "Hip SE bottom chord 01",
-        "max_ratio": 35.45129615452206,
-        "load_case": "C2 1.2D+1.6L+0.5Lr",
-        "roof_ratio": 35.45129615452206,
-        "retained_ratio": 8.042529370407923,
+        "worst_member": "Hip SW top chord 01",
+        "max_ratio": 56.35748586852525,
+        "load_case": "C5 0.9D+1.0W [WX+.pi]",
+        "roof_ratio": 56.35748586852525,
+        "retained_ratio": 4.940499412373155,
         "members_over_1": 21,
-        "max_wind_drift_in": 0.6285,
-        "roof_service_in": 0.7549,
+        "max_wind_drift_in": 0.5114,
+        "roof_service_in": 0.7545,
         "deflection_violations": [],
         "solved": true
       },
       "door": {
         "lower_left_in": 42.85,
         "lower_right_in": 209.0,
-        "center_in": 125.925,
-        "upper_width_in": 69.0,
+        "n1_axis_in": 40.35,
+        "upper_left_in": 42.85,
+        "upper_right_in": 87.25,
         "roof_axis_in": 233.25,
         "lower_head_axis_in": 112.5
       },
@@ -5006,6 +5061,30 @@
           [
             "BE.upper",
             "BE.small@2.5"
+          ],
+          [
+            "BR-N-1",
+            "N1.top"
+          ],
+          [
+            "BR-N-1",
+            "W4.base"
+          ],
+          [
+            "BR-N-2",
+            "@-34,268"
+          ],
+          [
+            "BR-N-2",
+            "N1.base"
+          ],
+          [
+            "BR-NU-1",
+            "@211.5,268,225.25"
+          ],
+          [
+            "BR-NU-1",
+            "@88.75,268"
           ],
           [
             "BR-S-1",
@@ -6013,10 +6092,6 @@
           ],
           [
             "W4.base",
-            "RX"
-          ],
-          [
-            "W4.base",
             "RZ"
           ]
         ],
@@ -6045,9 +6120,6 @@
         "cap_ends_released": false
       },
       "removed": [
-        "BR-N-1",
-        "BR-N-2",
-        "BR-NU-1",
         "N-M2"
       ]
     }

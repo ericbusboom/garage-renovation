@@ -737,7 +737,7 @@ h1 { font-family: var(--f-display); font-weight: 600; font-size: 22px; line-heig
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   resize(); applyTheme(); applyPreset(VIEW.initialPreset ?? 'assembly');
-  applyColor(VIEW.initialColor ?? 'white'); applyCut(); setView('iso');
+  applyColor(VIEW.initialColor ?? 'white'); applyCut(); setView(VIEW.initialCamera ?? 'iso');
 })();
 </script>
 </body>
