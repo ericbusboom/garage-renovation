@@ -10,10 +10,11 @@ sensitivity with the accepted roof joints.
 - Keep N1 at its original west jamb at X = 40.35 in. and extend it
   from the base to R-W4. The lower leaves meet at a seam without a center
   post. The upper opening is a single door to the east of N1, in the
-  yellow bay of the north-wall markup. N-M stays at X = 88.75 in. and
-  sets the other jamb. This leaves 44.4 in. between the two post faces in
-  the model. N-M2 is absorbed into N1. The original north braces stay in
-  their original bays.
+  yellow bay of the north-wall markup. It matches the width and height
+  of the lower leaf directly below it, about 83.01 × 106.5 in. The trial
+  retains N-M at X = 88.75 in. and retains the north braces. N-M and
+  BR-NU-1 cross the enlarged upper opening in the model. The door edit
+  leaves the analyzed frame and cabinets in place. N-M2 is absorbed into N1.
 - Weld the intended northwest frame along W3–W4–N1 and the southeast
   frame along E-S3–E-S2–S1. The southeast outer posts reach their existing
   lean-to eave beam, while the inner northwest posts reach the upper cap's

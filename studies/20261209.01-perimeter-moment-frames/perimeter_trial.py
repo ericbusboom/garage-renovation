@@ -24,6 +24,7 @@ TWO_FRAME_RAILS = {'BW', 'W.top', 'B-N', 'R-W4', 'BE', 'B-SO'}
 THIRD_RAILS = {'B-N', 'R-W4', 'E.top', 'BE', 'BE.upper', 'B-2'}
 REMOVED = {'N-M2'}
 VERSION = 'perimeter-moment-frames-20261209'
+LOWER_DOOR_HALF_SEAM = 0.0625
 
 
 def rebuild_north(cap, third):
@@ -60,9 +61,9 @@ def rebuild_north(cap, third):
     f.pinned_ends = [(m,n) for m,n in f.pinned_ends if m in f.members and n in used]
     lower_left = old_x + f.section_of['N1'].b/2
     lower_right = east_x - f.section_of['N2'].b/2
-    nm_node = f.members['N-M']['nodes'][0]
-    upper_right = f.xyz(nm_node)[0] - f.section_of['N-M'].b/2
+    upper_right = (old_x + east_x)/2 - LOWER_DOOR_HALF_SEAM
     return dict(lower_left_in=lower_left, lower_right_in=lower_right,
+                lower_half_seam_in=LOWER_DOOR_HALF_SEAM,
                 n1_axis_in=old_x, upper_left_in=lower_left, upper_right_in=upper_right,
                 roof_axis_in=upper[2], lower_head_axis_in=lower[2])
 
@@ -154,9 +155,9 @@ def write_view(openscad, output, cap, door, results, connections):
                           if name.startswith(('BR-', 'NE '))})
     model=output/'garage.scad'
     roof.cad.write_scad(model,cap.frame,cap.cuts,added_frame=rows,hidden_frame=cap.removed,
-                        north_door=[door[k] for k in ('lower_left_in','lower_right_in','upper_left_in','upper_right_in')])
+                        north_door=[door[k] for k in ('lower_left_in','lower_right_in','lower_half_seam_in')])
     roof.cad.export_models(openscad,model,output,cap.frame,cap.cuts,results=results['members'],
-                           view_details=dict(sub='Perimeter moment frame trial · corrected north doors',
+                           view_details=dict(sub='North door layout trial · existing steel crosses the upper opening',
                                              models=[],initialPreset='assembly',initialColor='connection',
                                              initialCamera='north'),
                            added_info=added,hidden_frame=cap.removed,classes=frame_classes)

@@ -81,9 +81,10 @@ module garage_walls(kind="walls", id="") {
     lower_left = shifted_door ? north_door_trial[0] : n1 + post_half;
     lower_right = shifted_door ? north_door_trial[1] : n2 - post_half;
     // Show the meeting seam of the lower leaves without a center post.
-    center_half = shifted_door ? 0.0625 : jamb_width/2;
-    upper_left = shifted_door ? north_door_trial[2] : nm2+1.5;
-    upper_right = shifted_door ? north_door_trial[3] : nm-1.5;
+    center_half = shifted_door ? north_door_trial[2] : jamb_width/2;
+    upper_left = shifted_door ? lower_left : nm2+1.5;
+    upper_right = shifted_door ? jamb-center_half : nm-1.5;
+    upper_head = shifted_door ? loft_top+north_soffit : roof_top;
     shed_west = min(member_start("S1").x, member_start("E-S2").x);
     shed_east = max(member_start("S1").x, member_start("E-S2").x);
     shed_south = member_start("S1").y;
@@ -114,8 +115,10 @@ module garage_walls(kind="walls", id="") {
         ["NL3", "doors", "y", door_y, rectangle(jamb+center_half, lower_right, 0, north_soffit)],
         ["NL4", "walls", "y", nw, rectangle(n2, en2, 0, be_top)],
         ["NU1", "walls", "y", nw, rectangle(west, nm2, loft_split, roof_top)],
-        ["NU2", "doors", "y", door_y, rectangle(upper_left, upper_right, loft_top, roof_top)],
-        ["NU3", "walls", "y", nw, rectangle(nm, n2, loft_split, roof_top)],
+        ["NU2", "doors", "y", door_y, rectangle(upper_left, upper_right, loft_top, upper_head)],
+        if (shifted_door)
+            ["NU2H", "walls", "y", nw, rectangle(upper_left, upper_right, upper_head, roof_top)],
+        ["NU3", "walls", "y", nw, rectangle(shifted_door ? upper_right : nm, n2, loft_split, roof_top)],
         ["NU4", "walls", "y", nw, [[east_upper,loft_split], [ei,loft_split], [ei,lean_soffit(ei)], [east_upper,lean_soffit(east_upper)]]],
         ["EL1", "walls", "x", outside(shed_east - shed_wall_thickness, 1), rectangle(shed_south, 0, 0, be_top)],
         ["EL3", "walls", "x", ew, rectangle(existing_length, north, 0, be_top)],
