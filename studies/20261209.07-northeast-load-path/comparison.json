@@ -1,0 +1,3045 @@
+{
+  "04": {
+    "linear": {
+      "solved": true,
+      "roof_ratio": 3.763153288196564,
+      "roof_member": "Hip SE bottom chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 1.7583813464765667,
+      "retained_member": "BE.upper",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2775,
+      "loft_drift_in": 0.6041,
+      "upper_interstory_in": 0.2761,
+      "uplift_lb": 7964.6,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36187.4,
+          "reaction_lb": 36187.4,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -104857.8,
+          "reaction_lb": 104857.8,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -94670.2,
+          "reaction_lb": 94670.2,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 11,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.0488,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0486,
+          "combo": "C5 0.9D+1.0W [WY-.pi]"
+        },
+        "fz": {
+          "residual_lb": 0.0412,
+          "combo": "C5 0.9D+1.0W [WX+.ni]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "W6X8.5",
+          "dcr": 1.7583813464765667,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3623.4392655774036,
+          "My": -4107.597434793788,
+          "Mz": -264048.3121507855,
+          "V": -6215.855709166199
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.7555486225669921,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3168.823530309909,
+          "My": 194813.79672064836,
+          "Mz": 71980.3398856619,
+          "V": 910.4093624742961
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.604195344851761,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7736.673850126639,
+          "My": 201299.0311464847,
+          "Mz": -5229.656040012856,
+          "V": -336.5252684321774
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.028834635900103666,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3752.059554700794,
+          "My": 8.319438120055537,
+          "Mz": -5842.383818726439,
+          "V": 51.93230061090168
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.8025367738675292,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2422.0155486231406,
+          "My": -2804.904697051445,
+          "Mz": 173503.9291069337,
+          "V": -4161.657071786262
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.748550134753214,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -756.1765248046307,
+          "My": -258.3991397783098,
+          "Mz": -659344.9210464776,
+          "V": 359.46366805518
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.2066257409178736,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": 359.1190009283425,
+          "My": 15192.44034342142,
+          "Mz": -49598.53197141254,
+          "V": -3145.798143548426
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.47370657986277015,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -366.7362479094618,
+          "My": 970.756500966068,
+          "Mz": -568985.9209410195,
+          "V": 4700.193478271849
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.959304690262975,
+          "shear_kip": 0.46578234985355355,
+          "moment_kip_ft": 7.857077847903821e-14,
+          "torsion_kip_ft": 0.04701425269341566
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.6234392655774035,
+          "shear_kip": 6.2158557110505885,
+          "moment_kip_ft": 22.006688299362818,
+          "torsion_kip_ft": 0.0403345428340783
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.6234392654934267,
+          "shear_kip": 6.696443637988583,
+          "moment_kip_ft": 21.91419986094789,
+          "torsion_kip_ft": 0.061280443336152596
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 8.894658912996618,
+          "shear_kip": 1.7594723332800553,
+          "moment_kip_ft": 9.712450131739548,
+          "torsion_kip_ft": 1.5436557722492503
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.053734277490388,
+          "shear_kip": 1.7594723333449793,
+          "moment_kip_ft": 8.342246554848307,
+          "torsion_kip_ft": 1.5436557722492508
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.168823530309909,
+          "shear_kip": 4.904875411159775,
+          "moment_kip_ft": 17.30718876065696,
+          "torsion_kip_ft": 0.3884308044846987
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 18.237173328829645,
+          "shear_kip": 0.2732824095317286,
+          "moment_kip_ft": 2.451464841100072,
+          "torsion_kip_ft": 3.462095525421788e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 14.593426961419862,
+          "shear_kip": 1.1550912165163267,
+          "moment_kip_ft": 2.992469082338328,
+          "torsion_kip_ft": 1.4262867818582181
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 14.432765016952215,
+          "shear_kip": 1.1550912165163978,
+          "moment_kip_ft": 5.315357800960441,
+          "torsion_kip_ft": 1.4262867818582188
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.736673850126639,
+          "shear_kip": 4.7589666957661745,
+          "moment_kip_ft": 16.780579309545903,
+          "torsion_kip_ft": 0.49487508505058453
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.938806024134632,
+          "shear_kip": 0.26203668626847326,
+          "moment_kip_ft": 0.4868658118400396,
+          "torsion_kip_ft": 6.410578637300613e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5962290784616853,
+          "shear_kip": 10.962600413406841,
+          "moment_kip_ft": 3.972470367555709,
+          "torsion_kip_ft": 0.003909637818611244
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5340790623409911,
+          "shear_kip": 2.0224349041728082,
+          "moment_kip_ft": 6.153008787078762,
+          "torsion_kip_ft": 0.013663834530706544
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.3790938016060625,
+          "shear_kip": 3.4637197503467423,
+          "moment_kip_ft": 4.418676137198423e-14,
+          "torsion_kip_ft": 0.001435403403962369
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.49671620863009813,
+          "shear_kip": 1.0345544600940308,
+          "moment_kip_ft": 3.2709134006114544,
+          "torsion_kip_ft": 0.004423770899789055
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.49671620863009813,
+          "shear_kip": 0.9827791425158741,
+          "moment_kip_ft": 0.4603918130084965,
+          "torsion_kip_ft": 0.004423770899789055
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.47553116789808864,
+          "shear_kip": 5.205753786605078,
+          "moment_kip_ft": 2.607157833563018e-13,
+          "torsion_kip_ft": 0.04164617820588513
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 9.428447447554553e-14,
+          "peak_axial_kip": 6.518670972861247,
+          "peak_vertical_shear_kip": 6.13333134680966
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0756817114895927,
+          "peak_axial_kip": 1.3349313943780965,
+          "peak_vertical_shear_kip": 0.29899679925066036
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 18650.1,
+          "max_uplift": 0.0,
+          "max_vertical": 18650.1,
+          "max_shear": 345.3
+        },
+        "EF@268.base": {
+          "max_compression": 5367.0,
+          "max_uplift": 0.0,
+          "max_vertical": 5367.0,
+          "max_shear": 206.5
+        }
+      },
+      "stiffness_mode": 1.9162832824013625e-09
+    },
+    "pdelta": {
+      "solved": true,
+      "roof_ratio": 18.897565170912173,
+      "roof_member": "Hip SW bottom chord 01",
+      "roof_case": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "retained_ratio": 1.7557402026842754,
+      "retained_member": "BE.upper",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2796,
+      "loft_drift_in": 0.6024,
+      "upper_interstory_in": 0.2739,
+      "uplift_lb": 7964.6,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36187.4,
+          "reaction_lb": 36187.4,
+          "residual_lb": -0.0,
+          "relative": 1e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -104857.8,
+          "reaction_lb": 104857.8,
+          "residual_lb": 0.002,
+          "relative": 2e-08
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -94670.2,
+          "reaction_lb": 94670.2,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        }
+      },
+      "members_over_1": 20,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.492,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0718,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]"
+        },
+        "fz": {
+          "residual_lb": 0.1256,
+          "combo": "C6 1.2D+1.0E+1.0L [EY+]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "W6X8.5",
+          "dcr": 1.7557402026842754,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3620.3140406341336,
+          "My": -4151.917881455305,
+          "Mz": -263472.5128212615,
+          "V": -6241.712530828247
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.7535042468796005,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3119.2616753378584,
+          "My": 195466.73878156242,
+          "Mz": 70643.35943722936,
+          "V": 896.2801121398857
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6054209725519496,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7694.329683811457,
+          "My": 201894.71894987262,
+          "Mz": -5121.641803503424,
+          "V": -324.340234094661
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.028870378218039727,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3752.902811976804,
+          "My": -3.7360744979008587,
+          "Mz": -5858.728205128035,
+          "V": 51.15869763422277
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.8027551469896175,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2410.123852046894,
+          "My": -2773.4752663540808,
+          "Mz": 173597.2699964772,
+          "V": -4137.288841655586
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7468899947939102,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -756.2241579216499,
+          "My": -246.27708901802916,
+          "Mz": -657979.8029776147,
+          "V": 351.5319756947453
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.2066330899804466,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": 353.58541736564644,
+          "My": 15169.796268365393,
+          "Mz": -49816.20782571218,
+          "V": -3159.1953123745557
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.472222685034654,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -358.16607323528063,
+          "My": 638.9775675158866,
+          "Mz": -569241.4439929744,
+          "V": 4679.43484088012
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 7.0087919801025444,
+          "shear_kip": 0.45927011050754585,
+          "moment_kip_ft": 0.00035546364186226807,
+          "torsion_kip_ft": 0.04984570239728005
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.6203140406341334,
+          "shear_kip": 6.24171623170539,
+          "moment_kip_ft": 21.958768723457755,
+          "torsion_kip_ft": 0.03874450405714532
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.620432725321193,
+          "shear_kip": 6.730092372208213,
+          "moment_kip_ft": 21.851846082992285,
+          "torsion_kip_ft": 0.06330181113055214
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 8.878998254159436,
+          "shear_kip": 1.7384857862019856,
+          "moment_kip_ft": 9.940135939753413,
+          "torsion_kip_ft": 1.5608803626715992
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.03807360740805,
+          "shear_kip": 1.7384774350640781,
+          "moment_kip_ft": 8.192285772243942,
+          "torsion_kip_ft": 1.5608803624265966
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.1192616753378584,
+          "shear_kip": 4.920660784173509,
+          "moment_kip_ft": 17.32005304602738,
+          "torsion_kip_ft": 0.40260886742607355
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 18.248950926794016,
+          "shear_kip": 0.273974936051694,
+          "moment_kip_ft": 2.5859158713952537,
+          "torsion_kip_ft": 1.227990865316561e-16
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 14.584773066283008,
+          "shear_kip": 1.1446581553822879,
+          "moment_kip_ft": 3.0345662628354826,
+          "torsion_kip_ft": 1.4244001447682344
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 14.424111119488321,
+          "shear_kip": 1.1446438960520509,
+          "moment_kip_ft": 5.331641516172732,
+          "torsion_kip_ft": 1.4244001447373384
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.694329683811457,
+          "shear_kip": 4.747011712688508,
+          "moment_kip_ft": 16.82997259244885,
+          "torsion_kip_ft": 0.5141901982516531
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.934637362019069,
+          "shear_kip": 0.2620983856935415,
+          "moment_kip_ft": 0.48822744969696974,
+          "torsion_kip_ft": 7.465794227365049e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5983848288312583,
+          "shear_kip": 10.96581322226478,
+          "moment_kip_ft": 4.136233911488792,
+          "torsion_kip_ft": 0.003927585825477717
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5336716850912716,
+          "shear_kip": 2.042906031795782,
+          "moment_kip_ft": 6.222729990422176,
+          "torsion_kip_ft": 0.013887739671889728
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.3917312325013276,
+          "shear_kip": 3.4758057258917905,
+          "moment_kip_ft": 1.030358737097067e-05,
+          "torsion_kip_ft": 0.0014342143583824817
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.5010109844303282,
+          "shear_kip": 1.0501329420457612,
+          "moment_kip_ft": 3.3145435218815678,
+          "torsion_kip_ft": 0.005037996817091436
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.5010109844303282,
+          "shear_kip": 0.99830494475099,
+          "moment_kip_ft": 0.46065148819884805,
+          "torsion_kip_ft": 0.005037996817091436
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.47543559720625866,
+          "shear_kip": 5.208647704898331,
+          "moment_kip_ft": 4.0754120036994155e-07,
+          "torsion_kip_ft": 0.04152361452617582
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 0.007603437674269772,
+          "peak_axial_kip": 6.516609734257073,
+          "peak_vertical_shear_kip": 6.17094184831096
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0935153524722587,
+          "peak_axial_kip": 1.3288660090643771,
+          "peak_vertical_shear_kip": 0.29874726351219494
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 18661.9,
+          "max_uplift": 0.0,
+          "max_vertical": 18661.9,
+          "max_shear": 342.7
+        },
+        "EF@268.base": {
+          "max_compression": 5362.8,
+          "max_uplift": 0.0,
+          "max_vertical": 5362.8,
+          "max_shear": 206.3
+        }
+      },
+      "stiffness_mode": 1.916283282465584e-09
+    }
+  },
+  "tube-only": {
+    "linear": {
+      "solved": true,
+      "roof_ratio": 3.729445501399598,
+      "roof_member": "Hip SE bottom chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 0.9313235561415426,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2806,
+      "loft_drift_in": 0.5979,
+      "upper_interstory_in": 0.224,
+      "uplift_lb": 8166.4,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36573.0,
+          "reaction_lb": 36573.0,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105187.8,
+          "reaction_lb": 105187.8,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -94998.9,
+          "reaction_lb": 94998.9,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 10,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.0487,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0895,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0411,
+          "combo": "C5 0.9D+1.0W [WX+.ni]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X3/8",
+          "dcr": 0.6153603914590728,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3850.359071010522,
+          "My": -11509.765378185315,
+          "Mz": -310497.8237867056,
+          "V": -7304.664756957567
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8020754226775929,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3015.149098717778,
+          "My": 221266.15689683775,
+          "Mz": 62279.377020908294,
+          "V": 783.0253148640188
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6676474146898154,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7667.176209689468,
+          "My": 228702.39033899247,
+          "Mz": -560.1485457669257,
+          "V": -267.0762711971187
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029222397847710198,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3415.225043854173,
+          "My": -18.40360771582752,
+          "Mz": -6369.577665376076,
+          "V": 56.618468136676235
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7745649117162813,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2605.1834712051027,
+          "My": -3016.1732714884656,
+          "Mz": 166850.3931695382,
+          "V": -3997.8245358926033
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7393352964972885,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -744.5917358877641,
+          "My": -118.29894894764129,
+          "Mz": -652427.8562595794,
+          "V": -243.17058308851335
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.23869029004236714,
+          "mode": "flexure",
+          "combo": "C5 0.9D+1.0W [WX-.ni]",
+          "length": 281.5,
+          "P": 503.9437044780855,
+          "My": 20456.445807908,
+          "Mz": 31713.159382654525,
+          "V": 864.8334154476008
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.433598965321781,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -367.16665582107834,
+          "My": -407.71075379236845,
+          "Mz": -523704.0053621212,
+          "V": 4607.410088366614
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 7.003482997172412,
+          "shear_kip": 0.6609637444309691,
+          "moment_kip_ft": 9.825196904422505e-14,
+          "torsion_kip_ft": 0.5842470351099058
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.850359071010522,
+          "shear_kip": 7.304740210945677,
+          "moment_kip_ft": 25.89258973723909,
+          "torsion_kip_ft": 1.4633601498065252
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.8503590702189943,
+          "shear_kip": 7.952227818416135,
+          "moment_kip_ft": 25.40658698096844,
+          "torsion_kip_ft": 1.4227770708597067
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.675480975094361,
+          "shear_kip": 2.124066636044264,
+          "moment_kip_ft": 9.783911724411308,
+          "torsion_kip_ft": 2.5205636216125176
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.83412508836806,
+          "shear_kip": 2.124066636181195,
+          "moment_kip_ft": 9.677052804881688,
+          "torsion_kip_ft": 2.5205636216125216
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.015149098717778,
+          "shear_kip": 5.12648855587071,
+          "moment_kip_ft": 19.155328709948307,
+          "torsion_kip_ft": 0.6469941638750926
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.35546477577094,
+          "shear_kip": 0.34975788940356883,
+          "moment_kip_ft": 3.2789802131584582,
+          "torsion_kip_ft": 6.111325708433614e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.77918553646666,
+          "shear_kip": 1.3652066829237732,
+          "moment_kip_ft": 3.3743085534791795,
+          "torsion_kip_ft": 1.7047038173256657
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.618897716126465,
+          "shear_kip": 1.268094646722746,
+          "moment_kip_ft": 6.379714563943146,
+          "torsion_kip_ft": 1.7047038173256694
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.667176209689468,
+          "shear_kip": 5.013701247928043,
+          "moment_kip_ft": 19.05858969240973,
+          "torsion_kip_ft": 0.8392247699385681
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.268927549555141,
+          "shear_kip": 0.2612059008018814,
+          "moment_kip_ft": 0.5308003543394707,
+          "torsion_kip_ft": 7.407445064361728e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5793623659089648,
+          "shear_kip": 11.150370745336998,
+          "moment_kip_ft": 5.875112699913046,
+          "torsion_kip_ft": 0.003206717282258847
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.590529146812991,
+          "shear_kip": 1.5683804966640023,
+          "moment_kip_ft": 4.791409089291059,
+          "torsion_kip_ft": 0.0100031455630681
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7072634156004662,
+          "shear_kip": 3.4159839581824647,
+          "moment_kip_ft": 3.7168936565610066e-14,
+          "torsion_kip_ft": 0.0017809868173361287
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6034426605949931,
+          "shear_kip": 1.1584889932973328,
+          "moment_kip_ft": 3.58760795016584,
+          "torsion_kip_ft": 0.006244269294152975
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6034426605949931,
+          "shear_kip": 1.1079418261113239,
+          "moment_kip_ft": 0.4830447416737144,
+          "torsion_kip_ft": 0.006244269294152975
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.5682776570023853,
+          "shear_kip": 4.500472249719667,
+          "moment_kip_ft": 1.806934815506676e-13,
+          "torsion_kip_ft": 0.11693317658739451
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 7.97324499058877e-14,
+          "peak_axial_kip": 6.503149268949817,
+          "peak_vertical_shear_kip": 6.0586652959507274
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0578333408170855,
+          "peak_axial_kip": 1.2669497742497438,
+          "peak_vertical_shear_kip": 0.3042282359391141
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19768.4,
+          "max_uplift": 0.0,
+          "max_vertical": 19768.4,
+          "max_shear": 359.3
+        },
+        "EF@268.base": {
+          "max_compression": 4697.1,
+          "max_uplift": 0.0,
+          "max_vertical": 4697.1,
+          "max_shear": 206.7
+        }
+      },
+      "stiffness_mode": 2.0508493782715316e-09
+    },
+    "pdelta": {
+      "solved": true,
+      "roof_ratio": 37.68463665188851,
+      "roof_member": "Cap deck channel 01",
+      "roof_case": "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]",
+      "retained_ratio": 943.0390084277752,
+      "retained_member": "loft bay 3 joist 15",
+      "retained_case": "S2 D+L",
+      "roof_drift_in": 0.2829,
+      "loft_drift_in": 0.5964,
+      "upper_interstory_in": 0.2223,
+      "uplift_lb": 8164.0,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36573.0,
+          "reaction_lb": 36573.0,
+          "residual_lb": -0.001,
+          "relative": 2e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105187.8,
+          "reaction_lb": 105187.8,
+          "residual_lb": 0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -94998.9,
+          "reaction_lb": 94998.9,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        }
+      },
+      "members_over_1": 17,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.459,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]"
+        },
+        "fy": {
+          "residual_lb": 0.0901,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0887,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X3/8",
+          "dcr": 0.6132974128554303,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3839.5092939831898,
+          "My": -11477.701409715926,
+          "Mz": -309446.22495367785,
+          "V": -7305.044062106996
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.800581437743384,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -2967.8426362645137,
+          "My": 221860.66166251784,
+          "Mz": 61195.23300590839,
+          "V": 771.5061980835447
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6688178193591556,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7620.708987381602,
+          "My": 229208.53117361545,
+          "Mz": -526.8495670962307,
+          "V": -256.5710835473248
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029294880881209098,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3419.0498735469628,
+          "My": -35.66444771483441,
+          "Mz": -6373.6632666554115,
+          "V": 55.76475576607275
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7750990370436128,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2603.74408881477,
+          "My": -2996.51857394092,
+          "Mz": 166990.77797045713,
+          "V": -3973.8983913675697
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7377958668038461,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -745.0225604525322,
+          "My": -95.68054233772483,
+          "Mz": -651260.4814280021,
+          "V": 220.51793042214075
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.24110364957106006,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 604.8259908597408,
+          "My": 19853.10042793072,
+          "Mz": 38869.52857193676,
+          "V": 1038.7225336165702
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.4354306507432623,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -351.49211082844283,
+          "My": -683.4740330378106,
+          "Mz": -524266.2335416362,
+          "V": 4591.296860438091
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 7.068556256212974,
+          "shear_kip": 0.6638174447665589,
+          "moment_kip_ft": 3.2582109764380643e-05,
+          "torsion_kip_ft": 0.6211248772515926
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.83950929398319,
+          "shear_kip": 7.3051840132221635,
+          "moment_kip_ft": 25.804917674056064,
+          "torsion_kip_ft": 1.427668256871985
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.8394312832451862,
+          "shear_kip": 7.9628336665607,
+          "moment_kip_ft": 25.264094787793113,
+          "torsion_kip_ft": 1.3861506573423812
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.643665666946589,
+          "shear_kip": 2.075632770643318,
+          "moment_kip_ft": 10.007728303156233,
+          "torsion_kip_ft": 2.5268233795240405
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.802309758496596,
+          "shear_kip": 2.075652803974385,
+          "moment_kip_ft": 9.490974832437951,
+          "torsion_kip_ft": 2.5268233790936385
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 2.9678426362645136,
+          "shear_kip": 5.139563430315575,
+          "moment_kip_ft": 19.178802269689434,
+          "torsion_kip_ft": 0.6415766776080752
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.34551543047272,
+          "shear_kip": 0.2914161000298765,
+          "moment_kip_ft": 3.406578443884112,
+          "torsion_kip_ft": 6.628358522851655e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.743492312443696,
+          "shear_kip": 1.350989758129569,
+          "moment_kip_ft": 3.569565170166887,
+          "torsion_kip_ft": 1.7010561166174056
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.583204472920546,
+          "shear_kip": 1.2539020044443554,
+          "moment_kip_ft": 6.303072732233844,
+          "torsion_kip_ft": 1.7010561165923779
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.620708987381602,
+          "shear_kip": 5.007688157943277,
+          "moment_kip_ft": 19.100761389207722,
+          "torsion_kip_ft": 0.8113085704505761
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.2716200048632045,
+          "shear_kip": 0.26127983757051926,
+          "moment_kip_ft": 0.5311469206502784,
+          "torsion_kip_ft": 1.5128645423916867e-16
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.581057305719624,
+          "shear_kip": 11.149687337309002,
+          "moment_kip_ft": 5.9629915624357,
+          "torsion_kip_ft": 0.0032015575083633846
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5773000267749933,
+          "shear_kip": 1.6019948783391726,
+          "moment_kip_ft": 4.899340562217449,
+          "torsion_kip_ft": 0.010179004630314945
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7158040809129018,
+          "shear_kip": 3.4322505168084128,
+          "moment_kip_ft": 1.408805083895536e-05,
+          "torsion_kip_ft": 0.0017662503123216991
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6048259908597409,
+          "shear_kip": 1.17621893186855,
+          "moment_kip_ft": 3.6371786303302907,
+          "torsion_kip_ft": 0.00701278410984267
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6048259908597409,
+          "shear_kip": 1.1255854226881101,
+          "moment_kip_ft": 0.48386317281148095,
+          "torsion_kip_ft": 0.00701278410984267
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.5677849937222555,
+          "shear_kip": 4.515666332267601,
+          "moment_kip_ft": 4.913270289736288e-07,
+          "torsion_kip_ft": 0.11611724613774076
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 0.007029003109374688,
+          "peak_axial_kip": 6.502002140656457,
+          "peak_vertical_shear_kip": 6.097870015999504
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.077554129718108,
+          "peak_axial_kip": 1.2631541793470749,
+          "peak_vertical_shear_kip": 0.3040212108752533
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19758.5,
+          "max_uplift": 0.0,
+          "max_vertical": 19758.5,
+          "max_shear": 335.0
+        },
+        "EF@268.base": {
+          "max_compression": 4699.8,
+          "max_uplift": 0.0,
+          "max_vertical": 4699.8,
+          "max_shear": 206.5
+        }
+      },
+      "stiffness_mode": 2.0508493782263667e-09
+    }
+  },
+  "thin-tube-and-collector": {
+    "linear": {
+      "solved": true,
+      "roof_ratio": 3.7304450608750526,
+      "roof_member": "Hip SE bottom chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 0.930994008046192,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2799,
+      "loft_drift_in": 0.5925,
+      "upper_interstory_in": 0.2278,
+      "uplift_lb": 8139.7,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36586.9,
+          "reaction_lb": 36586.9,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105199.7,
+          "reaction_lb": 105199.7,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95010.8,
+          "reaction_lb": 95010.8,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 10,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.0488,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0613,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0411,
+          "combo": "C5 0.9D+1.0W [WX+.ni]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X5/16",
+          "dcr": 0.6849388631494128,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3441.9991442984992,
+          "My": -12188.615898904623,
+          "Mz": -297900.08118535025,
+          "V": -7130.467756992927
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8013561214978723,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3049.24268635565,
+          "My": 220724.28510371014,
+          "Mz": 62532.977744591626,
+          "V": 783.8057972525743
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.64396813786485,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7704.090444355151,
+          "My": 219827.79798015053,
+          "Mz": -937.8382412034721,
+          "V": -273.5739458739307
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029267439151578856,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3474.312800140764,
+          "My": -11.122538594196783,
+          "Mz": -6322.970967130053,
+          "V": 56.20418637448938
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7754823929829843,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2477.118001423689,
+          "My": -2591.6117347718628,
+          "Mz": 167621.8030774518,
+          "V": -4027.516828589045
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7414489469285146,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -767.463072886479,
+          "My": -181.15097104050028,
+          "Mz": -653704.1480770699,
+          "V": -216.8189847968555
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.26779257740745405,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 614.8316368731582,
+          "My": 22569.796096885155,
+          "Mz": 38781.87771502853,
+          "V": 1039.4711554608164
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.43836237949579826,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -415.1747687308184,
+          "My": -134.59532396069153,
+          "Mz": -531073.5910438795,
+          "V": 4644.251965766558
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009356251718689201,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1494.5119541358936,
+          "My": -0.0,
+          "Mz": -985.9871685271862,
+          "V": 0.0
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.869741305706799,
+          "shear_kip": 0.6460714002170718,
+          "moment_kip_ft": 8.546338082575416e-14,
+          "torsion_kip_ft": 0.5371229794514886
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.4419991442984994,
+          "shear_kip": 7.130716921078949,
+          "moment_kip_ft": 24.845777185325524,
+          "torsion_kip_ft": 1.3114016847798589
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.441999143615689,
+          "shear_kip": 7.772307955971406,
+          "moment_kip_ft": 25.14231993615837,
+          "torsion_kip_ft": 1.2667547453855343
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.550965604998483,
+          "shear_kip": 1.9089932925329864,
+          "moment_kip_ft": 9.83385078151172,
+          "torsion_kip_ft": 2.634816309170688
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.70960971827011,
+          "shear_kip": 1.9089932925634971,
+          "moment_kip_ft": 8.88440439007428,
+          "torsion_kip_ft": 2.6348163091706867
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.04924268635565,
+          "shear_kip": 5.142637335371816,
+          "moment_kip_ft": 19.117615375352838,
+          "torsion_kip_ft": 0.6235813143685877
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.273174841101973,
+          "shear_kip": 0.3245860808156895,
+          "moment_kip_ft": 3.0429945076470903,
+          "torsion_kip_ft": 3.212218921748466e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.636267670539626,
+          "shear_kip": 1.4715656264066082,
+          "moment_kip_ft": 3.283314046202606,
+          "torsion_kip_ft": 1.8808163414070969
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.475979850199462,
+          "shear_kip": 1.4715656264054726,
+          "moment_kip_ft": 6.847796905778874,
+          "torsion_kip_ft": 1.8808163414070953
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.704090444355151,
+          "shear_kip": 4.908494720868412,
+          "moment_kip_ft": 18.31914987439687,
+          "torsion_kip_ft": 0.7750596344892013
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.343328046237926,
+          "shear_kip": 0.26120897529777076,
+          "moment_kip_ft": 0.52691506248131,
+          "torsion_kip_ft": 6.983245055482761e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5875921603451129,
+          "shear_kip": 11.249723721208769,
+          "moment_kip_ft": 5.647231492523674,
+          "torsion_kip_ft": 0.003031689132764783
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5936690163049008,
+          "shear_kip": 1.6586321936176152,
+          "moment_kip_ft": 5.062445841487273,
+          "torsion_kip_ft": 0.01025495135585148
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7289252014571408,
+          "shear_kip": 3.299800293067019,
+          "moment_kip_ft": 4.679594539414541e-14,
+          "torsion_kip_ft": 0.001487619927086144
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6148316368731582,
+          "shear_kip": 1.213899714758613,
+          "moment_kip_ft": 3.739271444708328,
+          "torsion_kip_ft": 0.005788923502545345
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6148316368731582,
+          "shear_kip": 1.1648680988147273,
+          "moment_kip_ft": 0.4698050864762049,
+          "torsion_kip_ft": 0.005788923502545345
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.6270123488870669,
+          "shear_kip": 4.589894994956731,
+          "moment_kip_ft": 2.1585189576994132e-13,
+          "torsion_kip_ft": 0.13017970003301885
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4945119541358935,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4945119541358935,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 8.458300726488233e-14,
+          "peak_axial_kip": 6.504629830686666,
+          "peak_vertical_shear_kip": 6.071965056710499
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.062820435008808,
+          "peak_axial_kip": 1.2745493939809922,
+          "peak_vertical_shear_kip": 0.3037111005467195
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19686.1,
+          "max_uplift": 0.0,
+          "max_vertical": 19686.1,
+          "max_shear": 361.2
+        },
+        "EF@268.base": {
+          "max_compression": 4771.5,
+          "max_uplift": 0.0,
+          "max_vertical": 4771.5,
+          "max_shear": 206.6
+        }
+      },
+      "stiffness_mode": 2.0395800637354752e-09
+    },
+    "pdelta": {
+      "solved": true,
+      "roof_ratio": 1254.7783578893939,
+      "roof_member": "Cap deck channel 01",
+      "roof_case": "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.ni]",
+      "retained_ratio": 0.8966785996150509,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2823,
+      "loft_drift_in": 0.5909,
+      "upper_interstory_in": 0.226,
+      "uplift_lb": 8137.4,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36586.9,
+          "reaction_lb": 36586.9,
+          "residual_lb": -0.001,
+          "relative": 2e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105199.7,
+          "reaction_lb": 105199.7,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95010.8,
+          "reaction_lb": 95010.8,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        }
+      },
+      "members_over_1": 16,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.449,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]"
+        },
+        "fy": {
+          "residual_lb": 0.0624,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.1081,
+          "combo": "C6 1.2D+1.0E+1.0L [EY-]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X5/16",
+          "dcr": 0.6828161314038514,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3426.4820975998628,
+          "My": -12192.50596742821,
+          "Mz": -296926.2175404507,
+          "V": -7132.10273094431
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8000140109070231,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3001.997346900741,
+          "My": 221392.15642670632,
+          "Mz": 61429.62786933601,
+          "V": 772.0922948161362
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6448117823426301,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7659.618514615643,
+          "My": 220227.43776696757,
+          "Mz": -892.028536358768,
+          "V": -262.9773129984294
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.02933941713460912,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3476.8918657441727,
+          "My": -27.79870434646523,
+          "Mz": -6328.936078931764,
+          "V": 55.358424081175514
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7758665092509068,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2471.2521714865647,
+          "My": -2567.9900259919837,
+          "Mz": 167737.61218638107,
+          "V": -4004.3008297828837
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7399123704444759,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -767.218425901038,
+          "My": -168.75648971732957,
+          "Mz": -652451.4897953715,
+          "V": 245.84744847977953
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.27062211556123206,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 615.4902306576095,
+          "My": 22797.943895526587,
+          "Mz": 39296.08382551937,
+          "V": 1054.786923950095
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.44012737194608453,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -399.3787061857715,
+          "My": -416.75886911768384,
+          "Mz": -531515.6412002282,
+          "V": 4625.109956278484
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009344254375408848,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1493.2166400948608,
+          "My": -1.2963442869946675,
+          "Mz": -982.9690394071242,
+          "V": -10.6039346828423
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.933014047419484,
+          "shear_kip": 0.6490575546089523,
+          "moment_kip_ft": 3.6691872998311246e-05,
+          "torsion_kip_ft": 0.5703550430258104
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.426482097599863,
+          "shear_kip": 7.13246457484288,
+          "moment_kip_ft": 24.764703245502684,
+          "torsion_kip_ft": 1.2789116739021076
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.4263981231528837,
+          "shear_kip": 7.784890671920777,
+          "moment_kip_ft": 25.03418264028259,
+          "torsion_kip_ft": 1.2332584909698736
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.520491319140529,
+          "shear_kip": 1.8624721799355661,
+          "moment_kip_ft": 10.058062485373837,
+          "torsion_kip_ft": 2.6412983602107714
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.679135411579765,
+          "shear_kip": 1.862468111467348,
+          "moment_kip_ft": 8.699763113084103,
+          "torsion_kip_ft": 2.6412983597663104
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.001997346900741,
+          "shear_kip": 5.157115948615149,
+          "moment_kip_ft": 19.14638167648429,
+          "torsion_kip_ft": 0.6180973388666
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.2707081922566,
+          "shear_kip": 0.3121380783835311,
+          "moment_kip_ft": 3.1693600732384817,
+          "torsion_kip_ft": 9.469324196505562e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.604570370396015,
+          "shear_kip": 1.477972937403854,
+          "moment_kip_ft": 3.335214593721767,
+          "torsion_kip_ft": 1.899832433149762
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.444282533377496,
+          "shear_kip": 1.4778880478760412,
+          "moment_kip_ft": 6.704553576905142,
+          "torsion_kip_ft": 1.8998324336508368
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.6596185146156435,
+          "shear_kip": 4.899494680871458,
+          "moment_kip_ft": 18.352437027906852,
+          "torsion_kip_ft": 0.7469998181524917
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.343235497651129,
+          "shear_kip": 0.2612843373635447,
+          "moment_kip_ft": 0.5274164274184922,
+          "torsion_kip_ft": 1.129734295645763e-16
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5886697244347177,
+          "shear_kip": 11.257627666923037,
+          "moment_kip_ft": 5.746238060107375,
+          "torsion_kip_ft": 0.0030832063275835152
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5807983589898548,
+          "shear_kip": 1.688805657941364,
+          "moment_kip_ft": 5.1602016039471295,
+          "torsion_kip_ft": 0.01043349046336403
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7431436480859945,
+          "shear_kip": 3.304453574662693,
+          "moment_kip_ft": 5.133268650735706e-06,
+          "torsion_kip_ft": 0.0014751121807858787
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6154902306576094,
+          "shear_kip": 1.2301057716795996,
+          "moment_kip_ft": 3.7858732754201423,
+          "torsion_kip_ft": 0.0065415475617974376
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6154902306576094,
+          "shear_kip": 1.1809986440561808,
+          "moment_kip_ft": 0.4707249901840907,
+          "torsion_kip_ft": 0.0065415475617974376
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.6407807469585863,
+          "shear_kip": 4.601653493143776,
+          "moment_kip_ft": 5.52463458119891e-07,
+          "torsion_kip_ft": 0.1292788056690129
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4932166400948608,
+          "shear_kip": 0.05478710462469111,
+          "moment_kip_ft": 1.1451164990745293e-17,
+          "torsion_kip_ft": 5.2555322760189875e-21
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4932166400948608,
+          "shear_kip": 0.059997660927764325,
+          "moment_kip_ft": 0.001452211904537673,
+          "torsion_kip_ft": 5.2555322760189875e-21
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 0.00696749541536503,
+          "peak_axial_kip": 6.503416206366682,
+          "peak_vertical_shear_kip": 6.110834020541522
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0821544056914771,
+          "peak_axial_kip": 1.2706586938897613,
+          "peak_vertical_shear_kip": 0.30349426060808987
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19683.7,
+          "max_uplift": 0.0,
+          "max_vertical": 19683.7,
+          "max_shear": 358.0
+        },
+        "EF@268.base": {
+          "max_compression": 4771.4,
+          "max_uplift": 0.0,
+          "max_vertical": 4771.4,
+          "max_shear": 206.4
+        }
+      },
+      "stiffness_mode": 2.039580063733294e-09
+    }
+  },
+  "tube-and-collector": {
+    "linear": {
+      "solved": true,
+      "roof_ratio": 3.7240047328237598,
+      "roof_member": "Hip SE bottom chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 0.9400005312317501,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2811,
+      "loft_drift_in": 0.5924,
+      "upper_interstory_in": 0.2241,
+      "uplift_lb": 8163.3,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36683.9,
+          "reaction_lb": 36683.9,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105282.9,
+          "reaction_lb": 105282.9,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95094.0,
+          "reaction_lb": 95094.0,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 10,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.0488,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0946,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0411,
+          "combo": "C5 0.9D+1.0W [WX+.ni]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X3/8",
+          "dcr": 0.6099003762185671,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3482.9680885643156,
+          "My": -12713.133441715094,
+          "Mz": -306325.9048278857,
+          "V": -7306.522605897053
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8115382671675584,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -3021.5213973556256,
+          "My": 225371.2355323357,
+          "Mz": 61546.52431764647,
+          "V": 771.1684456780747
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6550181751352039,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7685.491223230693,
+          "My": 224708.8014193697,
+          "Mz": -23.577130954608037,
+          "V": -260.1432870292907
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029314429733944936,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3422.9746998600585,
+          "My": -15.632734665384618,
+          "Mz": -6396.026203571968,
+          "V": 56.85356625397306
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7703121081466711,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2513.552142285371,
+          "My": -2557.596114443221,
+          "Mz": 166462.17551694694,
+          "V": -3999.0290965675463
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7398687140361699,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -764.076357358377,
+          "My": -147.94719189087118,
+          "Mz": -652600.979507744,
+          "V": -238.33136174790923
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.2694460550096837,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 607.944701555215,
+          "My": 22712.489576265507,
+          "Mz": 39018.37946199598,
+          "V": 1043.5004111309827
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.43304854672190873,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -420.9893011729226,
+          "My": -255.30338890529765,
+          "Mz": -523860.6920446517,
+          "V": 4627.111443413905
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009359851992095873,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1495.6021275452006,
+          "My": -0.0,
+          "Mz": -985.9871685271862,
+          "V": 0.0
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.874342573701939,
+          "shear_kip": 0.6604797339116038,
+          "moment_kip_ft": 1.214104577509091e-13,
+          "torsion_kip_ft": 0.5856271555606205
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.4829680885643155,
+          "shear_kip": 7.306857597189183,
+          "moment_kip_ft": 25.549133455968732,
+          "torsion_kip_ft": 1.467256062240495
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.482968087762668,
+          "shear_kip": 7.962256324232562,
+          "moment_kip_ft": 25.774847133965412,
+          "torsion_kip_ft": 1.4256917919398902
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.684712235606996,
+          "shear_kip": 1.9769021099679307,
+          "moment_kip_ft": 9.818267448388044,
+          "torsion_kip_ft": 2.6899854828857253
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.843356348877869,
+          "shear_kip": 1.9769021099781143,
+          "moment_kip_ft": 9.117707887522775,
+          "torsion_kip_ft": 2.689985482885726
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 3.0215213973556256,
+          "shear_kip": 5.184529281794865,
+          "moment_kip_ft": 19.46866579007188,
+          "torsion_kip_ft": 0.6445906572140445
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.442956688532373,
+          "shear_kip": 0.3416597832046597,
+          "moment_kip_ft": 3.203060467543685,
+          "torsion_kip_ft": 3.625720502653814e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.807808043664078,
+          "shear_kip": 1.479066048920146,
+          "moment_kip_ft": 3.305135243032305,
+          "torsion_kip_ft": 1.8927074646887916
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.64752022332399,
+          "shear_kip": 1.4790660489200962,
+          "moment_kip_ft": 7.072827747259738,
+          "torsion_kip_ft": 1.892707464688791
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.685491223230693,
+          "shear_kip": 4.955286067743857,
+          "moment_kip_ft": 18.725733554688485,
+          "torsion_kip_ft": 0.7870682760864927
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.260247502653897,
+          "shear_kip": 0.2611138946662268,
+          "moment_kip_ft": 0.533003775648319,
+          "torsion_kip_ft": 6.182914463091507e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5859954480601814,
+          "shear_kip": 11.283546003277687,
+          "moment_kip_ft": 5.969074184705336,
+          "torsion_kip_ft": 0.002937512124560258
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.5967805280829852,
+          "shear_kip": 1.5977898614411399,
+          "moment_kip_ft": 4.879919324219088,
+          "torsion_kip_ft": 0.00967696084195613
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7430446490533573,
+          "shear_kip": 3.2967425814476425,
+          "moment_kip_ft": 5.02650767889941e-14,
+          "torsion_kip_ft": 0.0015385095103484293
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6079447015552151,
+          "shear_kip": 1.219397825848819,
+          "moment_kip_ft": 3.762286463663899,
+          "torsion_kip_ft": 0.006183142263230125
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6079447015552151,
+          "shear_kip": 1.1703978871219258,
+          "moment_kip_ft": 0.48315572458543327,
+          "torsion_kip_ft": 0.006183142263230125
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.6310031980907814,
+          "shear_kip": 4.507858993166164,
+          "moment_kip_ft": 1.59573678984236e-13,
+          "torsion_kip_ft": 0.12170144167175312
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4956021275452005,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4956021275452005,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 7.97324499058877e-14,
+          "peak_axial_kip": 6.502589872384602,
+          "peak_vertical_shear_kip": 6.0599690207317805
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0592875449986832,
+          "peak_axial_kip": 1.2704151075889683,
+          "peak_vertical_shear_kip": 0.3045602225496159
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19855.9,
+          "max_uplift": 0.0,
+          "max_vertical": 19855.9,
+          "max_shear": 360.3
+        },
+        "EF@268.base": {
+          "max_compression": 4688.4,
+          "max_uplift": 0.0,
+          "max_vertical": 4688.4,
+          "max_shear": 206.6
+        }
+      },
+      "stiffness_mode": 2.0508787965158084e-09
+    },
+    "pdelta": {
+      "solved": true,
+      "roof_ratio": 22.30227698419248,
+      "roof_member": "Cap deck channel 01",
+      "roof_case": "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]",
+      "retained_ratio": 0.9052206424283793,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2835,
+      "loft_drift_in": 0.5908,
+      "upper_interstory_in": 0.2223,
+      "uplift_lb": 8160.8,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36683.9,
+          "reaction_lb": 36683.9,
+          "residual_lb": -0.001,
+          "relative": 2e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105282.9,
+          "reaction_lb": 105282.9,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95094.0,
+          "reaction_lb": 95094.0,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        }
+      },
+      "members_over_1": 16,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.4574,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]"
+        },
+        "fy": {
+          "residual_lb": 0.0954,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.1202,
+          "combo": "C6 1.2D+1.0E+1.0L [EY-]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X3/8",
+          "dcr": 0.6078586519674166,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3464.6189061747737,
+          "My": -12719.317466375243,
+          "Mz": -305241.996243704,
+          "V": -7305.096520841713
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8102744275342589,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -2974.561178754842,
+          "My": 226041.60984940935,
+          "Mz": 60468.34980840622,
+          "V": 759.66763424023
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6558579361844208,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7640.0770611849175,
+          "My": 225068.17116477917,
+          "Mz": 17.766849350722396,
+          "V": -249.73989400107502
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029385285571686424,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3425.8127090143907,
+          "My": -33.08425394399421,
+          "Mz": -6400.508750742779,
+          "V": 55.99870571661504
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7707060355647158,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2509.181749270862,
+          "My": -2531.5849076684,
+          "Mz": 166580.9017747006,
+          "V": -3975.757792893691
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7383459282491601,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -764.0386377206864,
+          "My": -133.37284051875542,
+          "Mz": -651379.1301290656,
+          "V": 224.93202835069923
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.2723693227090562,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 608.6726042804755,
+          "My": 22948.526156668457,
+          "Mz": 39546.611334209105,
+          "V": 1059.2951291068068
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.43483534692917936,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -404.0954752723529,
+          "My": -536.8998037555843,
+          "Mz": -524335.0195576184,
+          "V": 4609.009043144779
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009352090486111641,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1495.6101562849788,
+          "My": -1.2979474099875574,
+          "Mz": -982.9521751192973,
+          "V": -10.528619329901034
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.940132387763931,
+          "shear_kip": 0.6632013901370111,
+          "moment_kip_ft": 3.1209096465313404e-05,
+          "torsion_kip_ft": 0.6227460428403736
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.4646189061747736,
+          "shear_kip": 7.305562091835125,
+          "moment_kip_ft": 25.458907154969555,
+          "torsion_kip_ft": 1.430789716992416
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.4644881691295386,
+          "shear_kip": 7.971301152281784,
+          "moment_kip_ft": 25.65237480002508,
+          "torsion_kip_ft": 1.3882546715547879
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.651384763446895,
+          "shear_kip": 1.9243154099595277,
+          "moment_kip_ft": 10.042784790213213,
+          "torsion_kip_ft": 2.6963831023775486
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.810028854031632,
+          "shear_kip": 1.9243185274047854,
+          "moment_kip_ft": 8.924493320862158,
+          "torsion_kip_ft": 2.696383101917965
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 2.974561178754842,
+          "shear_kip": 5.198594476811841,
+          "moment_kip_ft": 19.49915074928912,
+          "torsion_kip_ft": 0.6390663786497135
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.437092684833754,
+          "shear_kip": 0.31286886635775296,
+          "moment_kip_ft": 3.3276700766966836,
+          "torsion_kip_ft": 1.196869251427019e-16
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.771641428174947,
+          "shear_kip": 1.4890760634442106,
+          "moment_kip_ft": 3.4952003661935143,
+          "torsion_kip_ft": 1.9123811833759161
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.611353588360714,
+          "shear_kip": 1.4889743997200349,
+          "moment_kip_ft": 6.91850604557759,
+          "torsion_kip_ft": 1.9123811838874238
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.640077061184917,
+          "shear_kip": 4.947032248341758,
+          "moment_kip_ft": 18.755680988836286,
+          "torsion_kip_ft": 0.7590610361251606
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.260760643105999,
+          "shear_kip": 0.2611902890576744,
+          "moment_kip_ft": 0.5333828547073772,
+          "torsion_kip_ft": 9.817826993256709e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5870982549795682,
+          "shear_kip": 11.290934626825239,
+          "moment_kip_ft": 6.0605199255748845,
+          "torsion_kip_ft": 0.002995958633263833
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.583796463670843,
+          "shear_kip": 1.6294943673594846,
+          "moment_kip_ft": 4.9822608892341975,
+          "torsion_kip_ft": 0.0098446200342678
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7572296957671747,
+          "shear_kip": 3.301670493783845,
+          "moment_kip_ft": 5.195979111829401e-06,
+          "torsion_kip_ft": 0.0015248688966583673
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.6086726042804755,
+          "shear_kip": 1.2361390312317595,
+          "moment_kip_ft": 3.810228668391516,
+          "torsion_kip_ft": 0.0069484812573162805
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.6086726042804755,
+          "shear_kip": 1.1870623418310111,
+          "moment_kip_ft": 0.48396451922816314,
+          "torsion_kip_ft": 0.0069484812573162805
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.6449402882284164,
+          "shear_kip": 4.5212909821670735,
+          "moment_kip_ft": 5.523512286812418e-07,
+          "torsion_kip_ft": 0.12090625797864422
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4956101562849788,
+          "shear_kip": 0.054793515897825086,
+          "moment_kip_ft": 1.1444469019620831e-17,
+          "torsion_kip_ft": 7.751574074372167e-21
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4956101562849788,
+          "shear_kip": 0.05975868130598622,
+          "moment_kip_ft": 0.001446532400134877,
+          "torsion_kip_ft": 7.751574074372167e-21
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 0.0069697210469746385,
+          "peak_axial_kip": 6.501986895796821,
+          "peak_vertical_shear_kip": 6.099135388625689
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0801794103726825,
+          "peak_axial_kip": 1.2666237593786642,
+          "peak_vertical_shear_kip": 0.30432745681595824
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 19850.1,
+          "max_uplift": 0.0,
+          "max_vertical": 19850.1,
+          "max_shear": 357.1
+        },
+        "EF@268.base": {
+          "max_compression": 4688.9,
+          "max_uplift": 0.0,
+          "max_vertical": 4688.9,
+          "max_shear": 206.4
+        }
+      },
+      "stiffness_mode": 2.050878796440482e-09
+    }
+  },
+  "heavy-tube-and-collector": {
+    "linear": {
+      "solved": true,
+      "roof_ratio": 3.7154412012926876,
+      "roof_member": "Hip SE bottom chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 0.9518270164701155,
+      "retained_member": "E.slope",
+      "retained_case": "C2 1.2D+1.6L+0.5Lr",
+      "roof_drift_in": 0.2828,
+      "loft_drift_in": 0.5923,
+      "upper_interstory_in": 0.219,
+      "uplift_lb": 8196.6,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36863.1,
+          "reaction_lb": 36863.1,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105436.5,
+          "reaction_lb": 105436.5,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95247.6,
+          "reaction_lb": 95247.6,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 10,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.0487,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]"
+        },
+        "fy": {
+          "residual_lb": 0.0908,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0411,
+          "combo": "C5 0.9D+1.0W [WX+.ni]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X1/2",
+          "dcr": 0.515074493836034,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3537.818914239755,
+          "My": -13442.001244049228,
+          "Mz": -317285.3197237074,
+          "V": -7527.214414317684
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8245680780516385,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -2990.080323139973,
+          "My": 231437.87831778338,
+          "Mz": 60160.39345124118,
+          "V": 753.303127060882
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6761718664130721,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7665.049395987585,
+          "My": 231018.53163220736,
+          "Mz": 1289.6433181228012,
+          "V": -240.96442652892273
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029429684095612172,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3365.926187624027,
+          "My": -21.365655678369677,
+          "Mz": -6498.989796755261,
+          "V": 57.7687981933801
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7643543766616634,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2562.5214832055017,
+          "My": -2510.857487256168,
+          "Mz": 165125.7183268259,
+          "V": -3966.211768400036
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7379217320841714,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -758.8191723007002,
+          "My": -105.47032434190396,
+          "Mz": -651257.7228998576,
+          "V": -264.5123313638418
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.27134751936851575,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 598.9022953168653,
+          "My": 22873.98266455342,
+          "Mz": 39315.80300661557,
+          "V": 1048.453622661282
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.42678751956657784,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -428.80963492638625,
+          "My": -409.6915379680836,
+          "Mz": -515285.2385688586,
+          "V": 4606.24090796804
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009367291117260146,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1497.8547165923458,
+          "My": -0.0,
+          "Mz": -985.9871685271862,
+          "V": 0.0
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.884958377000817,
+          "shear_kip": 0.6869832691863524,
+          "moment_kip_ft": 1.0588975832580101e-13,
+          "torsion_kip_ft": 0.6641427031867384
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.537818914239755,
+          "shear_kip": 7.527678755416205,
+          "moment_kip_ft": 26.46416097364565,
+          "torsion_kip_ft": 1.712458023654629
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.537818913949004,
+          "shear_kip": 8.216192736738003,
+          "moment_kip_ft": 26.58849368466565,
+          "torsion_kip_ft": 1.6745676774246374
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.845311223730384,
+          "shear_kip": 2.0656030024651417,
+          "moment_kip_ft": 9.805878536415799,
+          "torsion_kip_ft": 2.764133651777828
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 10.003955337003115,
+          "shear_kip": 2.0656030024032432,
+          "moment_kip_ft": 9.43535806134641,
+          "torsion_kip_ft": 2.764133651777831
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 2.9900803231399733,
+          "shear_kip": 5.241492508029331,
+          "moment_kip_ft": 19.927431620138965,
+          "torsion_kip_ft": 0.6716765761104009
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.67482121629735,
+          "shear_kip": 0.36395421568711245,
+          "moment_kip_ft": 3.41207077206668,
+          "torsion_kip_ft": 3.45952966203638e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 16.041459301212093,
+          "shear_kip": 1.492596348499588,
+          "moment_kip_ft": 3.5107508820501523,
+          "torsion_kip_ft": 1.9061652220461183
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.8811714808719,
+          "shear_kip": 1.488695796246447,
+          "moment_kip_ft": 7.36054771180025,
+          "torsion_kip_ft": 1.9061652220461207
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.665049395987585,
+          "shear_kip": 5.017857322142562,
+          "moment_kip_ft": 19.251844272654395,
+          "torsion_kip_ft": 0.8013761536555897
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.161506511927708,
+          "shear_kip": 0.26097003081091813,
+          "moment_kip_ft": 0.5415854097357972,
+          "torsion_kip_ft": 6.9936409187321e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.5836497585116889,
+          "shear_kip": 11.326265563343924,
+          "moment_kip_ft": 6.363698357791612,
+          "torsion_kip_ft": 0.0028356545787834543
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.6010731064841413,
+          "shear_kip": 1.5293994729969356,
+          "moment_kip_ft": 4.6747484056603295,
+          "torsion_kip_ft": 0.008981436263699757
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7627084746862256,
+          "shear_kip": 3.293059449099503,
+          "moment_kip_ft": 5.2180170360891645e-14,
+          "torsion_kip_ft": 0.0016035678445408428
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.5989022953168653,
+          "shear_kip": 1.2259581669309483,
+          "moment_kip_ft": 3.7904773308630606,
+          "torsion_kip_ft": 0.00669491043330443
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.5989022953168653,
+          "shear_kip": 1.176988503254271,
+          "moment_kip_ft": 0.5009248015633101,
+          "torsion_kip_ft": 0.00669491043330443
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.635523447704283,
+          "shear_kip": 4.4107140358513846,
+          "moment_kip_ft": 1.9886911359029496e-13,
+          "torsion_kip_ft": 0.1111035572321463
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4978547165923457,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4978547165923457,
+          "shear_kip": 0.055437029555745414,
+          "moment_kip_ft": 0.0,
+          "torsion_kip_ft": 0.0
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 7.488173044597109e-14,
+          "peak_axial_kip": 6.500589553836407,
+          "peak_vertical_shear_kip": 6.0454333432248175
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.0547851849012202,
+          "peak_axial_kip": 1.2644188416250246,
+          "peak_vertical_shear_kip": 0.3057401645866427
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 20087.8,
+          "max_uplift": 0.0,
+          "max_vertical": 20087.8,
+          "max_shear": 364.0
+        },
+        "EF@268.base": {
+          "max_compression": 4589.7,
+          "max_uplift": 0.0,
+          "max_vertical": 4589.7,
+          "max_shear": 206.6
+        }
+      },
+      "stiffness_mode": 2.0661092704528142e-09
+    },
+    "pdelta": {
+      "solved": true,
+      "roof_ratio": 8.098686418695342,
+      "roof_member": "Hip SE top chord 01",
+      "roof_case": "C3 1.2D+1.6Lr+1.0L",
+      "retained_ratio": 1.7141151057022292,
+      "retained_member": "loft bay 2 joist 12",
+      "retained_case": "S4 D+0.75L+0.75Lr",
+      "roof_drift_in": 0.2852,
+      "loft_drift_in": 0.5908,
+      "upper_interstory_in": 0.2172,
+      "uplift_lb": 8193.8,
+      "uplift_node": "W4.base",
+      "deflection_violations": [],
+      "gravity_equilibrium": {
+        "C1 1.4D": {
+          "applied_lb": -36863.1,
+          "reaction_lb": 36863.1,
+          "residual_lb": -0.001,
+          "relative": 2e-08
+        },
+        "C2 1.2D+1.6L+0.5Lr": {
+          "applied_lb": -105436.5,
+          "reaction_lb": 105436.5,
+          "residual_lb": -0.001,
+          "relative": 1e-08
+        },
+        "C3 1.2D+1.6Lr+1.0L": {
+          "applied_lb": -95247.6,
+          "reaction_lb": 95247.6,
+          "residual_lb": -0.0,
+          "relative": 0.0
+        }
+      },
+      "members_over_1": 17,
+      "force_balance": {
+        "fx": {
+          "residual_lb": 0.4679,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]"
+        },
+        "fy": {
+          "residual_lb": 0.0912,
+          "combo": "C3 1.2D+1.6Lr+1.0L"
+        },
+        "fz": {
+          "residual_lb": 0.0867,
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]"
+        }
+      },
+      "verified": true,
+      "member_screen": {
+        "BE.upper": {
+          "section": "HSS6X4X1/2",
+          "dcr": 0.5131954705905692,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 265.5006082692382,
+          "P": -3515.8625490767695,
+          "My": -13450.573376456916,
+          "Mz": -316059.7641814018,
+          "V": -7521.724690661357
+        },
+        "E.W3": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.8234300937591053,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 124.25,
+          "P": -2943.4492853013317,
+          "My": 232112.42583647912,
+          "Mz": 59122.67040713021,
+          "V": 742.1926080273964
+        },
+        "N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.6769589218719078,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 236.75,
+          "P": 7618.463148662701,
+          "My": 231323.12589016114,
+          "Mz": 1321.1812064316862,
+          "V": -230.87530200840746
+        },
+        "E-N2": {
+          "section": "HSS5X5X1/4",
+          "dcr": 0.029498720366338868,
+          "mode": "H1-1b combined axial + flexure",
+          "combo": "C6 1.2D+1.0E+1.0L [EX+]",
+          "length": 112.5,
+          "P": 3369.1165269647604,
+          "My": -39.77181979987154,
+          "Mz": -6501.450936681966,
+          "V": 56.89766647031647
+        },
+        "E.top": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.7647687612225083,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 197.0,
+          "P": 2559.987909302642,
+          "My": -2481.977357658713,
+          "Mz": 165249.8365543055,
+          "V": -3942.884701693391
+        },
+        "B-2": {
+          "section": "W12X16",
+          "dcr": 0.7364204927359437,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 281.5,
+          "P": -759.1690586810414,
+          "My": -88.1390555389052,
+          "Mz": -650078.2118536702,
+          "V": 199.56181441624602
+        },
+        "B-N": {
+          "section": "W12X16",
+          "dcr": 0.27440158258576275,
+          "mode": "flexure",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+          "length": 281.5,
+          "P": 599.7432906856554,
+          "My": 23121.11031214246,
+          "Mz": 39862.84615149319,
+          "V": 1064.8871426601631
+        },
+        "BE": {
+          "section": "W14X22",
+          "dcr": 0.4286006604007196,
+          "mode": "flexure",
+          "combo": "C2 1.2D+1.6L+0.5Lr",
+          "length": 331.0,
+          "P": -410.4904642266421,
+          "My": -689.4442694338591,
+          "Mz": -515805.88761434803,
+          "V": 4589.472500263499
+        },
+        "NE loft collector": {
+          "section": "HSS4X4X1/4",
+          "dcr": 0.009365097335820569,
+          "mode": "tension",
+          "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+          "length": 83.0,
+          "P": -1499.5727828629754,
+          "My": -1.3004154862354085,
+          "Mz": -982.9319448984852,
+          "V": -10.452602370233592
+        }
+      },
+      "actions": {
+        "BE.upper#9 at BE.small@185.0": {
+          "axial_kip": 6.954146707253163,
+          "shear_kip": 0.6893247730023002,
+          "moment_kip_ft": 2.4805804002275957e-05,
+          "torsion_kip_ft": 0.7076978501162736
+        },
+        "BE.upper#10 at BE.small@185.0": {
+          "axial_kip": 3.5158625490767696,
+          "shear_kip": 7.522343583054802,
+          "moment_kip_ft": 26.362153593235224,
+          "torsion_kip_ft": 1.6696883773626086
+        },
+        "BE.upper#14 at BE.small@268.0": {
+          "axial_kip": 3.515685053886072,
+          "shear_kip": 8.220648775325635,
+          "moment_kip_ft": 26.44655358223479,
+          "torsion_kip_ft": 1.6308736252419826
+        },
+        "E.W3#0 at @211.5,185": {
+          "axial_kip": 9.808135423088666,
+          "shear_kip": 2.005185696189603,
+          "moment_kip_ft": 10.030561177604914,
+          "torsion_kip_ft": 2.7704410445197407
+        },
+        "E.W3#1 at BE.small@185.0": {
+          "axial_kip": 9.966779511174478,
+          "shear_kip": 2.0051997869484466,
+          "moment_kip_ft": 9.230627192330093,
+          "torsion_kip_ft": 2.7704410440407883
+        },
+        "E.W3#2 at BE.small@185.0": {
+          "axial_kip": 2.9434492853013317,
+          "shear_kip": 5.255125756496375,
+          "moment_kip_ft": 19.960319731310594,
+          "torsion_kip_ft": 0.6661048299138559
+        },
+        "N2#0 at @211.5,268": {
+          "axial_kip": 19.664607628773506,
+          "shear_kip": 0.3136624704240482,
+          "moment_kip_ft": 3.534805911357771,
+          "torsion_kip_ft": 3.662415479893703e-17
+        },
+        "N2#1 at @211.5,268": {
+          "axial_kip": 15.999545368782572,
+          "shear_kip": 1.5032263280642268,
+          "moment_kip_ft": 3.7048511873947403,
+          "torsion_kip_ft": 1.9267635269272172
+        },
+        "N2#2 at BE.small@268.0": {
+          "axial_kip": 15.839257525381212,
+          "shear_kip": 1.5031015801052106,
+          "moment_kip_ft": 7.19114983097042,
+          "torsion_kip_ft": 1.926763527452697
+        },
+        "N2#3 at BE.small@268.0": {
+          "axial_kip": 7.618463148662701,
+          "shear_kip": 5.010492541287261,
+          "moment_kip_ft": 19.27724156359564,
+          "torsion_kip_ft": 0.7734975578980882
+        },
+        "E-N2#0 at EF@268": {
+          "axial_kip": 4.162795806250047,
+          "shear_kip": 0.2610483418594669,
+          "moment_kip_ft": 0.5417977154276218,
+          "torsion_kip_ft": 9.202023494964029e-17
+        },
+        "B-2#28 at @211.5,185": {
+          "axial_kip": 1.584828404910935,
+          "shear_kip": 11.332919695087824,
+          "moment_kip_ft": 6.444592765387013,
+          "torsion_kip_ft": 0.002890300644492489
+        },
+        "B-2#29 at @211.5,185": {
+          "axial_kip": 0.588011371381164,
+          "shear_kip": 1.5631758996326943,
+          "moment_kip_ft": 4.78329518893931,
+          "torsion_kip_ft": 0.009136163257132773
+        },
+        "B-N#19 at @211.5,268": {
+          "axial_kip": 1.7768005675645766,
+          "shear_kip": 3.298324257623712,
+          "moment_kip_ft": 5.278194120944411e-06,
+          "torsion_kip_ft": 0.0015884784039721445
+        },
+        "B-N#20 at @211.5,268": {
+          "axial_kip": 0.5997432906856555,
+          "shear_kip": 1.2434216144450583,
+          "moment_kip_ft": 3.8402403763775323,
+          "torsion_kip_ft": 0.007479971989250437
+        },
+        "B-N#20 at EF@268": {
+          "axial_kip": 0.5997432906856555,
+          "shear_kip": 1.194373994884019,
+          "moment_kip_ft": 0.5015817314340468,
+          "torsion_kip_ft": 0.007479971989250437
+        },
+        "BE#16 at EF@268": {
+          "axial_kip": 0.6497266162030138,
+          "shear_kip": 4.426311219853535,
+          "moment_kip_ft": 5.509479204990062e-07,
+          "torsion_kip_ft": 0.11045683811610181
+        },
+        "NE loft collector#0 at @211.5,185": {
+          "axial_kip": 1.4995727828629755,
+          "shear_kip": 0.05479654204693425,
+          "moment_kip_ft": 1.1448092067606568e-17,
+          "torsion_kip_ft": 1.0653785860091184e-20
+        },
+        "NE loft collector#0 at @211.5,268": {
+          "axial_kip": 1.4995727828629755,
+          "shear_kip": 0.059469441136471915,
+          "moment_kip_ft": 0.0014413698036218356,
+          "torsion_kip_ft": 1.0653785860091184e-20
+        }
+      },
+      "w3": {
+        "BW#3": {
+          "peak_bending_kip_ft": 0.00697195141563854,
+          "peak_axial_kip": 6.500887271342156,
+          "peak_vertical_shear_kip": 6.085016265563687
+        },
+        "BW#4": {
+          "peak_bending_kip_ft": 1.077987827173222,
+          "peak_axial_kip": 1.2607633523597974,
+          "peak_vertical_shear_kip": 0.3054936422707606
+        }
+      },
+      "ne_bases": {
+        "N2.base": {
+          "max_compression": 20077.6,
+          "max_uplift": 0.0,
+          "max_vertical": 20077.6,
+          "max_shear": 355.7
+        },
+        "EF@268.base": {
+          "max_compression": 4590.9,
+          "max_uplift": 0.0,
+          "max_vertical": 4590.9,
+          "max_shear": 206.4
+        }
+      },
+      "stiffness_mode": 2.0661092703787576e-09
+    }
+  },
+  "load_path_probe": {
+    "04": {
+      "east": {
+        "displacement_in": 0.09165073167779199,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.007861098648832048,
+          "EF@268.base": 0.009443915101463321
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": 0.0003002638501782176,
+          "W3.base": 0.008417441903013554,
+          "W4.base": 0.4708421991458471,
+          "S1.base": 0.053886970890655854,
+          "N1.base": 0.3926045722229073,
+          "N2.base": 0.007861098648832048,
+          "EF@-63.base": 0.02327463900569126,
+          "EF@-6.base": 0.012805951046137999,
+          "EF@268.base": 0.009443915101463321,
+          "DOOR-W.base": -1.4149169215414294e-17,
+          "Shed hinge base": 0.02056294577514766
+        }
+      },
+      "north": {
+        "displacement_in": 0.32219552939320284,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.04646761178095676,
+          "EF@268.base": 8.266566411271015e-05
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": -0.005371783823804281,
+          "W3.base": 0.0007242729177667044,
+          "W4.base": 0.26625716039168357,
+          "S1.base": 0.15662767677265635,
+          "N1.base": 0.007925605573200094,
+          "N2.base": 0.04646761178095676,
+          "EF@-63.base": 0.18499808119785546,
+          "EF@-6.base": 0.18523338881311605,
+          "EF@268.base": 8.266566411271015e-05,
+          "DOOR-W.base": 2.842182637836745e-18,
+          "Shed hinge base": 0.15705532275356313
+        }
+      }
+    },
+    "tube-only": {
+      "east": {
+        "displacement_in": 0.08928397189574146,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.007710965559487937,
+          "EF@268.base": 0.00935052379152223
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": 0.0002737366103466815,
+          "W3.base": 0.00772681211369823,
+          "W4.base": 0.46997877494149676,
+          "S1.base": 0.05521027048268326,
+          "N1.base": 0.39291867413467646,
+          "N2.base": 0.007710965559487937,
+          "EF@-63.base": 0.02546712206604343,
+          "EF@-6.base": 0.01161307193316499,
+          "EF@268.base": 0.00935052379152223,
+          "DOOR-W.base": -1.1482165773994497e-17,
+          "Shed hinge base": 0.01975004965327016
+        }
+      },
+      "north": {
+        "displacement_in": 0.3059390902728618,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.05200260761682705,
+          "EF@268.base": 0.0001019572472474124
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": -0.005589908772371221,
+          "W3.base": 0.0006952635040754896,
+          "W4.base": 0.27083125065630087,
+          "S1.base": 0.15314232061613986,
+          "N1.base": 0.009332158688111398,
+          "N2.base": 0.05200260761682705,
+          "EF@-63.base": 0.1828684114851154,
+          "EF@-6.base": 0.18308747278939821,
+          "EF@268.base": 0.0001019572472474124,
+          "DOOR-W.base": 3.42309262431079e-18,
+          "Shed hinge base": 0.15352846566253298
+        }
+      }
+    },
+    "tube-and-collector": {
+      "east": {
+        "displacement_in": 0.089258213868816,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.007703569210705602,
+          "EF@268.base": 0.00935096561600006
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": 0.00027357097669583304,
+          "W3.base": 0.0076070874446892275,
+          "W4.base": 0.47004236720922793,
+          "S1.base": 0.055169081943263164,
+          "N1.base": 0.3930316353457847,
+          "N2.base": 0.007703569210705602,
+          "EF@-63.base": 0.025540849515831993,
+          "EF@-6.base": 0.011569802558149246,
+          "EF@268.base": 0.00935096561600006,
+          "DOOR-W.base": -1.1890215166159713e-17,
+          "Shed hinge base": 0.019711076696492653
+        },
+        "collector_axial_kip": 0.02549253285412693
+      },
+      "north": {
+        "displacement_in": 0.30591890663120225,
+        "ne_base_reaction_kip": {
+          "N2.base": 0.05085418651369793,
+          "EF@268.base": 0.00010063447889803001
+        },
+        "all_base_reaction_kip": {
+          "SW0.base": -0.005590936900181285,
+          "W3.base": 0.0006949777799605816,
+          "W4.base": 0.27076665992160004,
+          "S1.base": 0.15347559410624337,
+          "N1.base": 0.009411545925079088,
+          "N2.base": 0.05085418651369793,
+          "EF@-63.base": 0.18310476572593073,
+          "EF@-6.base": 0.1833233023122472,
+          "EF@268.base": 0.00010063447889803001,
+          "DOOR-W.base": 4.9947178403887005e-18,
+          "Shed hinge base": 0.15385927722964537
+        },
+        "collector_axial_kip": 0.022567997760709918
+      },
+      "isolated_stage": {
+        "scaled_low_mode": 3.420550010519405e-17,
+        "dominant_mode": [
+          [
+            "@211.5,185,228.75",
+            "DZ",
+            1.0
+          ],
+          [
+            "N2.top",
+            "DZ",
+            1.0
+          ],
+          [
+            "@211.5,185,225.25",
+            "DZ",
+            0.985
+          ],
+          [
+            "@211.5,268,225.25",
+            "DZ",
+            0.985
+          ],
+          [
+            "BE.small@268.0",
+            "DZ",
+            0.672
+          ],
+          [
+            "LT.beam.12.high",
+            "DZ",
+            0.672
+          ],
+          [
+            "LT.beam.11.high",
+            "DZ",
+            0.672
+          ],
+          [
+            "LT.beam.10.high",
+            "DZ",
+            0.672
+          ]
+        ]
+      }
+    }
+  }
+}
