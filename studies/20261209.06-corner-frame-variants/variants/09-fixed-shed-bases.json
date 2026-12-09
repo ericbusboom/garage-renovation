@@ -1,0 +1,11 @@
+{
+  "title": "Rotationally restrained shed footings",
+  "idea": "Keep the three local frames and the W3 infill splice. Bracket the shed response by fully restraining all three base rotations at its four posts. The other foundations use the reference pin assumptions.",
+  "shed": "moment",
+  "northwest": "moment",
+  "northeast": "hybrid",
+  "splice": true,
+  "deck": 20,
+  "extra": "fixed-shed-bases",
+  "notes": "An isolated linear two-column portal check uses 112.5 in. trial HSS5×5×¼ columns (I = 16.00 in⁴), a 93.5 in. W12×16 beam, rigid knees, equal top translation, and 1 kip total sway shear. The pinned-base portal deflects 0.545 in. and the fixed-base portal 0.136 in. Each fixed base also takes 2.39 kip-ft of moment per kip of local portal shear before gravity. The isolated check excludes axial shortening, diagonals, diaphragms and P-Delta. Complete fixity gives an upper-bound stiffness sensitivity. Credit actual partial restraint only after checking the base plates and anchors, concrete and footing rotation, and an engineered tied-footing or grade-beam load path. The shed slab receives no fixity credit."
+}

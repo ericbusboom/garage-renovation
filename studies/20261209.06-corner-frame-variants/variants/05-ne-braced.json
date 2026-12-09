@@ -1,0 +1,10 @@
+{
+  "title": "Pin and brace the northeast return",
+  "idea": "Use the two northeast diagonals for local stiffness with simple northeast beam ends. Retain the southeast and northwest moment regions and the W3 field splice.",
+  "shed": "moment",
+  "northwest": "moment",
+  "northeast": "braced",
+  "splice": true,
+  "deck": 20,
+  "notes": "Using the accepted centerline geometry, the 36 × 112.5 in. lower north diagonal is 118.12 in. long. If it alone takes 1 kip of local east–west shear, the diagonal develops 3.281 kip axial and the vertical reaction couple is ±3.125 kip before gravity. The 83 × 124.25 in. upper east diagonal is 149.42 in. long with corresponding idealized ratios of 1.800 and 1.497 per kip of north–south shear. Upper brace force enters the loft at E.W3; the collectors and grounded frames must carry it onward. The lower HSS3 centerline sits at least 2.50 in. east of the lower door edge, giving 0.38 in. minimum conservative steel-envelope clearance before any gusset. The upper brace centerline crosses BE.upper at x = 211.50, y = 216.22, z = 159.23 in. The independent solver bars idealize the crossing; physical detailing needs an offset, a designed intersection, or a different brace path."
+}
