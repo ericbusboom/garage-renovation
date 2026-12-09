@@ -64,14 +64,18 @@ def bearing_axis(retained, edge, p):
 class Cap:
     pinned_roles = PINNED
 
-    def __init__(self, openscad, *, row_fractions=None):
+    def __init__(self, openscad, *, row_fractions=None, center_end_rafters=False):
         raw, retained = read_layout(openscad)
         _, spec, info = lean_to_rafters.build()
         self.frame, self.params, self.cuts = retained, spec['parameters'], info['cuts']
         self.frame.version = VERSION
         self.removed = {m for m in retained.members if m.startswith('RF @')} | {'R-W3'}
         self.cells = []
-        bars, self.strips, _, supports = layout(raw, eave_post_stations(retained),
+        stations = eave_post_stations(retained)
+        if center_end_rafters:
+            ridge_y = raw[1][0][0][2][1]
+            stations = {side: ridge_y for side in stations}
+        bars, self.strips, _, supports = layout(raw, stations,
                                               subdivisions=SUBDIVISIONS, deck_cells=self.cells,
                                               ridge_tie=True, row_fractions=row_fractions)
         self.outline = raw[0]
@@ -93,11 +97,11 @@ class Cap:
         bars.extend(Bar('Cap deck', 'purlin', *span) for span in sorted(spans))
         self.set_bars(bars)
 
-    def set_bars(self, bars):
+    def set_bars(self, bars, extra_points=()):
         counters = {}
         self.bars = {}
         self.segment_groups = {}
-        points = {p for bar in bars for p in (bar.start, bar.end)}
+        points = {p for bar in bars for p in (bar.start, bar.end)} | set(extra_points)
         self.names = {p: f'Cap node {i}' for i, p in enumerate(sorted(points))}
         for bar in bars:
             prefix = f'{bar.group} {self.role_label(bar.role)}'

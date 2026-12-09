@@ -210,11 +210,18 @@ def _check_members(frame, model, index, Lb_map, strength, service, override):
         best = None
         for el in elements:
             m = model.members[el]
+            stations = None
+            if len(m.sub_members) > STATIONS - 1:
+                # Keep interior sample points in every refined beam element.
+                ends = np.cumsum([0., *(part.L() for part in m.sub_members.values())])
+                intervals = [np.linspace(a, b, STATIONS, endpoint=False)
+                             for a, b in zip(ends, ends[1:])]
+                stations = np.concatenate([*intervals, [m.L()]])
             for combo in combos:
-                P = m.axial_array(STATIONS, combo)[1]
-                Mz = m.moment_array('Mz', STATIONS, combo)[1]
-                My = m.moment_array('My', STATIONS, combo)[1]
-                Vy = m.shear_array('Fy', STATIONS, combo)[1]
+                P = m.axial_array(STATIONS, combo, x_array=stations)[1]
+                Mz = m.moment_array('Mz', STATIONS, combo, x_array=stations)[1]
+                My = m.moment_array('My', STATIONS, combo, x_array=stations)[1]
+                Vy = m.shear_array('Fy', STATIONS, combo, x_array=stations)[1]
                 for k in range(len(P)):
                     if is_wood:
                         c = codecheck.check_wood(member, sec, P[k], Mz[k], My[k],
@@ -361,7 +368,7 @@ def _serviceability(frame, model, index, params, service) -> tuple[dict, dict]:
             worst = 0.0
             for el, f, t in stations:
                 m = model.members[el]
-                y = m.deflection_array('dy', 5, combo)[1][int(round(f * 4))]
+                y = m.deflection('dy', f * m.L(), combo)
                 worst = min(worst, y - (a + t * (b - a)))
             rec = defl.setdefault(member, dict(span_in=round(span, 1)))
             rec[combo] = dict(defl_in=round(worst, 4),

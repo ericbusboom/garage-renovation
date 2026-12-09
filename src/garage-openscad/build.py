@@ -305,14 +305,17 @@ def main():
     parser.add_argument('output', type=Path, help='Output directory for the model and browser preview')
     parser.add_argument('--openscad', default=shutil.which('openscad') or
                         '/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD')
-    parser.add_argument('--flat-cap', action='store_true', help='Rebuild the previous flat-cap assembly')
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument('--flat-cap', action='store_true', help='Rebuild the previous flat-cap assembly')
+    variants.add_argument('--level-end-rafters', action='store_true',
+                          help='Build the separate level end-rafter trial on the accepted frame')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
 
     if not args.flat_cap:
         from accepted_layout import build_accepted_layout
-        build_accepted_layout(args.openscad, output)
+        build_accepted_layout(args.openscad, output, level_end_rafters=args.level_end_rafters)
         return
 
     frame, _, info = lean_to_rafters.build()

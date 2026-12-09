@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'studies' / '20261209.04-roof-chord-stability'))
-from check_chords import OPENSCAD, TrialCap, add_analysis_nodes, stability_factors
+from check_chords import BRACE, OPENSCAD, TrialCap, add_analysis_nodes, stability_factors
 import coupled_roof as roof
 import sections
 
@@ -27,14 +27,18 @@ def add_node(frame, name, point):
 
 
 class FasciaCap(TrialCap):
-    def __init__(self, openscad, fascia_section, girder_section, *, heels_on_girders, crossbar_station):
+    def __init__(self, openscad, fascia_section, girder_section, *, heels_on_girders,
+                 crossbar_station, prepare_frame=None, level_end_rafters=False):
         super().__init__(openscad, tubes=True, seat_ridge=True,
                          closed_sections=True, light_closed=True,
-                         row_fractions=(0, crossbar_station, 1))
+                         row_fractions=(0, crossbar_station, 1), center_end_rafters=level_end_rafters)
         self.frame.version = 'w-beam-roof-fascia-20261209'
+        if prepare_frame is not None:
+            prepare_frame(self.frame)
         self.fascia_section, self.girder_section = map(sections.get, (fascia_section, girder_section))
         self.heels_on_girders = heels_on_girders
         self.crossbar_station = crossbar_station
+        self.level_end_rafters = level_end_rafters
         self.x0, self.y0, bottom = self.bars['Hip SW bottom chord 01'].start
         self.x1, self.y1, _ = self.bars['Hip NE bottom chord 01'].start
         shift = TOP - bottom
@@ -44,6 +48,8 @@ class FasciaCap(TrialCap):
 
         self.strips = {(side, lower(a), lower(b)): area for (side, a, b), area in self.strips.items()}
         self.cells = [tuple(map(lower, cell)) for cell in self.cells]
+        deck_points = {p for cell in self.cells for p in cell}
+        deck_points.update(p for _, a, b in self.strips for p in (a, b))
         self.outline = [lower(p) for p in self.outline]
         self.edge_strips = {self.key(a, b): edge for _, a, b in self.strips
                             if a != b and (edge := self.edge(a, b))}
@@ -53,6 +59,7 @@ class FasciaCap(TrialCap):
         top_chord = self.bars['Cross W top chord 01']
         pitch = (top_chord.end[2]-top_chord.start[2]) / (top_chord.end[1]-top_chord.start[1])
         heel_points = defaultdict(list)
+        self.end_rafter_offsets = []
         bars = []
         for name, bar in self.bars.items():
             new = replace(bar, start=lower(bar.start), end=lower(bar.end))
@@ -66,13 +73,29 @@ class FasciaCap(TrialCap):
                             points[i] = roof.point((x, y + (inset if y == self.y0 else -inset), z + rise))
                             heel_points[x, y].append(points[i])
                     new = replace(new, start=points[0], end=points[1])
+                if level_end_rafters and bar.role == 'end_rafter':
+                    # Keep the girder above the fascia and under the roof skin.
+                    # A short upright transfers the existing deck row to it.
+                    depth = self.section(name)[2][2]
+                    z = TOP + depth/2
+                    target = tuple(a + crossbar_station*(b-a) for a, b in zip(new.start, new.end))
+                    deck_joint = min(deck_points, key=lambda p: math.dist(p, target))
+                    if math.dist(deck_joint, target) > .03:
+                        raise ValueError(f'{bar.group} deck post misses the existing crossbar row')
+                    crossbar_depth = max(self.section(n)[2][2] for n, crossbar in self.bars.items()
+                                         if crossbar.role == 'purlin'
+                                         and deck_joint in (lower(crossbar.start), lower(crossbar.end)))
+                    axis = (*deck_joint[:2], z)
+                    post_base = (*deck_joint[:2], z+depth/2)
+                    post_head = (*deck_joint[:2], deck_joint[2]-crossbar_depth/2)
+                    bars.append(roof.Bar(bar.group, 'end_deck_post', post_base, post_head))
+                    self.end_rafter_offsets.extend(((axis, post_base), (post_head, deck_joint)))
+                    new = replace(new, start=(*new.start[:2], z), end=(*new.end[:2], z))
                 bars.append(new)
         self.removed_channels = len(self.edge_strips)
         self.connections = {}
-        self.set_bars(bars)
+        self.set_bars(bars, extra_points=(p for link in self.end_rafter_offsets for p in link))
 
-        deck_points = {p for cell in self.cells for p in cell}
-        deck_points.update(p for _, a, b in self.strips for p in (a, b))
         for point in sorted(deck_points - self.names.keys()):
             self.names[point] = f'Cap node {len(self.names)}'
         self.level_fascia()
@@ -196,16 +219,29 @@ class FasciaCap(TrialCap):
     def role_label(self, role):
         if role == 'purlin':
             return 'crossbar'
+        if role == 'end_deck_post':
+            return 'deck post'
         return super().role_label(role)
+
+    def section(self, member):
+        if self.bars[member].role == 'end_deck_post':
+            return BRACE
+        return super().section(member)
 
     def add_to(self, model, deck_shear):
         result = super().add_to(model, deck_shear)
+        for parent, name, _ in self.contact_links():
+            model.add_member(f'Fascia contact {name}', parent, name, 'link', 'link')
+        return result
+
+    def contact_links(self):
         for parent, points in self.contacts.items():
             for p in sorted(points, key=lambda xyz: xyz[2]):
                 name = self.names[p]
-                model.add_member(f'Fascia contact {name}', parent, name, 'link', 'link')
+                yield parent, name, 'Upper roof bearing offset'
                 parent = name
-        return result
+        for a, b in self.end_rafter_offsets:
+            yield self.names[a], self.names[b], 'End rafter deck post bearing offset'
 
 
 class FasciaLoads(roof.CoupledLoads):
@@ -241,12 +277,12 @@ class FasciaLoads(roof.CoupledLoads):
                 self._point(node.name, 'MZ', -offset*force[0]*half_share, case)
 
 
-def solve(cap, *, second_order, deck_shear, mesh):
+def solve(cap, *, second_order, deck_shear, mesh, load_builder=FasciaLoads):
     combos = roof.loads.strength_combos(roof.loads.DESIGN_LIVE_CASE)
     service = roof.loads.service_combos(roof.loads.DESIGN_LIVE_CASE)
 
     def factory(*args):
-        builder = FasciaLoads(*args, cap=cap, deck_shear=deck_shear)
+        builder = load_builder(*args, cap=cap, deck_shear=deck_shear)
         add_analysis_nodes(builder.model, cap, mesh)
         factory.builder = builder
         return builder
@@ -260,12 +296,20 @@ def solve(cap, *, second_order, deck_shear, mesh):
     model = builder.model
     output = asdict(result)
     output['members'].update(cap.outcomes(model, combos))
+    balances = {}
+    for case in (*combos, *service):
+        applied = (model.P(case) - model.FER(case)).reshape(-1, 6)[:, :3].sum(axis=0)
+        reactions = [sum(getattr(node, f'RxnF{axis}').get(case, 0.) for node in model.nodes.values())
+                     for axis in 'XYZ']
+        balances[case] = [float(load + reaction) for load, reaction in zip(applied, reactions)]
+    output['force_balance_residual_lb_pynite_xyz'] = balances
     output['deflection_violations'] = roof.analysis.deflection_violations(cap.frame, result)
     output['cap_service_vertical_in'] = max(abs(model.nodes[n].DY['S3 D+Lr']) for n in cap.names.values())
     output.update(wind_mph=roof.loads.WIND['V'], second_order=second_order, deck_shear=deck_shear,
                   max_cap_element_length_in=mesh, strength_combinations=len(combos),
                   service_combinations=len(service), removed_eave_crossbars=cap.removed_channels,
-                  heels_on_girders=cap.heels_on_girders, crossbar_station=cap.crossbar_station)
+                  heels_on_girders=cap.heels_on_girders, crossbar_station=cap.crossbar_station,
+                  level_end_rafters=cap.level_end_rafters)
     if not second_order:
         output['elastic_buckling_factors'] = stability_factors(model)
         builder._cap_gravity(roof.loads.ROOF_LIVE, EAVE_CASE)
@@ -281,24 +325,35 @@ def solve(cap, *, second_order, deck_shear, mesh):
     return output
 
 
-def write_view(openscad, output, cap, result):
+def write_view(openscad, output, cap, result, *, layout=None, north_door=None, view_details=None,
+               frame_rows=()):
     rows, parts = roof.display_frame(cap)
+    if cap.level_end_rafters:
+        for row in rows:
+            if cap.bars[row[0]].role == 'end_rafter':
+                x, y, z = row[2]
+                # The work point sits on the cross-truss kingpost centerline.
+                offset = math.copysign(BRACE[2][1]/2, row[1][0] - x)
+                row[2] = (x+offset, y, z)
+    rows.extend(frame_rows)
     for name in (*FASCIA, *GIRDERS.values()):
         color = FASCIA_COLOR if name in FASCIA else GIRDER_COLOR
         parts[name] = dict(section=cap.frame.section_of[name].name, color=color, classification='unassigned')
     model = output / 'garage.scad'
     roof.cad.write_scad(model, cap.frame, cap.cuts, added_frame=rows, hidden_frame=cap.removed,
+                        southeast=layout, north_door=north_door,
                         steel_fascia=(TOP, cap.outline[0][2], cap.fascia_supports, list(GIRDERS.values())))
+    details = dict(sub='Level W-beam fascia and transverse girders · trial',
+                   models=[], initialPreset='frame') if view_details is None else view_details
     roof.cad.export_models(openscad, model, output, cap.frame, cap.cuts, results=result['members'],
                            added_info=parts, hidden_frame=cap.removed, steel_fascia=True,
-                           view_details=dict(sub='Level W-beam fascia and transverse girders · trial',
-                                             models=[], initialPreset='frame'))
+                           south_entry=layout['door'] if layout else None, view_details=details)
     dims = dict(fascia_top_in=TOP, fascia_bearing_in=cap.fascia_soffit,
                 fascia_supports=cap.fascia_supports, hip_eave_in=cap.outline[0][2], fascia=list(FASCIA),
                 transverse_girders=list(GIRDERS.values()), lower_tie_in=math.dist(*cap.tie_nodes),
                 steel=[row[:8] for row in roof.cad.display_rows(cap.frame, cap.cuts, rows)
                        if row[0] in parts])
-    (output / 'geometry.json').write_text(json.dumps(dims, indent=2, allow_nan=False) + '\n')
+    return dims
 
 
 def main():
@@ -323,7 +378,8 @@ def main():
     file = 'analysis-second-order.json' if args.second_order else 'analysis.json'
     (args.output / file).write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')
     if args.view:
-        write_view(args.openscad, args.output, cap, result)
+        dims = write_view(args.openscad, args.output, cap, result)
+        (args.output / 'geometry.json').write_text(json.dumps(dims, indent=2, allow_nan=False) + '\n')
 
 
 if __name__ == '__main__':

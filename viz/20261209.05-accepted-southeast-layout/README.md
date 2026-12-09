@@ -1,5 +1,7 @@
 # Accepted southeast garage layout
 
+[Current accepted roof and southeast analysis](../latest/README.md)
+
 Eric accepted the southeast layout on December 9, 2026. See the
 [accepted drawing](../../plans/southeast-entry-utility.png) and
 [dimensioned layout study](../../studies/20261209.03-southeast-utility-layout/README.md).

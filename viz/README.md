@@ -11,7 +11,8 @@ the largest version number or newest modification time. The current accepted lay
 - [Latest structural frame](latest/garage-3d.html)
 - [Release notes](latest/README.md)
 - [Display geometry](latest/geometry.json)
-- [Structural screening for the previous layout](20261207.09-accepted-decked-garage/README.md)
+- [Whole-garage PyNite analysis](latest/analysis.json)
+- [Structural screening for the earlier decked roof](20261207.09-accepted-decked-garage/README.md)
 
 The [accepted garage assembly](latest/garage-3d.html) uses
 OpenSCAD and three.js for category visibility, sections, and measurement.

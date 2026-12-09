@@ -51,33 +51,7 @@ def accepted_frame(cap, layout):
     frame = cap.frame
     frame.version = 'corner-frame-study-20261209'
     doors = north_doors.align(frame, roof.bearing_axis)
-    hinge_x = layout['door']['east_jamb'] + layout['shed']['wall_thickness'] / 2
-    south = '@145.5,-63'
-    for node in ('S1.base', 'S1.top', south):
-        frame.nodes[node]['x'] = hinge_x
-    north = completion._split(frame, 'B-S', (hinge_x, 2.5, 112.5), 'Shed hinge head')
-    frame.nodes['Shed hinge base'] = dict(x=hinge_x, y=2.5, z=0., support=True,
-                                         free_end=False, members=[])
-    # Leave the B-S mesh station at the old jamb in place, and remove the post.
-    # Replace both south diagonals with straight members to the relocated axis.
-    rebuilt = {'DOOR-E', 'BR-S-1', 'BR-S-2'}
-    frame.segments = [(m, i, j) for m, i, j in frame.segments if m not in rebuilt]
-    for m in rebuilt:
-        frame.members.pop(m)
-        frame.section_of.pop(m)
-        frame.unbraced_length_overrides.pop(m, None)
-    frame.links = [(i, j, note) for i, j, note in frame.links if i != 'S1.top' and j != 'S1.top']
-    steel_member(frame, 'Shed hinge post', 'Shed hinge base', north, 'HSS5X5X1/4', 5., 5., 'Columns')
-    steel_member(frame, 'Shed west beam', south, north, 'W12X16', 3.99, 12., 'Beams')
-    add_diagonal(frame, 'BR-S-1', 'S1.base', 'EF@-63', size=2.5)
-    add_diagonal(frame, 'BR-S-2', 'EF@-63.base', south, size=2.5)
-    incidence = defaultdict(set)
-    for m, i, j in frame.segments:
-        incidence[i].add(m)
-        incidence[j].add(m)
-    frame.nodes = {n: dict(frame.nodes[n], members=sorted(members)) for n, members in incidence.items()}
-    frame.pinned_ends = [(m, n) for m, n in frame.pinned_ends if m in incidence.get(n, ())]
-    frame.links = [(i, j, note) for i, j, note in frame.links if i in frame.nodes and j in frame.nodes]
+    accepted_layout.shed_frame(frame, layout)
     return doors
 
 
