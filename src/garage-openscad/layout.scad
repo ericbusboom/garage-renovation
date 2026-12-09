@@ -2,7 +2,9 @@
 // Each row carries name, color, opacity, southwest-bottom point, and XYZ size.
 // The last field selects a cylindrical envelope for tanks and the compressor.
 function loft_floor() = steel_top("B-1") + loft_deck_thickness;
-shelving_s3_x = is_undef(north_door_trial) ? 112.75 : 127;
+rear_door_layout = !is_undef(north_door_trial);
+// Retain Cabinet 5's rear edge at Y=257 and clear the face of W3 at X=-31.5.
+shelving_s3_origin = rear_door_layout ? [-31, 167, loft_floor()] : [112.75, 176, loft_floor()];
 
 walkways = [
     ["walkway T1", "#c7b995", 1.0, [-32.0, 128.0, loft_floor()], [35.75, 36.0, 0.25], false],
@@ -39,11 +41,12 @@ cabinets = [
     ["D1", "#c9a87c", 0.95, [7.5, 151.0, 0.0], [36.0, 24.0, 72.0], false],
     ["cabinet 1", "#d6d8da", 1.0, [137.5, 71.0, loft_floor()], [48.0, 24.0, 72.0], false],
     ["cabinet 2", "#d6d8da", 1.0, [89.5, 71.0, loft_floor()], [48.0, 24.0, 72.0], false],
-    ["cabinet 5", "#d6d8da", 1.0, [-32.0, 209.0, loft_floor()], [24.0, 48.0, 64.0], false],
+    if (!rear_door_layout)
+        ["cabinet 5", "#d6d8da", 1.0, [-32.0, 209.0, loft_floor()], [24.0, 48.0, 64.0], false],
     ["crate B1", "#b8956a", 1.0, [183.5, 21.0, loft_floor()], [26.0, 50.0, 46.0], false],
     ["shelving S1", "#9ca3aa", 1.0, [185.5, 86.0, loft_floor()], [24.0, 90.0, 90.0], false],
     ["shelving S2", "#9ca3aa", 1.0, [185.5, 176.0, loft_floor()], [24.0, 90.0, 90.0], false],
-    ["shelving S3", "#9ca3aa", 1.0, [shelving_s3_x, 176.0, loft_floor()], [24.0, 90.0, 90.0], false]
+    ["shelving S3", "#9ca3aa", 1.0, shelving_s3_origin, [24.0, 90.0, 90.0], false]
 ];
 
 workbenches = [

@@ -15,9 +15,9 @@ sensitivity with the accepted roof joints.
   the east jamb at X = 127.3625 in. The upper diagonal BR-NU-1 runs from
   that jamb's foot to the north beam at N2, entirely in the adjacent wall
   bay. N-M2 is absorbed into N1.
-- Shift shelving S3 east 14.25 in., from X = 112.75 to 127 in., to clear
-  the upper opening. The shelf stays parallel to S2 with a 34.5 in. gap
-  between them. This checks the modeled opening and shelf footprint.
+- Replace Cabinet 5 with shelving S3 on the west side. S3 keeps the
+  cabinet's rear edge at Y = 257 in. and extends 42 in. farther south.
+  Its west face is ½ in. clear of W3.
 - Weld the intended northwest frame along W3–W4–N1 and the southeast
   frame along E-S3–E-S2–S1. The southeast outer posts reach their existing
   lean-to eave beam, while the inner northwest posts reach the upper cap's
