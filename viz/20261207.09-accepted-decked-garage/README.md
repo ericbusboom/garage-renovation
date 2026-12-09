@@ -15,17 +15,28 @@ rafters and interior flat-cap beam R-W3 are removed. The original upper-cap
 surface loads are replaced by hip-face loads, including the deck allowance
 and steel self-weight. The remaining surfaces keep their original load
 models. The run uses the existing project's 100 psf loft live load,
-20 psf roof live load and its directional wind and seismic load basis.
+20 psf roof live load and directional wind and seismic load procedures.
 Existing supports and releases are retained. Roof seats are idealized with
 short steel members and rigid offsets down to the receiving beam axes.
+
+The December 9, 2026 rerun uses a **96 mph, three-second gust and Exposure B**.
+The parcel lookup in [ASCE's Hazard Tool](https://ascehazardtool.org/) returned
+95.98 mph for ASCE 7-22, Risk Category II. The surrounding residential terrain
+supports Exposure B in a preliminary review of
+[SanGIS aerial imagery](https://gis.sangis.org/maps/rest/services/Public/Imagery_2019/ImageServer).
+The existing solver retains its ASCE 7-16 wind pressure procedure. Peak upper
+roof uplift before dead load is **5,476 lb (14.3 psf average)**, down from
+7,866 lb (20.5 psf) in the previous Exposure C run.
 
 The first-order 20 kip/in deck trial solved 27 strength and eight service
 combinations. The three main vertical gravity balances closed within
 0.04 lb. Seven roof members exceed the preliminary member screen. The west
-transverse bottom chord governs at **4.08** under the north-to-south uplift
-case, with about **2.30 kip of compression** and its full 197 in. length
-unbraced. The retained garage members peak at **0.88** at BWI in the same run.
-The 5 kip/in sensitivity also flags both transverse bottom chords.
+transverse bottom chord governs at **2.54** under the north-to-south uplift
+case, with about **1.40 kip of compression** and its full 197 in. length
+unbraced. The east transverse bottom chord reaches **2.02** in that case.
+The northwest hip bottom chord reaches **2.12** under gravity loading.
+The retained garage members peak at **0.88** at BWI in the same run. The
+5 kip/in sensitivity also flags both transverse bottom chords.
 
 The P-Delta run at 20 kip/in produces a much larger local response in the
 east bottom chord under the northward seismic combination. Its 31.23 screen

@@ -22,6 +22,7 @@ from check_roof import (Bar, E, G, SKIN_DEAD_PSF, STEEL_WEIGHT, angle_profile, a
 import lean_to_rafters
 
 VERSION = 'accepted-decked-cap-20261207'
+ACCEPTED_WIND_EXPOSURE = 'B'
 DECK_STIFFNESSES = (5_000, 20_000)
 SECTIONS = {
     'top': ('L2×2×3/16', angle_profile(2), ('angle', 2, 2, .1875)),
@@ -211,7 +212,7 @@ class CoupledLoads(loadcases.LoadBuilder):
         self.applied[case].detail['hip_cap_vertical_lb'] = round(float(cap_force[2]), 1)
 
 
-def run(cap, deck_shear, *, second_order, configure=None):
+def run(cap, deck_shear, *, second_order, configure=None, exposure=None):
     def factory(*args):
         factory.builder = CoupledLoads(*args, cap=cap, deck_shear=deck_shear)
         if configure is not None:
@@ -219,7 +220,7 @@ def run(cap, deck_shear, *, second_order, configure=None):
         return factory.builder
 
     summary = analysis.run(cap.frame, cap.params, loads.DESIGN_LIVE_CASE, omit=cap.removed,
-                           second_order=second_order, load_builder=factory)
+                           exposure=exposure, second_order=second_order, load_builder=factory)
     if not summary.stable or not all(v['relative'] < 1e-5 for v in summary.equilibrium.values()):
         raise ValueError(f'Full-frame solve did not verify for {deck_shear}: {summary.message or summary.equilibrium}')
     model = factory.builder.model
@@ -229,6 +230,7 @@ def run(cap, deck_shear, *, second_order, configure=None):
     output['members'].update(roof)
     roof_points = [model.nodes[n] for n in cap.names.values()]
     output.update(
+        basic_wind_speed_mph=loads.WIND['V'],
         deck_shear_kip_per_in=deck_shear/1000, second_order=second_order,
         peak_cap_service_vertical_in=round(max(abs(n.DY['S3 D+Lr']) for n in roof_points), 4),
         roof_frame_max_ratio=max(v['dcr'] for v in roof.values()),
@@ -262,8 +264,10 @@ def write_release(cap, output, analyses, openscad):
     rows, added = display_frame(cap)
     model = output / 'garage.scad'
     cad.write_scad(model, cap.frame, cap.cuts, added_frame=rows, hidden_frame=cap.removed)
+    wind_summary = f"{primary['basic_wind_speed_mph']:g} mph wind · Exposure {primary['exposure']}"
     cad.export_models(openscad, model, output, cap.frame, cap.cuts, results=primary['members'],
-                      added_info=added, hidden_frame=cap.removed)
+                      added_info=added, hidden_frame=cap.removed,
+                      view_details={'sub': f'Accepted decked roof · {wind_summary} · preliminary analysis'})
 
     def write_json(name, data):
         (output / name).write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
@@ -301,5 +305,6 @@ def build_accepted(openscad, output):
     for stiffness in reversed(DECK_STIFFNESSES):
         for second_order in (False, True):
             print(f'Running the full garage at G′={stiffness/1000:g} kip/in (P-Delta={second_order})', flush=True)
-            analyses[stiffness, second_order] = run(cap, stiffness, second_order=second_order)
+            analyses[stiffness, second_order] = run(
+                cap, stiffness, second_order=second_order, exposure=ACCEPTED_WIND_EXPOSURE)
     write_release(cap, output, analyses, openscad)
