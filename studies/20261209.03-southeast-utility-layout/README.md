@@ -1,17 +1,19 @@
 # Southeast shed utility layout and 40-inch entry
 
 December 9, 2026 · Revision to [option B](../20261209.02-southeast-shed-opening/README.md)
-using Eric's cyan laundry and red sink/bench markup.
+using Eric's cyan laundry and red sink/bench markup. The current
+revision adds the outward swing and west-wall equipment elevation.
 
-[Same-scale top-down comparison](../../viz/20261209.03-southeast-utility-layout/southeast-utility-plan.png)
+[Top-down plan and west-wall elevation](../../viz/20261209.03-southeast-utility-layout/southeast-utility-plan.png)
 
 ## Entry and framing
 
 - Hold the west jamb at X=111.5 in., beside the south-wall bench, and
   extend the modeled opening to X=151.5 in. The east jamb moves 8 in.
-  east and the opening center moves 4 in. east. The study assumes a west
-  hinge and an inward swing. Confirm actual slab, frame and clear-opening
-  dimensions when selecting the door.
+  east and the opening center moves 4 in. east. Hinge the door on the new east jamb
+  post and swing the leaf outward to the south. Confirm actual slab,
+  frame and clear-opening dimensions and the exterior landing geometry
+  when selecting the door.
 - Remove the full shared wall between the door and the east wall. Keep
   B-S over the entry and the open connection between garage and shed.
   Replace the previous east jamb with the post at the new east jamb.
@@ -31,14 +33,14 @@ using Eric's cyan laundry and red sink/bench markup.
 | LC laundry cabinet | Turn the 58 × 30 in. cabinet to face west along the east wall, just south of GF-C1. Its south end extends through the former shared wall line. The modeled gap to GF-C1 is 2 in. |
 | Sink and bench | Use the red zone along the east wall. Place the sink at its south end against the wall at B-SO. |
 | Water heater | Tuck the modeled 20-in.-diameter unit below the bench north of the sink, with a removable front and room for connections to be coordinated. |
-| Shed electrical panel | Try the inside face of the new west wall near the garage opening. |
-| Powerwall | Try the inside face of the same new wall, south of the panel, to free the sink and bench run. The modeled gap from its front to the bench is 48.4 in. |
-| Shed rack | Try the B-SO wall between the Powerwall and sink, with access from the shed aisle. |
+| Shed electrical panel | On the inside face of the west wall near S1. Target the operating controls at 4–6 ft above the shed floor. The 30-in. enclosure is shown centered at 60 in. |
+| Powerwall | Mount low on the same wall, toward the new hinge post. The concept elevation places the enclosure bottom at 4 in. above the floor. |
+| Shed rack | Center the rack directly above the Powerwall. The concept elevation places its bottom at 76 in. above the floor, leaving 28.5 in. above the modeled Powerwall envelope. |
 
-The panel, Powerwall and rack positions are layout candidates. Verify
-mounting and equipment working space together, including the rack
-projection, the laundry and heater service space, site-specific electrical
-requirements, and the Powerwall's location requirements.
+Confirm actual breaker-handle heights, access, equipment working space,
+and mounting details with the selected equipment. Have the installer
+review the overhead rack location against Tesla's clearance and
+falling-object requirements.
 [Tesla Powerwall 3 clearance requirements](https://energylibrary.tesla.com/docs/Public/EnergyStorage/Powerwall/3/InstallManual/BackupGateway/2/en-us/GUID-7E161A9E-D054-498C-AF43-A1FB06005DEA.html)
 
 ## Rebuild

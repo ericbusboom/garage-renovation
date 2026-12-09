@@ -28,9 +28,13 @@ RED = "#f0b4a7"
 UTILITY = "#d9e0ec"
 
 
-def footprint(name):
+def layout_row(name):
     match = re.search(r'^\s*(\["' + re.escape(name) + r'",[^\n]+?\]),?$', LAYOUT, re.M)
-    _, _, _, (x, y, _), (w, h, _), _ = json.loads(match[1])
+    return json.loads(match[1])
+
+
+def footprint(name):
+    _, _, _, (x, y, _), (w, h, _), _ = layout_row(name)
     return x, y, w, h
 
 
@@ -103,29 +107,41 @@ LC = (UTILITY_FRONT, UTILITY_JOIN, LC_D, LC_W)
 WORKTOP = (UTILITY_FRONT, SOUTH_FACE, LC_D, UTILITY_JOIN - SOUTH_FACE)
 HEATER_XY = (UTILITY_FRONT + LC_D/2, -17)
 HEATER_R = footprint("shed WH")[2] / 2
-PW_D, PW_W = footprint("shed PW")[2:]
-EP_W, EP_D = footprint("shed EP")[2:]
-RACK_W, RACK_D = footprint("shed RACK")[2:]
-PW = (WEST_INSIDE, -41, PW_D, PW_W)
-PANEL = (WEST_INSIDE, -11, EP_D, EP_W)
-RACK = (181, SOUTH_FACE, RACK_W, RACK_D)
+# Equipment is mounted on the inside face of the west shed wall, facing east.
+PW_D, PW_W, PW_H = layout_row("shed PW")[4]
+EP_W, EP_D, EP_H = layout_row("shed EP")[4]
+RACK_W, RACK_D, RACK_H = layout_row("shed RACK")[4]
+PW = (WEST_INSIDE, -28, PW_D, PW_W)
+PANEL = (WEST_INSIDE, -53, EP_D, EP_W)
+RACK = (WEST_INSIDE, PW[1] + (PW_W-RACK_W)/2, RACK_D, RACK_W)
+
+# Illustrative enclosure positions, measured from the shed floor.
+CONTROL_LOW, CONTROL_HIGH = 48, 72
+PANEL_BOTTOM = (CONTROL_LOW+CONTROL_HIGH-EP_H)/2
+PW_BOTTOM = 4
+RACK_BOTTOM = 76
+BEAM_SOFFIT = 106.5  # Schematic, at the existing door-post top in build.py.
+
 
 assert SHIFT == 15.5 and EAST_JAMB - OLD_DOOR_EAST == 8
 assert UTILITY_JOIN == -3.5 and LC_NORTH < GF_C1[1]
 assert SINK_NORTH < HEATER_XY[1] - HEATER_R < HEATER_XY[1] + HEATER_R < UTILITY_JOIN
-assert PW[1] + PW[3] < PANEL[1] and RACK[1] + RACK[3] < PW[1]
+assert SOUTH_FACE < PANEL[1] and PANEL[1] + EP_W < PW[1]
+assert PW[1] <= RACK[1] and RACK[1] + RACK_W <= PW[1] + PW_W
+assert PW_BOTTOM + PW_H < RACK_BOTTOM < RACK_BOTTOM + RACK_H < BEAM_SOFFIT
+assert PANEL_BOTTOM <= CONTROL_LOW < CONTROL_HIGH <= PANEL_BOTTOM + EP_H
 assert UTILITY_FRONT - (PW[0] + PW[2]) >= 36
 assert NEW_AXIS - WALL_T/2 == EAST_JAMB and WEST_JAMB > BENCH[0] + BENCH[2]
 
 
-def context(ax, shed_axis, wall_start):
+def plan(ax):
     ax.set(xlim=(92, 269), ylim=(-81, 91), aspect="equal")
     ax.axis("off")
     box(ax, (92, 0, WIDTH-92, 91), "#fffdfa", z=0)
-    box(ax, (shed_axis, SOUTH_Y, EAST_AXIS-shed_axis, -SOUTH_Y), "#ecf1ef", z=0)
+    box(ax, (NEW_AXIS, SOUTH_Y, EAST_AXIS-NEW_AXIS, -SOUTH_Y), "#ecf1ef", z=0)
     box(ax, (EAST_INSIDE, 0, WIDTH-EAST_INSIDE, 91), GRAY)
     box(ax, (EAST_SHED_FACE, SOUTH_Y, 2, -SOUTH_Y), GRAY)
-    box(ax, (wall_start, SOUTH_Y+3, EAST_AXIS-wall_start, 2), GRAY)
+    box(ax, (EAST_JAMB, SOUTH_Y+3, EAST_AXIS-EAST_JAMB, 2), GRAY)
     box(ax, (92, 0, DOOR_WEST-92, 5), GRAY)
     box(ax, BENCH, "#e8e3d7", GRAY)
     box(ax, footprint("METAL"), "#e8e3d7", GRAY)
@@ -144,49 +160,18 @@ def context(ax, shed_axis, wall_start):
     post(ax, EAST_AXIS, BS_Y)
     post(ax, EAST_AXIS, SOUTH_Y)
 
-
-def previous(ax):
-    context(ax, OLD_AXIS, OLD_AXIS)
-    ax.plot([DOOR_WEST, OLD_DOOR_EAST], [1, 1], color="#a4885d", lw=2, zorder=6)
-    post(ax, *xy("DOOR-E.base"), w=2)
-    beam(ax, (OLD_AXIS, SOUTH_Y), (OLD_AXIS, BS_Y), new=True)
-    post(ax, OLD_AXIS, BS_Y, new=True)
-    post(ax, OLD_AXIS, SOUTH_Y)
-    old_laundry = footprint("LC laundry cabinet")
-    box(ax, old_laundry, "#e9edeb", "#8b9999", ls="--")
-    label(ax, "Former LC\nfootprint", 178.5, 20, color=GRAY)
-    box(ax, footprint("shed EP"), UTILITY, GRAY)
-    box(ax, footprint("shed RACK"), UTILITY, GRAY)
-    box(ax, footprint("shed PW"), UTILITY, GRAY)
-    hx, hy, hw, hh = footprint("shed WH")
-    ax.add_patch(Circle((hx+hw/2, hy+hh/2), hw/2, facecolor=UTILITY,
-                        edgecolor=GRAY, zorder=4))
-    leader(ax, "32″ entry", (126, 1), (109, 24))
-    leader(ax, "S1", (OLD_AXIS, SOUTH_Y), (151, -72), align="right")
-    leader(ax, "B-S", (211, BS_Y), (221, 36), color=BLUE)
-    leader(ax, "Panel", (196, -3), (198, -16), align="right")
-    label(ax, "Rack", 215, -7, size=9)
-    label(ax, "WH", hx+hw/2, hy+hh/2, size=9)
-    leader(ax, "Powerwall", (237, -47), (229, -43), align="right")
-    label(ax, "SHED", 208, -30, color=GRAY, weight="bold", size=9)
-    ax.annotate("N", (259, 88), (259, 74), ha="center", va="center",
-                color=INK, fontsize=11, weight="bold",
-                arrowprops=dict(arrowstyle="-|>", lw=1, color=INK))
-    dimension(ax, 99, 123, -67, "2 ft", BLUE)
-
-
-def proposed(ax):
-    context(ax, NEW_AXIS, EAST_JAMB)
     box(ax, (EAST_JAMB, SOUTH_Y, WALL_T, 5-SOUTH_Y), "#b3d9d2", TEAL)
-    # The west jamb is the hinge, with the leaf shown at 90° into the garage.
-    ax.plot([WEST_JAMB, WEST_JAMB], [BS_Y, BS_Y + DOOR_WIDTH],
+    # Place the hinge on the exterior edge of the new east jamb.
+    hinge_y = BS_Y - WALL_T/2
+    ax.plot([WEST_JAMB, EAST_JAMB], [hinge_y, hinge_y], color="#a4885d", lw=1.4, zorder=6)
+    ax.add_patch(Arc((EAST_JAMB, hinge_y), 2*DOOR_WIDTH, 2*DOOR_WIDTH,
+                     theta1=180, theta2=270, lw=1, ls=":", color=GRAY, zorder=6))
+    ax.plot([EAST_JAMB, EAST_JAMB], [hinge_y, hinge_y-DOOR_WIDTH],
             color=INK, lw=2, zorder=6)
-    ax.add_patch(Arc((WEST_JAMB, BS_Y), 2*DOOR_WIDTH, 2*DOOR_WIDTH,
-                     theta1=0, theta2=90, lw=1, ls=":", color=GRAY, zorder=6))
-    ax.plot([WEST_JAMB, EAST_JAMB], [BS_Y, BS_Y], color="#a4885d", lw=1.4, zorder=6)
-    dimension(ax, WEST_JAMB, EAST_JAMB, -10, "40″ opening")
-    label(ax, "Inward swing", 120, 48, align="left", size=9)
-    leader(ax, "B-S above", (188, BS_Y), (186, 34), color=BLUE)
+    ax.plot(EAST_JAMB, hinge_y, marker="o", color=INK, markersize=4, zorder=9)
+    dimension(ax, WEST_JAMB, EAST_JAMB, 17, "40″ opening")
+    label(ax, "Outward\nswing", 131, -18, size=9)
+    leader(ax, "B-S above", (208, BS_Y), (187, 43), color=BLUE)
 
     box(ax, LC, CYAN, TEAL)
     label(ax, "LC laundry", UTILITY_FRONT+LC_D/2, 25, weight="bold")
@@ -199,17 +184,17 @@ def proposed(ax):
     label(ax, "WH", *HEATER_XY, size=9)
     leader(ax, "Bench", (EAST_SHED_FACE, -10), (252, -7))
 
-    for bounds in (PW, PANEL, RACK):
+    for bounds in (PW, PANEL):
         box(ax, bounds, UTILITY, BLUE, z=4)
-    leader(ax, "Panel", (159, -3), (175, -8), color=BLUE)
-    leader(ax, "Powerwall", (161, -29), (174, -29), color=BLUE)
-    label(ax, "Rack", RACK[0]+RACK_W/2, SOUTH_FACE+RACK_D/2, size=9)
-    leader(ax, "West shed wall\n+ beam above", (NEW_AXIS, -35), (146, -35),
+    box(ax, RACK, "none", BLUE, ls="--", z=5)
+    leader(ax, "Powerwall\n+ rack above", (168, -16), (177, -16), color=BLUE)
+    leader(ax, "Panel", (160, -45), (177, -45), color=BLUE)
+    leader(ax, "West shed wall\n+ beam above", (NEW_AXIS, -56), (146, -54),
            align="right", color=TEAL)
     beam(ax, (NEW_AXIS, SOUTH_Y), (NEW_AXIS, BS_Y), new=True)
     post(ax, NEW_AXIS, BS_Y, new=True)
     post(ax, NEW_AXIS, SOUTH_Y, new=True)
-    leader(ax, "New post", (NEW_AXIS, BS_Y), (165, 10), color=TEAL)
+    leader(ax, "New hinge post", (EAST_JAMB, hinge_y), (165, 13), color=TEAL)
     leader(ax, "S1 moved", (NEW_AXIS, SOUTH_Y), (144, -71), align="right", color=TEAL)
     for x in (NEW_AXIS, OLD_AXIS):
         ax.plot([x, x], [SOUTH_Y-11, SOUTH_Y], color=TEAL, lw=0.8, zorder=8)
@@ -217,24 +202,64 @@ def proposed(ax):
                 arrowprops=dict(arrowstyle="<->", color=TEAL, lw=0.9))
     label(ax, "15½″ west", (NEW_AXIS+OLD_AXIS)/2, -78, color=TEAL, size=9)
 
+    ax.annotate("N", (259, 88), (259, 74), ha="center", va="center",
+                color=INK, fontsize=11, weight="bold",
+                arrowprops=dict(arrowstyle="-|>", lw=1, color=INK))
+    dimension(ax, 99, 123, -67, "2 ft", BLUE)
+
+
+def west_wall_elevation(ax):
+    """Look west at the equipment from the shed aisle, south on the left."""
+    ax.set(xlim=(-89, 62), ylim=(-15, 123), aspect="equal")
+    ax.axis("off")
+    wall_end = BS_Y + WALL_T/2
+    box(ax, (SOUTH_Y, 0, wall_end-SOUTH_Y, BEAM_SOFFIT), "#eaf2ed", TEAL)
+    box(ax, (SOUTH_Y, 0, WALL_T/2, BEAM_SOFFIT), "#b3d9d2")
+    box(ax, (BS_Y-WALL_T/2, 0, WALL_T, BEAM_SOFFIT), "#b3d9d2")
+    box(ax, (SOUTH_Y, BEAM_SOFFIT, wall_end-SOUTH_Y, 12), TEAL)
+    label(ax, "Overhead beam", (SOUTH_Y+wall_end)/2, 112, color="white", size=9)
+    ax.plot([SOUTH_Y-9, wall_end+8], [0, 0], color=INK, lw=1.2)
+
+    box(ax, (PANEL[1]-1.5, CONTROL_LOW, EP_W+3, CONTROL_HIGH-CONTROL_LOW),
+        "#f5e9c8", z=3)
+    for height, mark in ((CONTROL_LOW, "4 ft"), (CONTROL_HIGH, "6 ft")):
+        ax.plot([SOUTH_Y-5, PANEL[1]+EP_W+1.5], [height, height],
+                color="#8b651e", lw=1, ls=":", zorder=5)
+        label(ax, mark, SOUTH_Y-7, height, color="#745313", align="right", size=9)
+
+    for y, z, width, height in (
+        (PANEL[1], PANEL_BOTTOM, EP_W, EP_H),
+        (PW[1], PW_BOTTOM, PW_W, PW_H),
+        (RACK[1], RACK_BOTTOM, RACK_W, RACK_H),
+    ):
+        box(ax, (y, z, width, height), UTILITY, BLUE, z=4)
+
+    leader(ax, "Rack · high", (RACK[1]+RACK_W, RACK_BOTTOM+RACK_H/2), (14, 91))
+    leader(ax, "Panel · controls\n4–6 ft above floor", (PANEL[1]+EP_W, 60), (14, 65))
+    leader(ax, "Powerwall · low", (PW[1]+PW_W, PW_BOTTOM+PW_H/2), (14, 28))
+    label(ax, "S1", SOUTH_Y, -6, color=TEAL, size=9)
+    label(ax, "Hinge post", BS_Y, -6, color=TEAL, size=9)
+    label(ax, "SOUTH", SOUTH_Y, -12, color=GRAY, size=8)
+    label(ax, "NORTH", BS_Y, -12, color=GRAY, size=8)
+
 
 fig = plt.figure(figsize=(14, 8.4), facecolor=PAPER)
-fig.text(.055, .929, "Southeast shed · 40-inch entry", size=28, color=INK, weight="bold")
-fig.text(.057, .882, "Garage and utility layout  /  December 9, 2026", size=12, color=GRAY)
+fig.text(.055, .929, "Southeast shed · entry and equipment", size=27, color=INK, weight="bold")
+fig.text(.057, .882, "December 9, 2026", size=12, color=GRAY)
 fig.text(.945, .937, "CONCEPT STUDY", size=10, weight="bold", ha="right", color=TEAL)
-for left, title, subtitle, draw in (
-    (.055, "Previous option B", "32-inch entry and original S1 line", previous),
-    (.52, "Revised layout", "Wider entry and utility run along the east wall", proposed),
-):
-    fig.text(left, .818, title, size=17, weight="bold", color=INK)
-    fig.text(left, .784, subtitle, size=11, color=GRAY)
-    draw(fig.add_axes([left, .18, .424, .585]))
+
+fig.text(.055, .818, "Ground-floor plan", size=17, weight="bold", color=INK)
+fig.text(.055, .784, "40-inch south entry and east-side utility run", size=11, color=GRAY)
+plan(fig.add_axes([.055, .18, .49, .585]))
+fig.text(.59, .818, "Inside face of west shed wall", size=17, weight="bold", color=INK)
+fig.text(.59, .784, "Looking west from the shed aisle", size=11, color=GRAY)
+west_wall_elevation(fig.add_axes([.57, .23, .395, .49]))
 
 fig.add_artist(Line2D([.055, .945], [.155, .155], transform=fig.transFigure,
                       color="#c8d0cd", lw=0.8))
-fig.text(.055, .114, "Door and framing", size=11, color=INK, weight="bold")
-fig.text(.055, .052, "The west jamb stays by the south-wall bench. B-S stays overhead\nand the shared wall is removed east of the new jamb.", size=10, color=GRAY)
-fig.text(.52, .114, "Utility layout", size=11, color=INK, weight="bold")
-fig.text(.52, .052, "The sink sits at B-SO, with the water heater under the bench.\nEquipment mounts and service clearances need verification.", size=10, color=GRAY)
+fig.text(.055, .114, "Door", size=11, color=INK, weight="bold")
+fig.text(.055, .052, "The new east post carries the hinge. The leaf swings south,\nwith B-S remaining over the entry.", size=10, color=GRAY)
+fig.text(.59, .114, "Equipment mounts", size=11, color=INK, weight="bold")
+fig.text(.59, .052, "The panel is nearer S1. Verify the rack installation\nabove the Powerwall with the installer.", size=10, color=GRAY)
 fig.savefig(RELEASE / "southeast-utility-plan.png", dpi=160, facecolor=PAPER)
 plt.close(fig)
