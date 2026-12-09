@@ -88,19 +88,27 @@ class FasciaCap(TrialCap):
             center = roof.point(tuple((u+v)/2 for u, v in zip(a, b)))
             self.tie_nodes.append(center)
             depth = self.girder_section.d
-            for suffix, p in (('south', a), ('center', center), ('north', b)):
-                add_node(self.frame, f'{member} {suffix}', (*p[:2], TOP-depth/2))
-            start, middle, end = (f'{member} {suffix}' for suffix in ('south', 'center', 'north'))
+            middle = f'{member} center'
+            add_node(self.frame, middle, (*center[:2], TOP-depth/2))
+            ends = []
+            for suffix, edge, point in (('south', 'CT.top', a), ('north', 'R-W4', b)):
+                rim = self.split_fascia(edge, point)
+                if depth == self.fascia_section.d:
+                    ends.append(rim)
+                else:
+                    node = f'{member} {suffix}'
+                    add_node(self.frame, node, (*point[:2], TOP-depth/2))
+                    self.frame.links.append((node, rim, 'Flush girder end offset'))
+                    ends.append(node)
+            start, end = ends
             roof.completion._add_member(self.frame, member, start, end,
                                         self.girder_section.name, self.girder_section.b, depth, 'Beams')
             self.frame.segments.remove((member, start, end))
             self.frame.segments.extend(((member, start, middle), (member, middle, end)))
-            for parent, edge, point, inward in ((start, 'CT.top', a, 1), (end, 'R-W4', b, -1)):
-                rim = self.split_fascia(edge, point)
-                self.frame.links.append((parent, rim, 'Flush girder end offset'))
-                if heels_on_girders:
+            if heels_on_girders:
+                for suffix, point, inward in (('south', a, 1), ('north', b, -1)):
                     seat = (point[0], point[1] + inward*inset, TOP-depth/2)
-                    node = roof.completion._split(self.frame, member, seat, f'{parent} heel seat')
+                    node = roof.completion._split(self.frame, member, seat, f'{member} {suffix} heel seat')
                     self.contacts[node].extend(sorted(set(heel_points[point[:2]])))
             self.contacts[middle].append(center)
             self.frame.unbraced_length_overrides[member] = math.dist(a, b)
@@ -132,13 +140,30 @@ class FasciaCap(TrialCap):
                 add_node(f, node, (x, y, level))
             remap[name] = station_nodes[key]
 
-        def remap_node(name):
-            return remap.get(name, name)
+        self.fascia_supports = sorted({m for m, a, b in f.segments if m not in FASCIA
+                                       and m not in self.removed and (a in old or b in old)})
+        self.fascia_soffit = TOP - self.fascia_section.d
+        bearing_nodes = {}
+        for m, a, b in f.segments:
+            if m not in self.fascia_supports:
+                continue
+            for name in (a, b):
+                if name not in remap or remap[name] in bearing_nodes:
+                    continue
+                beam = remap[name]
+                x, y, _ = f.xyz(beam)
+                bearing = f'{beam} underside'
+                add_node(f, bearing, (x, y, self.fascia_soffit))
+                bearing_nodes[beam] = bearing
 
-        f.segments = [(m, remap_node(a), remap_node(b)) for m, a, b in f.segments
-                      if remap_node(a) != remap_node(b)]
+        def remap_node(name, member=None):
+            beam = remap.get(name, name)
+            return beam if member in FASCIA else bearing_nodes.get(beam, beam)
+
+        mapped = [(m, remap_node(a, m), remap_node(b, m)) for m, a, b in f.segments]
+        f.segments = [(m, a, b) for m, a, b in mapped if a != b]
         for member, data in f.members.items():
-            data['nodes'] = list(dict.fromkeys(map(remap_node, data['nodes'])))
+            data['nodes'] = list(dict.fromkeys(remap_node(n, member) for n in data['nodes']))
             if member in FASCIA:
                 section = self.fascia_section
                 f.section_of[member] = section
@@ -146,7 +171,9 @@ class FasciaCap(TrialCap):
                 f.unbraced_length_overrides[member] = f.member_length(member)
         f.links = [(remap_node(a), remap_node(b), reason) for a, b, reason in f.links
                    if remap_node(a) != remap_node(b)]
-        f.pinned_ends = list(dict.fromkeys((m, remap_node(n)) for m, n in f.pinned_ends))
+        f.links.extend((bearing, beam, 'Fascia bottom-flange bearing offset')
+                       for beam, bearing in bearing_nodes.items())
+        f.pinned_ends = list(dict.fromkeys((m, remap_node(n, m)) for m, n in f.pinned_ends))
         for name in old:
             del f.nodes[name]
         self.update_incidence()
@@ -256,26 +283,18 @@ def solve(cap, *, second_order, deck_shear, mesh):
 
 def write_view(openscad, output, cap, result):
     rows, parts = roof.display_frame(cap)
-    standard = {row[0]: row for row in roof.cad.frame_data(cap.frame, cap.cuts)}
-    # Stop the visible girder ends at the inside edge of the fascia flange.
-    # The solver centerlines extend to the receiving webs.
-    for member in GIRDERS.values():
-        row = standard[member].copy()
-        for i, sign in ((1, 1), (2, -1)):
-            x, y, z = row[i]
-            row[i] = (x, y + sign*cap.fascia_section.b/2, z)
-        rows.append(row)
     for name in (*FASCIA, *GIRDERS.values()):
         color = FASCIA_COLOR if name in FASCIA else GIRDER_COLOR
         parts[name] = dict(section=cap.frame.section_of[name].name, color=color, classification='unassigned')
     model = output / 'garage.scad'
     roof.cad.write_scad(model, cap.frame, cap.cuts, added_frame=rows, hidden_frame=cap.removed,
-                        steel_fascia=(TOP, cap.outline[0][2]))
+                        steel_fascia=(TOP, cap.outline[0][2], cap.fascia_supports, list(GIRDERS.values())))
     roof.cad.export_models(openscad, model, output, cap.frame, cap.cuts, results=result['members'],
                            added_info=parts, hidden_frame=cap.removed, steel_fascia=True,
                            view_details=dict(sub='Level W-beam fascia and transverse girders · trial',
                                              models=[], initialPreset='frame'))
-    dims = dict(fascia_top_in=TOP, hip_eave_in=cap.outline[0][2], fascia=list(FASCIA),
+    dims = dict(fascia_top_in=TOP, fascia_bearing_in=cap.fascia_soffit,
+                fascia_supports=cap.fascia_supports, hip_eave_in=cap.outline[0][2], fascia=list(FASCIA),
                 transverse_girders=list(GIRDERS.values()), lower_tie_in=math.dist(*cap.tie_nodes),
                 steel=[row[:8] for row in roof.cad.display_rows(cap.frame, cap.cuts, rows)
                        if row[0] in parts])
@@ -287,7 +306,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--openscad', default=OPENSCAD)
     parser.add_argument('--fascia', default='W8X24')
-    parser.add_argument('--girder', default='W14X22')
+    parser.add_argument('--girder', default='W8X24')
     parser.add_argument('--deck-shear', type=int, default=20_000)
     parser.add_argument('--mesh', type=float, default=24)
     parser.add_argument('--second-order', action='store_true')
