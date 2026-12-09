@@ -1,4 +1,6 @@
-# Accepted W8×24 roof and southeast framing
+# Previous W8×24 roof with sloped end rafters
+
+[Current accepted roof with level end rafters](../latest/README.md)
 
 [Open the accepted garage in 3D](garage-3d.html). Select **Frame** to
 expose the level W8×24 fascia and the two equal-depth transverse girders.
@@ -53,5 +55,5 @@ The calculated peak uplift is approximately 6.64 kip at the W4 base.
 Rebuild with the [garage OpenSCAD environment](../../src/garage-openscad/README.md).
 
 ```sh
-python src/garage-openscad/build.py /tmp/garage-accepted
+python src/garage-openscad/build.py /tmp/garage-sloped-ends --sloped-end-rafters
 ```

@@ -308,7 +308,10 @@ def main():
     variants = parser.add_mutually_exclusive_group()
     variants.add_argument('--flat-cap', action='store_true', help='Rebuild the previous flat-cap assembly')
     variants.add_argument('--level-end-rafters', action='store_true',
-                          help='Build the separate level end-rafter trial on the accepted frame')
+                          help='Build the accepted level end rafters (the default)')
+    variants.add_argument('--sloped-end-rafters', dest='level_end_rafters', action='store_false',
+                          help='Rebuild the previous W8×24 roof with sloped end rafters')
+    parser.set_defaults(level_end_rafters=True)
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

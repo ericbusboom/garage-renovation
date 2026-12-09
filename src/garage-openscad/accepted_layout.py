@@ -73,7 +73,7 @@ def shed_frame(frame, layout, *, flange_bearings=False):
                 west_beam_section=section.name)
 
 
-def build_accepted_layout(openscad, output, *, level_end_rafters=False):
+def build_accepted_layout(openscad, output, *, level_end_rafters=True):
     sys.path.insert(0, str(ROOT / 'studies/20261209.08-w-beam-roof-fascia'))
     from roof_fascia import FasciaCap, FasciaLoads, solve, write_view
 
@@ -138,6 +138,15 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=False):
     first = analyze('analysis.json', second_order=False, deck_shear=20_000, mesh=24)
     analyze('analysis-second-order.json', second_order=True, deck_shear=20_000, mesh=12)
     analyze('analysis-soft-deck.json', second_order=True, deck_shear=5_000, mesh=12)
+    details = {'sub': 'Previous W8×24 roof with sloped end rafters · 96 mph Exposure B',
+               'initialColor': 'utilisation', 'models': []}
+    if level_end_rafters:
+        soft = analyze('analysis-soft-deck-linear.json', second_order=False, deck_shear=5_000, mesh=24)
+        factor = min(soft['elastic_buckling_factors'].values())
+        details = {'sub': 'Accepted W8×24 roof with level end rafters · 96 mph Exposure B',
+                   'initialColor': 'utilisation'}
+        if factor < 1:
+            details['sub'] += f' · Softer-deck buckling flag ({factor:.2f}×)'
 
     # Shorten the visible beam to the receiving flange faces. Its solver
     # centerline reaches the B-S and B-SO web work points.
@@ -145,18 +154,14 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=False):
     for index, receiving, sign in ((1, 'B-SO', 1), (2, 'B-S', -1)):
         x, y, z = west[index]
         west[index] = (x, y+sign*cap.frame.section_of[receiving].b/2, z)
-    details = {'sub': 'Accepted W8×24 roof and southeast framing · 96 mph Exposure B',
-               'initialColor': 'utilisation'}
-    if level_end_rafters:
-        details.update(sub='Level end rafters on the W8×24 roof · trial',
-                       models=[], initialPreset='frame')
     geometry = write_view(
         openscad, output, cap, first, layout=layout, north_door=north_doors.wall_dimensions(doors),
         view_details=details, frame_rows=[west])
     display = {row[0]: row for row in [*cad.frame_data(cap.frame, cap.cuts), *geometry['steel'], west]
                if row[0] not in cap.removed}
     geometry.update(units='in', frame_version=version,
-                    status='roof framing trial' if level_end_rafters else 'accepted geometry, preliminary analysis',
+                    status=('accepted geometry, preliminary analysis' if level_end_rafters
+                            else 'previous geometry, preliminary analysis'),
                     southeast=layout, north_doors=doors, shed_framing=shed,
                     members={name: dict(start=row[1], end=row[2], family=row[3],
                                         width=row[4], depth=row[5]) for name, row in display.items()},
