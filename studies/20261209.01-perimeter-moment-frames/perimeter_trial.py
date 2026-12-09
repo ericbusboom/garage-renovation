@@ -1,6 +1,5 @@
 """Compare two- and three-frame perimeter trials with the accepted decked garage."""
 import argparse
-from collections import defaultdict
 import json
 from pathlib import Path
 import shutil
@@ -15,6 +14,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'src' / 'garage-openscad'))
 import coupled_roof as roof
 from coupled_roof import completion, frame
+import north_doors
 from Pynite import Analysis
 
 NORTHWEST = {'N1', 'W4', 'W3'}
@@ -22,42 +22,13 @@ SOUTHEAST = {'E-S3', 'E-S2', 'S1'}
 NORTHEAST = {'E-N2', 'N2', 'E.W3'}
 TWO_FRAME_RAILS = {'BW', 'W.top', 'B-N', 'R-W4', 'BE', 'B-SO'}
 THIRD_RAILS = {'B-N', 'R-W4', 'E.top', 'BE', 'BE.upper', 'B-2'}
-REMOVED = {'N-M2'}
 VERSION = 'perimeter-moment-frames-20261209'
-LOWER_DOOR_HALF_SEAM = 0.0625
 
 
 def rebuild_north(cap, third):
     f = cap.frame
     f.version = VERSION
-    old_x, y, _ = f.xyz('N1.base')
-    east_x = f.xyz('N2.base')[0]
-    lower = roof.bearing_axis(f, 'B-N', (old_x, y))
-    upper = roof.bearing_axis(f, 'R-W4', (old_x, y))
-    low = completion._split(f, 'B-N', lower, 'N1.floor')
-    high = completion._split(f, 'R-W4', upper, 'N1.roof')
-    f.segments = [(m,i,j) for m,i,j in f.segments if m != 'N1']
-    f.segments.extend([('N1','N1.base',low), ('N1',low,high)])
-    f.members['N1']['nodes'] = ['N1.base', low, high]
-    f.unbraced_length_overrides['N1'] = max(lower[2], upper[2]-lower[2])
-    for m in REMOVED:
-        f.members.pop(m)
-        f.section_of.pop(m)
-    upper_right = (old_x + east_x)/2 - LOWER_DOOR_HALF_SEAM
-    upper_jamb = upper_right + f.section_of['N-M'].b/2
-    jamb_foot = completion._split(f, 'B-N', (upper_jamb, y, lower[2]), 'N-M.door.foot')
-    jamb_head = completion._split(f, 'R-W4', (upper_jamb, y, upper[2]), 'N-M.door.head')
-    brace_head = max((n for m, i, j in f.segments if m == 'BR-NU-1' for n in (i, j)),
-                     key=lambda n: f.xyz(n)[2])
-    reworked = REMOVED | {'N-M', 'BR-NU-1'}
-    f.segments = [(m, i, j) for m, i, j in f.segments if m not in reworked]
-    for member, start, end in (
-        ('N-M', jamb_foot, jamb_head),
-        ('BR-NU-1', jamb_foot, brace_head),
-    ):
-        f.segments.append((member, start, end))
-        f.members[member]['nodes'] = [start, end]
-        f.unbraced_length_overrides.pop(member, None)
+    doors = north_doors.align(f, roof.bearing_axis)
     if third:
         # East return and narrow outboard north bay. Both stay clear of the door.
         for name, a, b in (
@@ -65,21 +36,7 @@ def rebuild_north(cap, third):
             ('NE outboard north brace', 'EF@268.base', '@211.5,268'),
         ):
             completion._add_member(f, name, a, b, 'HSS3X3X3/16', 3, 3, 'Bracing')
-    used = {n for _,i,j in f.segments for n in (i,j)}
-    incidence = defaultdict(set)
-    for m,i,j in f.segments:
-        incidence[i].add(m)
-        incidence[j].add(m)
-    f.nodes = {n: dict(f.nodes[n], members=sorted(incidence[n])) for n in used}
-    f.links = [(i,j,reason) for i,j,reason in f.links if i in used and j in used]
-    f.pinned_ends = [(m,n) for m,n in f.pinned_ends if m in f.members and n in used]
-    lower_left = old_x + f.section_of['N1'].b/2
-    lower_right = east_x - f.section_of['N2'].b/2
-    return dict(lower_left_in=lower_left, lower_right_in=lower_right,
-                lower_half_seam_in=LOWER_DOOR_HALF_SEAM,
-                n1_axis_in=old_x, upper_left_in=lower_left, upper_right_in=upper_right,
-                upper_jamb_axis_in=upper_jamb,
-                roof_axis_in=upper[2], lower_head_axis_in=lower[2])
+    return doors
 
 
 def endpoints(model, elements):
@@ -169,7 +126,7 @@ def write_view(openscad, output, cap, door, results, connections):
                           if name.startswith(('BR-', 'NE '))})
     model=output/'garage.scad'
     roof.cad.write_scad(model,cap.frame,cap.cuts,added_frame=rows,hidden_frame=cap.removed,
-                        north_door=[door[k] for k in ('lower_left_in','lower_right_in','lower_half_seam_in')])
+                        north_door=north_doors.wall_dimensions(door))
     roof.cad.export_models(openscad,model,output,cap.frame,cap.cuts,results=results['members'],
                            view_details=dict(sub='North door layout trial · clear upper opening',
                                              models=[],initialPreset='assembly',initialColor='connection',
@@ -210,7 +167,7 @@ def main():
                 write_json(output/f'{label}-{order}.json',data)
             comparison['trials'].setdefault(label,{})[order]=stats
             print(stats,flush=True)
-        comparison['trials'][label].update(door=door, connections=meta, removed=sorted(REMOVED))
+        comparison['trials'][label].update(door=door, connections=meta, removed=[north_doors.REMOVED_POST])
         write_json(output/'comparison.json',comparison)
         if third and not release_cap and args.view and comparison['trials'][label]['linear']['solved']:
             linear = json.loads((output/f'{label}-linear.json').read_text())
