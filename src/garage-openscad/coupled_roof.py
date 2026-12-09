@@ -64,7 +64,7 @@ def bearing_axis(retained, edge, p):
 class Cap:
     pinned_roles = PINNED
 
-    def __init__(self, openscad):
+    def __init__(self, openscad, *, row_fractions=None):
         raw, retained = read_layout(openscad)
         _, spec, info = lean_to_rafters.build()
         self.frame, self.params, self.cuts = retained, spec['parameters'], info['cuts']
@@ -72,7 +72,8 @@ class Cap:
         self.removed = {m for m in retained.members if m.startswith('RF @')} | {'R-W3'}
         self.cells = []
         bars, self.strips, _, supports = layout(raw, eave_post_stations(retained),
-                                              subdivisions=SUBDIVISIONS, deck_cells=self.cells, ridge_tie=True)
+                                              subdivisions=SUBDIVISIONS, deck_cells=self.cells,
+                                              ridge_tie=True, row_fractions=row_fractions)
         self.outline = raw[0]
         self.area = area_xy(raw[0][:4])
         if not math.isclose(sum(self.strips.values()), self.area, abs_tol=0.1):

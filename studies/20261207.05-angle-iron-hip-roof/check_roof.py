@@ -105,15 +105,22 @@ def read_layout(openscad):
     return json.loads(next(line[6:] for line in output.splitlines() if line.startswith('ECHO: '))), frame
 
 
-def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None, *, ridge_tie=False):
+def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None, *, ridge_tie=False,
+           row_fractions=None):
     cap, cross, hips, bottom_z, lower_ridge = data
     main = [Bar(name, role, point(a), point(b))
             for name, truss in zip(GROUPS, cross + hips) for role, a, b in truss]
     peaks = [point(truss[0][2]) for truss in cross]
     hip_lines = [np.array(truss[0][1:]) for truss in hips]
-    hip_rows = [row_points(*line, subdivisions) for line in hip_lines]
-    cross_south = [row_points(*truss[0][1:], subdivisions) for truss in cross]
-    cross_north = [row_points(*reversed(truss[1][1:]), subdivisions) for truss in cross]
+    def rows(start, end):
+        if row_fractions is None:
+            return row_points(start, end, subdivisions)
+        a, b = np.array(start), np.array(end)
+        return [point(a + fraction*(b-a)) for fraction in row_fractions]
+
+    hip_rows = [rows(*line) for line in hip_lines]
+    cross_south = [rows(*truss[0][1:]) for truss in cross]
+    cross_north = [rows(*reversed(truss[1][1:])) for truss in cross]
 
     # Each bay is between downslope supports. The purlin rows are parallel to the eave.
     faces = {
@@ -127,7 +134,7 @@ def layout(data, end_rafter_stations=None, subdivisions=ROWS, deck_cells=None, *
         lines, _ = faces[side]
         heel = point((lines[0][0][0], station, lines[0][0][2]))
         peak = lines[0][-1]
-        lines.insert(1, row_points(heel, peak, subdivisions))
+        lines.insert(1, rows(heel, peak))
         main.append(Bar(f'{side} end rafter', 'end_rafter', heel, peak))
         seat = point((*heel[:2], bottom_z))
         main.append(Bar(f'{side} end rafter', 'seat', seat, heel))

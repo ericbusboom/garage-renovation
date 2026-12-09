@@ -94,7 +94,7 @@ def display_rows(frame, cuts, added_frame=()):
 
 
 def write_scad(path, frame, cuts, *, added_frame=(), hidden_frame=(), north_door=None,
-               southeast=None):
+               southeast=None, steel_fascia=None):
     values = {
         'existing_width': existing.W,
         'existing_length': existing.L,
@@ -111,6 +111,8 @@ def write_scad(path, frame, cuts, *, added_frame=(), hidden_frame=(), north_door
                       for row in display_rows(frame, cuts, added_frame))
     data.append(f'frame_members = [\n{rows}\n];')
     data.append(f'frame_hidden = {json.dumps(sorted(hidden_frame))};')
+    if steel_fascia is not None:
+        data.append(f'steel_fascia = {json.dumps(steel_fascia)};')
     if north_door is not None:
         data.append(f'north_door_trial = {json.dumps(north_door)};')
     if southeast is not None:
@@ -224,12 +226,16 @@ def mural_uv(vertices, image):
 
 
 def export_models(openscad, model, output, frame, cuts, view_id='accepted', results=None, view_details=None,
-                  *, added_info=None, hidden_frame=(), classes=None, south_entry=None):
+                  *, added_info=None, hidden_frame=(), classes=None, south_entry=None,
+                  steel_fascia=False):
     layout = layout_catalogue(openscad, model)
     if not layout:
         raise SystemExit('No OpenSCAD layout parts found')
     added_info = added_info or {}
     parts = [part for part in PARTS if not added_info or part.category != 'frame'] + layout
+    if steel_fascia:
+        parts = [Part('Upper roof soffit', 'roofs', 'roof', part.color, piece=part.piece)
+                 if part.piece == 'roof-trim' else part for part in parts]
     if south_entry:
         parts = [part for part in parts if part.kind != 'doors'] + [
             Part('North doors', 'doors', 'doors', '#738ea9', piece='north-doors'),

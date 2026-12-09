@@ -37,8 +37,8 @@ class TrialCap(roof.Cap):
     pinned_roles = roof.Cap.pinned_roles | {'chord_brace'}
 
     def __init__(self, openscad, *, bridge=False, tubes=False, seat_ridge=False, upper_restraint=False,
-                 closed_sections=False, light_closed=False):
-        super().__init__(openscad)
+                 closed_sections=False, light_closed=False, row_fractions=None):
+        super().__init__(openscad, row_fractions=row_fractions)
         self.tubes = tubes
         self.seat_ridge = seat_ridge
         self.closed_sections = closed_sections

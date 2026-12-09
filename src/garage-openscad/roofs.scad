@@ -8,7 +8,8 @@ soffit_thickness = 0.75;
 fascia_depth = 4;
 fascia_thickness = 1;
 
-function flat_roof_top() = max([for (id = ["R-W3", "R-W4", "E.top", "W.top"]) steel_top(id)]);
+function flat_roof_top() = is_undef(steel_fascia) ?
+    max([for (id = ["R-W3", "R-W4", "E.top", "W.top"]) steel_top(id)]) : steel_fascia[0];
 function plan_corners(x0, x1, y0, y1) = [[x0,y0], [x1,y0], [x1,y1], [x0,y1]];
 function roof_west() = member_start("BW").x - post_half;
 function roof_east() = member_start("BE.upper").x + post_half;
@@ -31,7 +32,8 @@ function hip_cap_points() =
     let(offset = soffit_overhang + fascia_thickness,
         x0 = roof_west() - offset, x1 = roof_east() + offset,
         y0 = roof_clerestory() - post_half - offset, y1 = roof_north() + offset,
-        eave = flat_roof_top() + fascia_depth, ridge = eave + hip_rise,
+        eave = is_undef(steel_fascia) ? flat_roof_top() + fascia_depth : steel_fascia[1],
+        ridge = eave + hip_rise,
         half = min(x1-x0, y1-y0) / 2, xm = (x0+x1) / 2, ym = (y0+y1) / 2,
         along_x = x1-x0 > y1-y0)
     [[x0,y0,eave], [x1,y0,eave], [x1,y1,eave], [x0,y1,eave],
@@ -85,8 +87,9 @@ module garage_roofs(id) {
     }
     if (id == "" || id == "roof-trim") {
         roof_ring(west,east,clerestory-post_half,north,soffit_overhang,soffit_thickness);
-        roof_ring(west-soffit_overhang,east+soffit_overhang,clerestory-post_half-soffit_overhang,
-                  north+soffit_overhang,fascia_thickness,fascia_depth);
+        if (is_undef(steel_fascia))
+            roof_ring(west-soffit_overhang,east+soffit_overhang,clerestory-post_half-soffit_overhang,
+                      north+soffit_overhang,fascia_thickness,fascia_depth);
     }
     if (id == "" || id == "skylight") {
         roof_panel([apex,sw,se], skylight_thickness);
