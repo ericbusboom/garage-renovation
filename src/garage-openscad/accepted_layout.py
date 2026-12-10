@@ -73,7 +73,7 @@ def shed_frame(frame, layout, *, flange_bearings=False):
                 west_beam_section=section.name)
 
 
-def build_accepted_layout(openscad, output, *, level_end_rafters=True):
+def build_accepted_layout(openscad, output, *, level_end_rafters=True, upper_north_brace=False):
     sys.path.insert(0, str(ROOT / 'studies/20261209.08-w-beam-roof-fascia'))
     from roof_fascia import FasciaCap, FasciaLoads, solve, write_view
 
@@ -114,10 +114,14 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=True):
     layout = json.loads(DATA.read_text())
     doors, shed = {}, {}
     version = VERSION if not level_end_rafters else 'level-end-rafters-20261209'
+    if upper_north_brace:
+        version = 'upper-north-brace-20261209'
 
     def prepare(frame):
         doors.update(north_doors.align(frame, roof.bearing_axis))
         shed.update(shed_frame(frame, layout, flange_bearings=True))
+        if upper_north_brace:
+            north_doors.raise_northwest_brace(frame)
         frame.version = version
 
     cap = FasciaCap(openscad, 'W8X24', 'W8X24', heels_on_girders=True, crossbar_station=.5,
@@ -143,8 +147,9 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=True):
     if level_end_rafters:
         soft = analyze('analysis-soft-deck-linear.json', second_order=False, deck_shear=5_000, mesh=24)
         factor = min(soft['elastic_buckling_factors'].values())
-        details = {'sub': 'Accepted W8×24 roof with level end rafters · 96 mph Exposure B',
-                   'initialColor': 'utilisation'}
+        description = ('Accepted W8×24 roof · BR-N-2 at the second floor' if upper_north_brace
+                       else 'W8×24 roof with level end rafters · Ground-floor BR-N-2')
+        details = {'sub': f'{description} · 96 mph Exposure B', 'initialColor': 'utilisation'}
         if factor < 1:
             details['sub'] += f' · Softer-deck buckling flag ({factor:.2f}×)'
 
@@ -160,7 +165,7 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=True):
     display = {row[0]: row for row in [*cad.frame_data(cap.frame, cap.cuts), *geometry['steel'], west]
                if row[0] not in cap.removed}
     geometry.update(units='in', frame_version=version,
-                    status=('accepted geometry, preliminary analysis' if level_end_rafters
+                    status=('accepted geometry, preliminary analysis' if upper_north_brace
                             else 'previous geometry, preliminary analysis'),
                     southeast=layout, north_doors=doors, shed_framing=shed,
                     members={name: dict(start=row[1], end=row[2], family=row[3],

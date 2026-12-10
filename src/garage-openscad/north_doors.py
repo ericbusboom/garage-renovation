@@ -59,3 +59,21 @@ def align(frame, bearing_axis):
 
 def wall_dimensions(doors):
     return [doors[key] for key in ('lower_left_in', 'lower_right_in', 'lower_half_seam_in')]
+
+
+def raise_northwest_brace(frame):
+    """Translate BR-N-2 one story and connect it to the existing upper posts."""
+    member = 'BR-N-2'
+    east_base, west_loft = frame.members[member]['nodes']
+    east_loft = frame.members['N1']['nodes'][1]
+    rise = frame.xyz(east_loft)[2] - frame.xyz(east_base)[2]
+    x, y, z = frame.xyz(west_loft)
+    west_upper = completion._split(frame, 'W4', (x, y, z + rise), 'BR-N-2 upper W4 joint')
+
+    # Retain the old crossing station as a mesh node on BR-N-1 and remove
+    # the relocated brace's former release at that station.
+    frame.segments = [(m, a, b) for m, a, b in frame.segments if m != member]
+    frame.segments.append((member, east_loft, west_upper))
+    frame.members[member].update(nodes=[east_loft, west_upper],
+                                 note='Upper northwest bay, falling east; translated one story')
+    frame.pinned_ends = [(m, node) for m, node in frame.pinned_ends if m != member]

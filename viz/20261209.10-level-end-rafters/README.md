@@ -32,5 +32,5 @@ attachment, the connections, and the foundations require verification.
 Rebuild using the [garage OpenSCAD environment](../../src/garage-openscad/README.md).
 
 ```sh
-python src/garage-openscad/build.py /tmp/garage-accepted
+python src/garage-openscad/build.py /tmp/garage-ground-floor-north-brace --ground-floor-north-brace
 ```

@@ -311,6 +311,8 @@ def main():
                           help='Build the accepted level end rafters (the default)')
     variants.add_argument('--sloped-end-rafters', dest='level_end_rafters', action='store_false',
                           help='Rebuild the previous W8×24 roof with sloped end rafters')
+    variants.add_argument('--ground-floor-north-brace', action='store_true',
+                          help='Rebuild the previous level-end-rafter layout with ground-floor BR-N-2')
     parser.set_defaults(level_end_rafters=True)
     args = parser.parse_args()
     output = args.output.resolve()
@@ -318,7 +320,8 @@ def main():
 
     if not args.flat_cap:
         from accepted_layout import build_accepted_layout
-        build_accepted_layout(args.openscad, output, level_end_rafters=args.level_end_rafters)
+        build_accepted_layout(args.openscad, output, level_end_rafters=args.level_end_rafters,
+                              upper_north_brace=args.level_end_rafters and not args.ground_floor_north_brace)
         return
 
     frame, _, info = lean_to_rafters.build()

@@ -23,5 +23,5 @@ finding remains open.
 Rebuild using the [garage OpenSCAD environment](../../src/garage-openscad/README.md).
 
 ```sh
-python src/garage-openscad/build.py /tmp/garage-level-ends
+python src/garage-openscad/build.py /tmp/garage-level-ends --ground-floor-north-brace
 ```
