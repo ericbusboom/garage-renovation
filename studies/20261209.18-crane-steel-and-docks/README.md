@@ -2,7 +2,7 @@
 
 **December 9, 2026 · Sizing trial**
 
-[Member and dock plan](../../viz/20261209.18-crane-steel-and-docks/dock-plan.svg) · [Dock receiver section](../../viz/20261209.18-crane-steel-and-docks/dock-detail.svg) · [Analysis releases](../../viz/20261209.18-crane-steel-and-docks/README.md)
+[3D crane and docking study](../../viz/20261209.18-crane-steel-and-docks/garage-3d.html) · [Member and dock plan](../../viz/20261209.18-crane-steel-and-docks/dock-plan.svg) · [Dock receiver section](../../viz/20261209.18-crane-steel-and-docks/dock-detail.svg) · [Analysis releases](../../viz/20261209.18-crane-steel-and-docks/README.md)
 
 ## Steel to use for the trial design
 
@@ -42,13 +42,20 @@ The combined vertical crane case gives **5,774 lb down on the front row** and **
 
 The W8×24 boom major-axis screening resistance is **78.8 kip-ft** using a 108 in assumed buckling length and Cb = 1.0, with the root restrained against twist. This is a sensitivity check, and the boom-to-crossmember connections must supply that restraint. The W10×22 crossmember screen is **97.5 kip-ft** with the compression flange restrained at the ends in either bending direction. The building cases test a centered split and 60/40 in each direction. They represent vertical equivalents on the runway axes, so the local dock horizontal load targets, bracket eccentricity, open-door wind and fabrication-dependent fatigue checks still need to be applied to the finished assembly.
 
+## Pick this up for detailed design
+
+The 3D study shows the selected sections, boom restraints and four dock locations. Use **Engage four docks at full extension** to show the receivers closed with the rear pins in place. Moving the carriage hides the engagement parts while the fixed upper-web reinforcement and moving tongues stay visible. The model treats the lower crosspieces and their cheeks as removable envelopes. Their open or stowed mechanism remains a design item.
+
+Start at the interfaces between the dock receiver, the W8×24 upper webs and the end-truck crossheads. Lay out the actual truck and wheel sweep, then size the receiver attachments, shear keys and weld groups for the targets above. Resolve the pin fit and retention as part of the same model. The study geometry records the work points and force directions for that next pass.
+
 ## Rebuild
 
-Use the garage [PyNite and OpenSCAD environment](../../src/garage-openscad/README.md).
+Use Python with ReportLab for the viewer generator and the garage [PyNite and OpenSCAD environment](../../src/garage-openscad/README.md).
 
 ```sh
 python studies/20261209.18-crane-steel-and-docks/size_crane.py --case center
 python studies/20261209.18-crane-steel-and-docks/size_crane.py --case west
 python studies/20261209.18-crane-steel-and-docks/size_crane.py --case east
 python studies/20261209.18-crane-steel-and-docks/draw_docks.py
+python studies/20261209.18-crane-steel-and-docks/build_view.py
 ```
