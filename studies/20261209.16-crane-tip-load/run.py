@@ -118,14 +118,15 @@ def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_overr
             self.probes[fascia_probe] = ("R-W4", "door center")
             CraneLoads.instance = self
 
-    print(f"{name} ({'zero' if baseline else '2,000'} lb at tip)", flush=True)
+    loaded = demand.get("total_modeled_vertical_lb", demand["tip_load_lb"])
+    print(f"{name} ({0 if baseline else loaded:,.0f} lb total crane case)", flush=True)
     result = solve(cap, second_order=second, deck_shear=deck, mesh=mesh,
                    load_builder=CraneLoads, roof_live_share=False)
     assert result["stable"]
     assert set(result["members"]) == set(json.loads((MODEL_FILES / reference).read_text())["members"])
     assert max(abs(v) for case in result["force_balance_residual_lb_pynite_xyz"].values() for v in case) < .2
     if not baseline:
-        assert result["applied"]["H"]["fy"] == -TIP_LB
+        assert math.isclose(result["applied"]["H"]["fy"], -loaded, abs_tol=.051)
     builder = CraneLoads.instance
     model = builder.model
 
