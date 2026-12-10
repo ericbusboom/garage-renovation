@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -39,6 +40,23 @@ def export_parts(openscad, layout):
             openscad, model, directory / f"{part.piece}.stl", part)) for part in PARTS}
 
 
+def export_walls(openscad, geometry):
+    from accepted_layout import accepted_analysis_model
+    from north_doors import wall_dimensions
+
+    cap, *_ = accepted_analysis_model(openscad, upper_north_brace=True)
+    part = next(part for part in cad.PARTS if part.name == "Walls")
+    with TemporaryDirectory(prefix="garage-utility-walls-") as temp:
+        directory = Path(temp)
+        model = directory / "garage.scad"
+        cad.write_scad(model, cap.frame, cap.cuts, southeast=geometry["southeast"],
+                       north_door=wall_dimensions(geometry["north_doors"]),
+                       added_frame=geometry["steel"], hidden_frame=cap.removed,
+                       steel_fascia=(geometry["fascia_top_in"], geometry["hip_eave_in"],
+                                     geometry["fascia_supports"], geometry["transverse_girders"]))
+        return cad.pack_mesh(part, cad.export_stl(openscad, model, directory / "walls.stl", part))
+
+
 def build(openscad, output):
     layout = json.loads(CONFIG.read_text())
     geometry = json.loads((BASE / "geometry.json").read_text())
@@ -46,8 +64,15 @@ def build(openscad, output):
     geometry["southeast"]["layout"] = [
         row for row in geometry["southeast"]["layout"] if row[0] not in obsolete
     ]
+    shed = geometry["southeast"]["shed"]
+    shed["west_wall_inset_in"] = layout["shed_west_wall_inset"]
+    west_inside = geometry["southeast"]["door"]["east_jamb"] + shed["wall_thickness"] + shed["west_wall_inset_in"]
+    counter = layout["counter"]
+    if not (math.isclose(counter["return_origin"][0], west_inside)
+            and math.isclose(west_inside + counter["return_size"][0], counter["east_origin"][0])):
+        raise ValueError("Counter return does not span from the west wall to the east counter")
     geometry["utility_layout"] = {key: value for key, value in layout.items() if key != "remove"}
-    geometry["status"] = "accepted utility layout; retained preliminary sliding-tube crane analysis"
+    geometry["status"] = "accepted utility and enclosure layout; earlier preliminary sliding-tube crane analysis"
     page = (BASE / "garage-3d.html").read_text()
     payload = PAYLOAD.search(page)
     if payload is None:
@@ -59,7 +84,9 @@ def build(openscad, output):
     for name in obsolete:
         del meshes[name]
     meshes.update(export_parts(openscad, layout))
-    view["sub"] = "Accepted assembly · sliding-tube crane · updated shed and loft utilities"
+    meshes["Walls"] = export_walls(openscad, geometry)
+    view["sub"] = "Accepted assembly · inset shed wall · sliding-tube crane"
+    view["dims"] = "Structural colors use the preceding crane analysis. Shed wall support requires coordination."
     replacement = f"const MESH_Q={quantum}; const VIEW={json.dumps(view)}; const MESHES={json.dumps(meshes)};"
     page = page[:payload.start()] + replacement.replace("</", "<\\/") + page[payload.end()-len("</script>"):]
     page = page.replace('        <button class="btn" type="button" id="shed-view"',

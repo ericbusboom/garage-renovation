@@ -10,6 +10,7 @@ jamb_width = 2;
 cut_overlap = 0.01;
 revised_shed = !is_undef(southeast_door);
 
+function shed_west_inset() = is_undef(shed_west_wall_inset) ? 0 : shed_west_wall_inset;
 function shed_west_edge() = revised_shed ? southeast_door[1] : member_start("S1").x;
 
 function rectangle(a, b, sill, head) = [[a,sill], [b,sill], [b,head], [a,head]];
@@ -94,7 +95,7 @@ module garage_walls(kind="walls", id="") {
     upper_left = shifted_door ? lower_left : nm2+1.5;
     upper_right = shifted_door ? jamb-center_half : nm-1.5;
     upper_head = shifted_door ? loft_top+north_soffit : roof_top;
-    shed_west = shed_west_edge();
+    shed_west = shed_west_edge() + shed_west_inset();
     shed_east = max(member_start("S1").x, member_start("E-S2").x);
     shed_south = member_start("S1").y;
     wi = west + post_half;
@@ -136,7 +137,7 @@ module garage_walls(kind="walls", id="") {
         ["EU3", "walls", "x", euw, rectangle(clerestory, w3, loft_split, roof_top)],
         ["EU4", "walls", "x", euw, rectangle(w3, north, loft_split, roof_top)],
         ["SL1", "walls", "y", outside(w3 + post_half, -1), rectangle(west, 0, 0, loft_split)],
-        ["SL3", "walls", "y", outside(shed_south + shed_wall_thickness, -1), rectangle(shed_west, shed_east, 0, be_top)],
+        ["SL3", "walls", "y", outside(shed_south + shed_wall_thickness, -1), rectangle(shed_west + (shed_west_inset() > 0 ? cut_overlap : 0), shed_east, 0, be_top)],
         ["SU1", "walls", "y", outside(south + post_half, -1), rectangle(west, east_upper, loft_split, solar_soffit(south + post_half - wall_thickness))],
         ["SU8", "walls", "y", outside(s3 + post_half, -1),
          [[east_upper,loft_split], [ei,loft_split], [ei,lean_soffit(ei)], [east_upper,lean_soffit(east_upper)]]],
@@ -160,6 +161,10 @@ module garage_walls(kind="walls", id="") {
         panel("x", [shed_west, shed_west + southeast_wall_thickness],
               rectangle(shed_south, existing_south_thickness, 0,
                         member_start("Shed west beam").z - member_depth("Shed west beam") / 2));
+    if (revised_shed && shed_west_inset() > 0 && kind == "walls" && (id == "" || id == "shed-return"))
+        panel("y", [0, existing_south_thickness],
+              rectangle(southeast_door[1], shed_west + cut_overlap, 0,
+                        member_start("B-S").z - member_depth("B-S") / 2));
     if (revised_shed && kind == "doors" && (id == "" || id == "south-entry"))
         south_entry_leaf();
 

@@ -120,6 +120,8 @@ def write_scad(path, frame, cuts, *, added_frame=(), hidden_frame=(), north_door
         leaf = [door[key] for key in ('west_jamb', 'east_jamb', 'hinge_y', 'leaf_thickness')]
         data.append(f'southeast_door = {json.dumps(leaf)};')
         data.append(f'southeast_wall_thickness = {southeast["shed"]["wall_thickness"]};')
+        if 'west_wall_inset_in' in southeast['shed']:
+            data.append(f'shed_west_wall_inset = {southeast["shed"]["west_wall_inset_in"]};')
         data.append(f'southeast_items = {json.dumps(southeast["layout"])};')
     data.append(f'frame_decks = {json.dumps([[d["name"], d["x"], d["y"]] for d in frame.decks])};')
     path.write_text('\n\n'.join([

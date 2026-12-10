@@ -22,11 +22,20 @@ def shed(ax):
     east = x + c["east_size"][0]
     front = y + c["return_size"][1]
     end = y + c["east_size"][1]
-    box(ax, HINGE, SOUTH, EAST - HINGE, -SOUTH, FLOOR, z=0)
+    wall_start = west - WALL
+    inset = DATA["shed_west_wall_inset"]
+    assert math.isclose(wall_start - HINGE, inset)
+    box(ax, HINGE, SOUTH, inset, -SOUTH, "#f3e8d9", z=0)
+    box(ax, wall_start, SOUTH, EAST - wall_start, -SOUTH, FLOOR, z=0)
     box(ax, JAMB - 9, 0, EAST - JAMB + 9, 35, "#f5f7fa", z=0)
     box(ax, JAMB - 9, 0, 9, WALL, WALL_FILL)
-    box(ax, HINGE, SOUTH, WALL, -SOUTH + WALL, WALL_FILL)
-    box(ax, HINGE, SOUTH, EAST - HINGE, WALL, WALL_FILL)
+    box(ax, HINGE, 0, inset, WALL, "#cbd5e0", edge=GRAY)
+    box(ax, wall_start, SOUTH, WALL, -SOUTH + WALL, WALL_FILL)
+    box(ax, wall_start, SOUTH, EAST - wall_start, WALL, WALL_FILL)
+    box(ax, HINGE, SOUTH - WALL / 2, WALL, WALL, WALL_FILL, z=4)
+    ax.plot([HINGE + WALL]*2, [SOUTH + WALL/2, 0], color=GRAY, linestyle=":", linewidth=1)
+    dim(ax, HINGE+WALL, west, -73, TEAL)
+    text(ax, (HINGE+WALL+west)/2, -80, "Wall inset", TEAL, size=8)
     box(ax, east, SOUTH, WALL, 98, WALL_FILL)
     radius = HINGE - JAMB
     ax.add_patch(Arc((HINGE, 0), 2*radius, 2*radius, theta1=180, theta2=270,
@@ -67,7 +76,7 @@ def shed(ax):
     text(ax, sx + sw/2, 18, "From shop", TEAL, "bold", size=9)
     ax.annotate("", (sx + sw/2, front+2), (sx + sw/2, 11),
                 arrowprops=dict(arrowstyle="-|>", color=TEAL, linestyle="--"), zorder=6)
-    ax.set(xlim=(99, 255), ylim=(-81, 40), aspect="equal")
+    ax.set(xlim=(99, 255), ylim=(-84, 40), aspect="equal")
     ax.axis("off")
 
 
@@ -108,7 +117,8 @@ def main():
     fig.text(.574, .803, "Second floor · Stairwell partition", fontsize=15, weight="bold", color=INK)
     shed(fig.add_axes((.042, .147, .49, .64)))
     loft(fig.add_axes((.559, .147, .40, .64)))
-    fig.text(.056, .083, "56″ clear from west wall to east counter.", fontsize=10, color=TEAL)
+    clear_width = DATA["counter"]["return_size"][0]
+    fig.text(.056, .083, f"{clear_width:g}″ clear from inset west wall to east counter.", fontsize=10, color=TEAL)
     fig.text(.574, .083, "Dashed outlines show the 36″ plan allowance.", fontsize=10, color=TEAL)
     fig.text(.056, .044, "Equipment envelopes and working areas are for coordination.", fontsize=8.5, color=GRAY)
     fig.savefig(ROOT / "plans/shed-and-loft-utilities.png", dpi=160)

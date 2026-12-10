@@ -6,7 +6,7 @@
 
 The east counter wraps onto the south wall with a 24 in. deep return. The sink faces north, at the end of the straight south approach from the shop. The 20 in. water heater envelope moves beneath the southeast corner. The server cabinet is centered above the heater with its open front facing northwest at 45° to both walls. It uses the trial 22 in. wide × 11 in. deep × 24 in. high envelope, with its bottom at 76 in. above the floor and the door omitted. The modeled envelope leaves about ⅓ in. to each inside corner wall. Check the actual rack envelope, mount, wiring access, heater replacement access, and exposure to heat or water at that location.
 
-The shed uses the accepted post and wall lines, with 56 in. from the west inside face to the east counter. The earlier eastward wall-shift study depended on accommodating the Powerwall in the shed. The post centers remain 63 in. south of the existing garage wall.
+The shed west wall shifts 18.4 in. east as shown in the [L-shaped counter study](../20261210.06-l-shaped-shed-counter/README.md). A short return closes the gap from the existing door jamb to the wall. The south wall starts at the narrower shed corner. The sink cabinet and counter shorten to the new inside face, giving 37.6 in. of clear width beside the east counter. The slab and steel from the preceding release remain displayed, including the S1 post outside the inset wall. The structural connection and support of the shifted enclosure still require coordination.
 
 ## Loft
 
