@@ -1,5 +1,7 @@
 # Accepted drawings
 
+- [Shed and loft utilities](shed-and-loft-utilities.png) · Selected December 10, 2026. The shed has an L-shaped counter with a corner heater and diagonal server cabinet above. The panel and Powerwall move to the loft stairwell partition. [Accepted 3D release](../viz/20261210.05-accepted-utility-layout/README.md)
+
 - [Southeast entry and shed utility layout](southeast-entry-utility.png) ·
   Design layout accepted December 9, 2026. The drawing shows the 40-inch
   outward-swinging entry, relocated S1 framing, and west-wall equipment

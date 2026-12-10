@@ -11,12 +11,12 @@ the largest version number or newest modification time. The current accepted lay
 - [Latest structural frame](latest/garage-3d.html)
 - [Release notes](latest/README.md)
 - [Display geometry](latest/geometry.json)
-- [Whole-garage PyNite analysis](latest/analysis.json)
+- [Whole-garage PyNite analysis](20261210.04-accepted-sliding-tube-crane/analysis.json)
 - [Structural screening for the earlier decked roof](20261207.09-accepted-decked-garage/README.md)
 
 The [accepted garage assembly](latest/garage-3d.html) uses
 OpenSCAD and three.js for category visibility, sections, and measurement.
-Its sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
+Use **Southeast shed** and **Loft utilities** for the updated equipment locations. Its sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
 frame and the 2,000 lb static force arrows.
 The [previous assembly](20261207.02-openscad-garage/garage-3d.html) retains the flat cap framing. The
 [model registry](assembly-models.json) links the accepted assembly and separate
