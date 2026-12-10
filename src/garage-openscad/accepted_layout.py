@@ -73,9 +73,10 @@ def shed_frame(frame, layout, *, flange_bearings=False):
                 west_beam_section=section.name)
 
 
-def build_accepted_layout(openscad, output, *, level_end_rafters=True, upper_north_brace=False):
+def accepted_analysis_model(openscad, *, level_end_rafters=True, upper_north_brace=False):
+    """Build the selected frame and its accepted load builder without exporting CAD."""
     sys.path.insert(0, str(ROOT / 'studies/20261209.08-w-beam-roof-fascia'))
-    from roof_fascia import FasciaCap, FasciaLoads, solve, write_view
+    from roof_fascia import FasciaCap, FasciaLoads
 
     class AcceptedLoads(FasciaLoads):
         def __init__(self, *args, brace_mesh=None, **kwargs):
@@ -128,6 +129,14 @@ def build_accepted_layout(openscad, output, *, level_end_rafters=True, upper_nor
                     prepare_frame=prepare, level_end_rafters=level_end_rafters)
     doors['roof_axis_in'] = cap.fascia_soffit + cap.fascia_section.d/2
     doors['roof_bearing_in'] = cap.fascia_soffit
+
+    return cap, AcceptedLoads, layout, doors, shed, version
+
+
+def build_accepted_layout(openscad, output, *, level_end_rafters=True, upper_north_brace=False):
+    cap, AcceptedLoads, layout, doors, shed, version = accepted_analysis_model(
+        openscad, level_end_rafters=level_end_rafters, upper_north_brace=upper_north_brace)
+    from roof_fascia import solve, write_view
 
     def analyze(filename, *, second_order, deck_shear, mesh):
         print(f'Accepted garage: deck {deck_shear/1000:g} kip/in, second order {second_order}', flush=True)

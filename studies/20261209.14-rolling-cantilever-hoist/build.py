@@ -7,10 +7,6 @@ import re
 import struct
 from pathlib import Path
 
-from reportlab import rl_config
-from reportlab.lib.colors import HexColor
-from reportlab.pdfgen.canvas import Canvas
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BASE = ROOT / "viz/20261209.13-upper-north-brace"
@@ -182,6 +178,10 @@ def build_viewer():
 
 
 def build_sheet():
+    from reportlab import rl_config
+    from reportlab.lib.colors import HexColor
+    from reportlab.pdfgen.canvas import Canvas
+
     rl_config.useA85 = False
     c = Canvas(str(OUT / "rolling-cantilever-hoist.pdf"), pagesize=(936, 648), invariant=True)
     c.setTitle("North loft rolling cantilever hoist")

@@ -277,7 +277,7 @@ class FasciaLoads(roof.CoupledLoads):
                 self._point(node.name, 'MZ', -offset*force[0]*half_share, case)
 
 
-def solve(cap, *, second_order, deck_shear, mesh, load_builder=FasciaLoads):
+def solve(cap, *, second_order, deck_shear, mesh, load_builder=FasciaLoads, roof_live_share=True):
     combos = roof.loads.strength_combos(roof.loads.DESIGN_LIVE_CASE)
     service = roof.loads.service_combos(roof.loads.DESIGN_LIVE_CASE)
 
@@ -312,6 +312,7 @@ def solve(cap, *, second_order, deck_shear, mesh, load_builder=FasciaLoads):
                   level_end_rafters=cap.level_end_rafters)
     if not second_order:
         output['elastic_buckling_factors'] = stability_factors(model)
+    if not second_order and roof_live_share:
         builder._cap_gravity(roof.loads.ROOF_LIVE, EAVE_CASE)
         model.add_load_combo(EAVE_CASE, {EAVE_CASE: 1}, combo_tags=[EAVE_CASE])
         model.analyze_linear(combo_tags=[EAVE_CASE], check_stability=True)
