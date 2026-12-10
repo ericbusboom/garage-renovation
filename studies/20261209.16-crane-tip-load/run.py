@@ -93,7 +93,7 @@ def governing_mode(model, factors):
                                         for v, n in largest])
 
 
-def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_override=None):
+def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_override=None, additional_members=()):
     from roof_fascia import solve
     import coupled_roof as roof
 
@@ -109,7 +109,12 @@ def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_overr
                 for row, station in ends.items():
                     x, y = station["x"], station["y"]
                     node = f"{member} crane {row}"
-                    self.model.add_node(node, *roof.frame.to_fe((x, y, z)))
+                    point = roof.frame.to_fe((x, y, z))
+                    if node in self.model.nodes:
+                        existing = self.model.nodes[node]
+                        assert math.dist((existing.X, existing.Y, existing.Z), point) < 1e-7
+                    else:
+                        self.model.add_node(node, *point)
                     if not baseline:
                         self._point(node, "FY", station["force_z_lb"], "H")
                     self.probes[node] = (member, row)
@@ -123,7 +128,8 @@ def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_overr
     result = solve(cap, second_order=second, deck_shear=deck, mesh=mesh,
                    load_builder=CraneLoads, roof_live_share=False)
     assert result["stable"]
-    assert set(result["members"]) == set(json.loads((MODEL_FILES / reference).read_text())["members"])
+    accepted_members = json.loads((MODEL_FILES / reference).read_text())["members"]
+    assert set(result["members"]) == (set(accepted_members) | set(additional_members))
     assert max(abs(v) for case in result["force_balance_residual_lb_pynite_xyz"].values() for v in case) < .2
     if not baseline:
         assert math.isclose(result["applied"]["H"]["fy"], -loaded, abs_tol=.051)
@@ -155,7 +161,9 @@ def solve_study(cap, accepted_loads, demand, name, *, baseline=False, mesh_overr
             moment_residual += moment + np.cross([node.X, node.Y, node.Z], force)
         assert max(abs(force_residual)) < .2 and max(abs(moment_residual)) < 20
         def row_movement(row):
-            return sum(isolated[f"{m} crane {row}"] for m in demand["reactions_on_building"]) / 2
+            values = [isolated[node] for node, (_, station) in builder.probes.items()
+                      if station.split()[0] == row]
+            return sum(values) / len(values)
 
         front, rear = row_movement("front"), row_movement("rear")
         tip_due_to_runways = front + (front - rear) * demand["tip_overhang_in"] / demand["wheelbase_in"]

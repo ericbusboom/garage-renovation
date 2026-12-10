@@ -1,0 +1,6384 @@
+{
+  "frame_version": "three-girder-center-runway-20261210",
+  "live_case": "L100",
+  "exposure": "B",
+  "members": {
+    "B-1": {
+      "member": "B-1",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 243.75,
+      "weight": 325.590525,
+      "dcr": 0.505343911410394,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -723.3576785316507,
+      "Mz": -428419.863957866,
+      "My": -2037.3078435360615,
+      "V": -41.40311829697009,
+      "slenderness": 46.57179818887452,
+      "Lb": 36.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "B-1A": {
+      "member": "B-1A",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 281.5,
+      "weight": 376.01531400000005,
+      "dcr": 0.7694809817438765,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -497.7086513194272,
+      "Mz": -593489.6782926044,
+      "My": -2148.1317119941923,
+      "V": -699.2101017695796,
+      "slenderness": 67.24549706438451,
+      "Lb": 51.980769230769226,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "B-2": {
+      "member": "B-2",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 281.5,
+      "weight": 376.01531400000005,
+      "dcr": 0.5977624089867786,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -489.550014686308,
+      "Mz": -511420.1602449028,
+      "My": -1964.7529960716201,
+      "V": -325.5942433018124,
+      "slenderness": 46.57179818887452,
+      "Lb": 36.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "B-N": {
+      "member": "B-N",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 281.5,
+      "weight": 376.01531400000005,
+      "dcr": 0.24655679061012356,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -825.5577793672777,
+      "Mz": 6092.205033129818,
+      "My": 24134.63584129219,
+      "V": 313.31133004125684,
+      "slenderness": 46.57179818887452,
+      "Lb": 36.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "B-S": {
+      "member": "B-S",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 281.5,
+      "weight": 376.01531400000005,
+      "dcr": 0.36021688127847407,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -465.5727464884867,
+      "Mz": -99240.310990122,
+      "My": -24955.6801623925,
+      "V": 3043.0035992239345,
+      "slenderness": 48.83570504527814,
+      "Lb": 37.75,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "B-SO": {
+      "member": "B-SO",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 281.5,
+      "weight": 376.01531400000005,
+      "dcr": 0.36354680478523194,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY+]",
+      "P": 646.5941202783633,
+      "Mz": 23875.97336218357,
+      "My": -20472.75784290534,
+      "V": -356.12618138503876,
+      "slenderness": 263.2600258732212,
+      "Lb": 203.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": [
+        "KL/r = 263 exceeds 200"
+      ]
+    },
+    "BE": {
+      "member": "BE",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W14X22",
+      "length": 331.0,
+      "weight": 609.226684,
+      "dcr": 0.4675017587167935,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 757.077022091952,
+      "Mz": 466989.82186850446,
+      "My": -16040.080710169728,
+      "V": 9868.767400512812,
+      "slenderness": 79.8076923076923,
+      "Lb": 83.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BE.upper": {
+      "member": "BE.upper",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W6X8.5",
+      "length": 265.5006082692382,
+      "weight": 189.74585071299305,
+      "dcr": 0.3344584410220987,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -7100.277591390077,
+      "Mz": -10817.947819664269,
+      "My": -10702.07424086984,
+      "V": 100.0557900060415,
+      "slenderness": 128.08988764044943,
+      "Lb": 114.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-N-1": {
+      "member": "BR-N-1",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 134.84870225552785,
+      "weight": 41.058521860371556,
+      "dcr": 0.5207938015019834,
+      "mode": "compression",
+      "combo": "C7 0.9D+1.0E [EX-]",
+      "P": 6395.422795038516,
+      "Mz": -295.5810447880911,
+      "My": 5.4468533846496165e-11,
+      "V": 0.7961981310900422,
+      "slenderness": 139.7411703427459,
+      "Lb": 134.84870225552785,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-N-2": {
+      "member": "BR-N-2",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 134.84870225552785,
+      "weight": 41.058521860371556,
+      "dcr": 0.07847729256562852,
+      "mode": "compression",
+      "combo": "C7 0.9D+1.0E [EX+]",
+      "P": 1758.2833529207792,
+      "Mz": -343.42887378584544,
+      "My": -8.465025738519683e-14,
+      "V": 1.7763568394002505e-15,
+      "slenderness": 139.7411703427459,
+      "Lb": 134.84870225552785,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-NU-1": {
+      "member": "BR-NU-1",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 144.7780069839684,
+      "weight": 44.08178102736331,
+      "dcr": 0.08435908231238423,
+      "mode": "compression",
+      "combo": "C7 0.9D+1.0E [EX-]",
+      "P": 1616.4794961754558,
+      "Mz": -417.25472075885045,
+      "My": 1.525443615377479e-13,
+      "V": 0.0,
+      "slenderness": 150.0307218195764,
+      "Lb": 144.7780069839684,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-S-1": {
+      "member": "BR-S-1",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 146.28226139898166,
+      "weight": 44.53979405788805,
+      "dcr": 0.09038256013284175,
+      "mode": "compression",
+      "combo": "C5 0.9D+1.0W [WX-.pi]",
+      "P": 1686.315178582325,
+      "Mz": -468.50295874640994,
+      "My": 4.151800276619706e-13,
+      "V": 1.7763568394002505e-15,
+      "slenderness": 151.58955233801083,
+      "Lb": 146.28226139898166,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-S-2": {
+      "member": "BR-S-2",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 141.71979395977118,
+      "weight": 43.150621111046604,
+      "dcr": 0.09187255926252214,
+      "mode": "compression",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.ni]",
+      "P": 1761.2604132351144,
+      "Mz": -605.1874610824289,
+      "My": 7.674511875702468e-14,
+      "V": 3.552713678800501e-15,
+      "slenderness": 146.8615532624409,
+      "Lb": 141.71979395977118,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BR-W-2": {
+      "member": "BR-W-2",
+      "group": "Bracing",
+      "material": "steel",
+      "section": "HSS3X3X3/16",
+      "length": 139.80432754389258,
+      "weight": 75.03553113451672,
+      "dcr": 0.2947152514403405,
+      "mode": "H1-1a combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY+]",
+      "P": 8166.167224899724,
+      "Mz": -846.8611815084571,
+      "My": -1.9506626469595194e-09,
+      "V": -1.6356259285521584,
+      "slenderness": 122.51978391018271,
+      "Lb": 139.80432754389258,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BW": {
+      "member": "BW",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 331.0,
+      "weight": 442.1352360000001,
+      "dcr": 0.47580908220545515,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -7141.012176224788,
+      "Mz": -205972.99729281125,
+      "My": 12677.078345387039,
+      "V": 4608.911393346073,
+      "slenderness": 107.3738680465718,
+      "Lb": 83.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "BWI": {
+      "member": "BWI",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 265.5,
+      "weight": 354.64321800000005,
+      "dcr": 0.8961354287802069,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -564.2647923312497,
+      "Mz": -436677.1116029024,
+      "My": 18934.434890495788,
+      "V": 6166.670382707828,
+      "slenderness": 107.3738680465718,
+      "Lb": 83.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.bottom": {
+      "member": "CT.bottom",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 245.5,
+      "weight": 74.74945585772602,
+      "dcr": 0.13993556056576778,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -292.5774578374598,
+      "Mz": 2354.3104623454046,
+      "My": -3754.9678198120914,
+      "V": 99.40318725836136,
+      "slenderness": 42.40117102268691,
+      "Lb": 40.916666666666686,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.diag.E": {
+      "member": "CT.diag.E",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 46.36122319794429,
+      "weight": 14.11599269631332,
+      "dcr": 0.1629810146267489,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 6532.3587587031825,
+      "Mz": 1337.5696957341465,
+      "My": 2133.8912381448245,
+      "V": 42.77235749236845,
+      "slenderness": 56.22750633774219,
+      "Lb": 54.25892914816711,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.diag.W": {
+      "member": "CT.diag.W",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 46.36122319794429,
+      "weight": 14.11599269631332,
+      "dcr": 0.15851179046997732,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 6161.82011492536,
+      "Mz": 2067.8100674320285,
+      "My": -1419.8423281219461,
+      "V": 70.71078380396611,
+      "slenderness": 56.2275063377422,
+      "Lb": 54.25892914816712,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.mullion.1": {
+      "member": "CT.mullion.1",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 21.798839540179586,
+      "weight": 6.637276553801655,
+      "dcr": 0.13281241657134035,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -428.95750718046213,
+      "Mz": 5558.096435887133,
+      "My": -170.3406401521255,
+      "V": -466.05801626617335,
+      "slenderness": 36.92794558143868,
+      "Lb": 35.63506392859017,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.mullion.2": {
+      "member": "CT.mullion.2",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 21.798839540179586,
+      "weight": 6.637276553801655,
+      "dcr": 0.136269746759159,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -374.57011732217615,
+      "Mz": 5705.927940729526,
+      "My": 201.9038331978743,
+      "V": -445.34444894825003,
+      "slenderness": 36.92794558143868,
+      "Lb": 35.63506392859017,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.mullion.3": {
+      "member": "CT.mullion.3",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 21.798839540179586,
+      "weight": 6.637276553801655,
+      "dcr": 0.46388186612814547,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -472.2677221662098,
+      "Mz": 2292.6282932277327,
+      "My": -18189.239812255346,
+      "V": -184.7412348381363,
+      "slenderness": 36.92794558143868,
+      "Lb": 35.63506392859017,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.mullion.4": {
+      "member": "CT.mullion.4",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 21.798839540179586,
+      "weight": 6.637276553801655,
+      "dcr": 0.17382133225927016,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -388.91418570268894,
+      "Mz": -7537.487833396483,
+      "My": 39.397663633885344,
+      "V": 592.6569755103337,
+      "slenderness": 36.92794558143868,
+      "Lb": 35.63506392859017,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.mullion.5": {
+      "member": "CT.mullion.5",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "HSS2-1/2X2-1/2X1/8",
+      "length": 21.798839540179586,
+      "weight": 6.637276553801655,
+      "dcr": 0.15670885564007805,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -340.9346784242921,
+      "Mz": -6190.859968787097,
+      "My": 644.5669929899029,
+      "V": 512.130392303162,
+      "slenderness": 36.92794558143868,
+      "Lb": 35.63506392859017,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "CT.top": {
+      "member": "CT.top",
+      "group": "Clerestory",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 245.5,
+      "weight": 492.93650400000007,
+      "dcr": 0.15666688133304085,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 1677.9286349305762,
+      "Mz": -76032.28560870569,
+      "My": -6749.583810160944,
+      "V": -11.949488557493225,
+      "slenderness": 152.48447204968943,
+      "Lb": 245.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "Cross Center girder": {
+      "member": "Cross Center girder",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 197.0,
+      "weight": 395.5539360000001,
+      "dcr": 0.105750497563449,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -184.92887507233115,
+      "Mz": 75072.00552597475,
+      "My": 1115.7042442573875,
+      "V": 646.2379798925477,
+      "slenderness": 122.36024844720497,
+      "Lb": 197.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "Cross E girder": {
+      "member": "Cross E girder",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 197.0,
+      "weight": 395.5539360000001,
+      "dcr": 0.06665762288863389,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -3328.4924945966004,
+      "Mz": -38884.28454778946,
+      "My": -3204.093718128969,
+      "V": -480.379123402195,
+      "slenderness": 122.36024844720497,
+      "Lb": 197.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "Cross W girder": {
+      "member": "Cross W girder",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 197.0,
+      "weight": 395.5539360000001,
+      "dcr": 0.06675402972063027,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2616.076899293262,
+      "Mz": -41418.25204378764,
+      "My": -2337.3110799646847,
+      "V": 466.51757666499617,
+      "slenderness": 122.36024844720497,
+      "Lb": 197.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "DOOR-W": {
+      "member": "DOOR-W",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS6X2X1/4",
+      "length": 112.5,
+      "weight": 107.34364586955878,
+      "dcr": 0.21781842786813227,
+      "mode": "compression",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 8573.331399847762,
+      "Mz": -1.944701346230159e-13,
+      "My": 9.011935711414186e-15,
+      "V": -1.5749454870264157e-13,
+      "slenderness": 138.9636533684257,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E-N2": {
+      "member": "E-N2",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 112.5,
+      "weight": 137.01529586955888,
+      "dcr": 0.1686840653561513,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY+]",
+      "P": 1614.6048488707252,
+      "Mz": -1334.5299010636782,
+      "My": -56971.5891075641,
+      "V": 11.862488009454918,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E-S2": {
+      "member": "E-S2",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 112.5,
+      "weight": 137.01529586955888,
+      "dcr": 0.14532019128361906,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY-]",
+      "P": -3224.3377101947026,
+      "Mz": 622.3068159043539,
+      "My": 48276.99402858884,
+      "V": -5.531616141372036,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E-S3": {
+      "member": "E-S3",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 112.5,
+      "weight": 137.01529586955888,
+      "dcr": 0.3214034959369909,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 23843.058629552994,
+      "Mz": -38870.15236955301,
+      "My": 47633.67393786514,
+      "V": 345.51246550713796,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E.W3": {
+      "member": "E.W3",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 123.68,
+      "weight": 150.63157149464038,
+      "dcr": 0.5323899098185223,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -11887.964662414046,
+      "Mz": 10775.689807713941,
+      "My": -168300.42074713157,
+      "V": 834.002556726057,
+      "slenderness": 64.37896740817328,
+      "Lb": 124.25,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E.clerestory": {
+      "member": "E.clerestory",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 117.82,
+      "weight": 143.4945969720127,
+      "dcr": 0.4931846049579597,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 4220.417174056014,
+      "Mz": -9371.58304782174,
+      "My": -161410.9067819276,
+      "V": -451.8794425810065,
+      "slenderness": 64.37896740817328,
+      "Lb": 124.25,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E.slope": {
+      "member": "E.slope",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS3X3X1/8",
+      "length": 160.764565500684,
+      "weight": 59.54967650523457,
+      "dcr": 0.7425859409282111,
+      "mode": "H1-1a combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 16789.70835759943,
+      "Mz": 22955.767282592304,
+      "My": -1476.8675020823048,
+      "V": 618.5835769002564,
+      "slenderness": 70.2885026520628,
+      "Lb": 82.18188609549891,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "E.top": {
+      "member": "E.top",
+      "group": "Truss",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 197.0,
+      "weight": 395.5539360000001,
+      "dcr": 0.7019830040006554,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 1449.785906586355,
+      "Mz": -475902.89752457984,
+      "My": -17352.1447503557,
+      "V": -9259.542515521007,
+      "slenderness": 122.36024844720497,
+      "Lb": 197.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R01": {
+      "member": "LT.R01",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.10388694034386,
+      "weight": 12.906018844202027,
+      "dcr": 0.037322935631021535,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 78.18142817101747,
+      "Mz": -997.6958538154213,
+      "My": -0.0,
+      "V": -1.4210854715202004e-14,
+      "slenderness": 73.78257177019294,
+      "Lb": 56.12765819846508,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R02": {
+      "member": "LT.R02",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.17402821499614,
+      "weight": 12.922750444528946,
+      "dcr": 0.03605562529773026,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 10.579497403092361,
+      "Mz": -999.4270787717938,
+      "My": 1.403010452261713e-12,
+      "V": 1.4210854715202004e-14,
+      "slenderness": 73.87567088163638,
+      "Lb": 56.198480277179726,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R03": {
+      "member": "LT.R03",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.24422669761473,
+      "weight": 12.939495691326258,
+      "dcr": 0.04308600248049577,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 364.1404565395224,
+      "Mz": -1001.1616692024581,
+      "My": -0.0,
+      "V": 1.4210854715202004e-14,
+      "slenderness": 73.96885591556402,
+      "Lb": 56.2693677185906,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R04": {
+      "member": "LT.R04",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.046451000054676825,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 626.8253829161215,
+      "Mz": -950.4363946768149,
+      "My": 1.181401110460262e-12,
+      "V": -7.105427357601002e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R05": {
+      "member": "LT.R05",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03655413645041389,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -45.983959568112965,
+      "Mz": -1002.1971643753712,
+      "My": -8.370331150349448e-13,
+      "V": -8.526512829121202e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R06": {
+      "member": "LT.R06",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03651370596369392,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -42.9233419032316,
+      "Mz": -1002.197164375371,
+      "My": -8.676099397786941e-13,
+      "V": -9.947598300641403e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R07": {
+      "member": "LT.R07",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03648529647746103,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -40.772722841510486,
+      "Mz": -1002.1971643753712,
+      "My": -8.967380279677519e-13,
+      "V": -8.526512829121202e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R08": {
+      "member": "LT.R08",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03882846752616174,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 146.13628977205963,
+      "Mz": -1002.1971643753712,
+      "My": -9.070301550505568e-13,
+      "V": -8.526512829121202e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R09": {
+      "member": "LT.R09",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.045703041544678594,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 494.7494573600013,
+      "Mz": -1002.1971643753717,
+      "My": -7.998105958806277e-13,
+      "V": -7.105427357601002e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R10": {
+      "member": "LT.R10",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03597462130780512,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": 1.4162871492905964,
+      "Mz": -1002.1971643753722,
+      "My": -7.956929271197301e-13,
+      "V": -5.684341886080802e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R11": {
+      "member": "LT.R11",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.03603638904778468,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -6.790099315843577,
+      "Mz": -1002.1971643753726,
+      "My": -8.157136530695055e-13,
+      "V": -4.263256414560601e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "LT.R12": {
+      "member": "LT.R12",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 54.28609529778342,
+      "weight": 12.949483087303062,
+      "dcr": 0.036107838799506374,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]",
+      "P": -12.198898220131483,
+      "Mz": -1002.1971643753728,
+      "My": -8.335515103351104e-13,
+      "V": -2.842170943040401e-14,
+      "slenderness": 74.02443914366509,
+      "Lb": 56.311650826289004,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "N-M": {
+      "member": "N-M",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS3X3X1/8",
+      "length": 117.82,
+      "weight": 43.64234658300299,
+      "dcr": 0.12888087804809217,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": 1226.9190791724895,
+      "Mz": -97.63807714157832,
+      "My": -6885.194967989118,
+      "V": 5.594129863620652,
+      "slenderness": 100.76905965437084,
+      "Lb": 117.82,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "N1": {
+      "member": "N1",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 230.32,
+      "weight": 280.50989284157157,
+      "dcr": 0.09476202343554455,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 5779.76467951108,
+      "Mz": -22121.961582296834,
+      "My": 4599.4461944318355,
+      "V": -399.8153190978272,
+      "slenderness": 62.56547536850642,
+      "Lb": 120.75,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "N2": {
+      "member": "N2",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 230.32,
+      "weight": 280.50989284157157,
+      "dcr": 0.8083522874479596,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 13547.079469180197,
+      "Mz": -5213.0171979160095,
+      "My": -267316.81518999947,
+      "V": 114.28875249303186,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "R-W1": {
+      "member": "R-W1",
+      "group": "Roof",
+      "material": "steel",
+      "section": "W14X22",
+      "length": 245.5,
+      "weight": 451.85846200000003,
+      "dcr": 0.48116081109192377,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 1658.4080150332218,
+      "Mz": -142097.9139413404,
+      "My": -1142.4686982582145,
+      "V": 485.72158603068056,
+      "slenderness": 236.0576923076923,
+      "Lb": 245.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": [
+        "KL/r = 236 exceeds 200"
+      ]
+    },
+    "R-W4": {
+      "member": "R-W4",
+      "group": "Roof",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 245.49999999999997,
+      "weight": 492.936504,
+      "dcr": 0.1683741564876297,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 69.44381870560247,
+      "Mz": 99112.82977770141,
+      "My": 909.1628079172224,
+      "V": 4485.42678780946,
+      "slenderness": 152.4844720496894,
+      "Lb": 245.49999999999997,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "RS @ 129.67": {
+      "member": "RS @ 129.67",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 160.764565500684,
+      "weight": 38.34901019439754,
+      "dcr": 0.2914849676150421,
+      "mode": "flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -272.6875725945586,
+      "Mz": 7094.140981490047,
+      "My": 932.0582399295209,
+      "V": -437.36962927458063,
+      "slenderness": 211.3329412429055,
+      "Lb": 160.764565500684,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "RS @ 170.58": {
+      "member": "RS @ 170.58",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 160.764565500684,
+      "weight": 38.34901019439754,
+      "dcr": 0.36961811725742266,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 451.4151978569465,
+      "Mz": 8329.142773061254,
+      "My": -496.8137921823584,
+      "V": 448.15414369120066,
+      "slenderness": 211.33294124290552,
+      "Lb": 160.76456550068403,
+      "basis": "AISC 360-16 LRFD",
+      "flags": [
+        "KL/r = 211 exceeds 200"
+      ]
+    },
+    "RS @ 47.833": {
+      "member": "RS @ 47.833",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 160.764565500684,
+      "weight": 38.34901019439754,
+      "dcr": 0.2728191299168172,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 270.8292227678965,
+      "Mz": 6316.066166785996,
+      "My": 402.8032354136716,
+      "V": 395.3279822438422,
+      "slenderness": 211.3329412429055,
+      "Lb": 160.764565500684,
+      "basis": "AISC 360-16 LRFD",
+      "flags": [
+        "KL/r = 211 exceeds 200"
+      ]
+    },
+    "RS @ 6.9167": {
+      "member": "RS @ 6.9167",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 160.764565500684,
+      "weight": 38.34901019439754,
+      "dcr": 0.27239752262080413,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 286.9875260578676,
+      "Mz": 6052.268938123635,
+      "My": 601.9044278477046,
+      "V": 392.1180628662823,
+      "slenderness": 211.3329412429055,
+      "Lb": 160.764565500684,
+      "basis": "AISC 360-16 LRFD",
+      "flags": [
+        "KL/r = 211 exceeds 200"
+      ]
+    },
+    "RS @ 88.75": {
+      "member": "RS @ 88.75",
+      "group": "Rafters",
+      "material": "steel",
+      "section": "HSS2X2X1/8",
+      "length": 160.764565500684,
+      "weight": 38.34901019439754,
+      "dcr": 0.2694829353178772,
+      "mode": "flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -281.95437307810397,
+      "Mz": 6647.066567507205,
+      "My": 762.3010222663395,
+      "V": -431.88951722225204,
+      "slenderness": 211.3329412429055,
+      "Lb": 160.764565500684,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "S1": {
+      "member": "S1",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 106.5,
+      "weight": 129.70781342318242,
+      "dcr": 0.14264333616325658,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY-]",
+      "P": 2624.7405881471545,
+      "Mz": -1962.249948488497,
+      "My": 45851.548934836246,
+      "V": 18.424882145431898,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "S3": {
+      "member": "S3",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 50.61617832995324,
+      "weight": 61.64613910813243,
+      "dcr": 0.2853257583422365,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 12141.95195066509,
+      "Mz": -55970.256686308334,
+      "My": -34266.54093563462,
+      "V": 1488.2433796088267,
+      "slenderness": 22.05540146114577,
+      "Lb": 42.56644276651531,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "SW0": {
+      "member": "SW0",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 119.69973556343794,
+      "weight": 145.7839527442881,
+      "dcr": 0.20399720324277626,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 11445.486125476757,
+      "Mz": 6944.496651054552,
+      "My": 52327.01891461255,
+      "V": -61.72885912048491,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "Shed hinge post": {
+      "member": "Shed hinge post",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 106.5,
+      "weight": 129.70781342318242,
+      "dcr": 0.1491832206081299,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C6 1.2D+1.0E+1.0L [EY-]",
+      "P": 3260.6170256899204,
+      "Mz": 3752.973970350375,
+      "My": 45740.83909099625,
+      "V": -35.23919220986269,
+      "slenderness": 55.18197206414852,
+      "Lb": 106.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "Shed west beam": {
+      "member": "Shed west beam",
+      "group": "Beams",
+      "material": "steel",
+      "section": "W12X16",
+      "length": 65.5,
+      "weight": 87.49201800000002,
+      "dcr": 0.31214243350869786,
+      "mode": "flexure",
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -569.2045748467727,
+      "Mz": -15388.566446528139,
+      "My": -29373.028276026842,
+      "V": -258.82724783088673,
+      "slenderness": 84.73479948253558,
+      "Lb": 65.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W.rear.brace": {
+      "member": "W.rear.brace",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS3X3X1/8",
+      "length": 145.03795168799704,
+      "weight": 53.7242960045528,
+      "dcr": 0.6882644240190201,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -8318.52196161958,
+      "Mz": 31223.896576363255,
+      "My": -9092.659944220573,
+      "V": -4833.351302560123,
+      "slenderness": 127.7979777032736,
+      "Lb": 149.42242970852803,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W.slope": {
+      "member": "W.slope",
+      "group": "Truss",
+      "material": "steel",
+      "section": "HSS3X3X1/8",
+      "length": 160.764565500684,
+      "weight": 59.54967650523457,
+      "dcr": 0.31047530621915914,
+      "mode": "H1-1a combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 9236.822296955284,
+      "Mz": -4915.689421917754,
+      "My": 1323.472626007559,
+      "V": 40.24081650429591,
+      "slenderness": 70.2885026520628,
+      "Lb": 82.18188609549891,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W.top": {
+      "member": "W.top",
+      "group": "Truss",
+      "material": "steel",
+      "section": "W8X24",
+      "length": 197.0,
+      "weight": 395.5539360000001,
+      "dcr": 0.1986100666456519,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 4150.140983806427,
+      "Mz": 108929.77504659761,
+      "My": 11708.540868802724,
+      "V": -1402.9234618567978,
+      "slenderness": 122.36024844720497,
+      "Lb": 197.0,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W1": {
+      "member": "W1",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 50.61617832995324,
+      "weight": 61.64613910813243,
+      "dcr": 0.16460501653163587,
+      "mode": "H1-1b combined axial + flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 2881.8410774065374,
+      "Mz": 54814.238942029304,
+      "My": -535.1547933560105,
+      "V": -1765.5013697511354,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W2": {
+      "member": "W2",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 117.82,
+      "weight": 143.4945969720127,
+      "dcr": 0.38586612030496714,
+      "mode": "flexure",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -333.08375782425765,
+      "Mz": 31906.30348740401,
+      "My": -105535.20263542188,
+      "V": -335.3305325245709,
+      "slenderness": 58.29081556072027,
+      "Lb": 112.5,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W3": {
+      "member": "W3",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 236.18,
+      "weight": 287.6468673641993,
+      "dcr": 0.629474449070874,
+      "mode": "flexure",
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 2848.986925131014,
+      "Mz": -172530.41479062178,
+      "My": 48630.714539948705,
+      "V": -1435.9341452697379,
+      "slenderness": 64.08362727599896,
+      "Lb": 123.68,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "W4": {
+      "member": "W4",
+      "group": "Columns",
+      "material": "steel",
+      "section": "HSS5X5X1/4",
+      "length": 230.32,
+      "weight": 280.50989284157157,
+      "dcr": 0.06301551371683682,
+      "mode": "compression",
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 8973.080693903077,
+      "Mz": -2126.093535420334,
+      "My": 9335.395590722464,
+      "V": 18.8986092037363,
+      "slenderness": 62.56547536850642,
+      "Lb": 120.75,
+      "basis": "AISC 360-16 LRFD",
+      "flags": []
+    },
+    "loft bay 1 joist 1": {
+      "member": "loft bay 1 joist 1",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.261439859531654,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -616.6456424706407,
+      "Mz": -4266.870077464411,
+      "My": 2.3560327664789453e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 10": {
+      "member": "loft bay 1 joist 10",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25984307934211154,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -52.025549645675426,
+      "Mz": -4240.8095768840785,
+      "My": 2.3687777286283016e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 11": {
+      "member": "loft bay 1 joist 11",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25991635248336686,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -23.371318214053506,
+      "Mz": -4242.005442634865,
+      "My": 2.3701938355337227e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 12": {
+      "member": "loft bay 1 joist 12",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.346427274417044,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 560.485796544837,
+      "Mz": -5653.920461384994,
+      "My": 2.3716099424391574e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 2": {
+      "member": "loft bay 1 joist 2",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614174495875578,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -111.31962447065764,
+      "Mz": -4266.504332470236,
+      "My": 2.357448873384436e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 3": {
+      "member": "loft bay 1 joist 3",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614014132569306,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -4.834138692401596,
+      "Mz": -4266.242609030557,
+      "My": 2.3588649802899336e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 4": {
+      "member": "loft bay 1 joist 4",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614043862708806,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 4.6956209188699285,
+      "Mz": -4266.291130569261,
+      "My": 2.3602810871954222e-14,
+      "V": -5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 5": {
+      "member": "loft bay 1 joist 5",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614199983615433,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 0.9565234158420465,
+      "Mz": -4266.545930134312,
+      "My": 2.3616971941009017e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 6": {
+      "member": "loft bay 1 joist 6",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.26144315100003135,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -3.9591171900407183,
+      "Mz": -4266.923796388356,
+      "My": 2.3631133010063745e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 7": {
+      "member": "loft bay 1 joist 7",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2603668985208757,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 8.97112041425214,
+      "Mz": -4249.358649637846,
+      "My": 2.3645294079118382e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 8": {
+      "member": "loft bay 1 joist 8",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25977277299371454,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 83.21042747562494,
+      "Mz": -4239.662131139698,
+      "My": 2.365945514817327e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 1 joist 9": {
+      "member": "loft bay 1 joist 9",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25979856058852474,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 142.7573217264815,
+      "Mz": -4240.08300161011,
+      "My": 2.36736162172282e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 1": {
+      "member": "loft bay 2 joist 1",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.261439859531654,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -324.7028271549525,
+      "Mz": -4266.870077464411,
+      "My": 4.735275843105576e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 10": {
+      "member": "loft bay 2 joist 10",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25984307934211137,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -26.28969623303529,
+      "Mz": -4240.809576884076,
+      "My": 4.734930937993921e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 11": {
+      "member": "loft bay 2 joist 11",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25991635248336686,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -77.88697450552249,
+      "Mz": -4242.005442634865,
+      "My": 4.734892615203722e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 12": {
+      "member": "loft bay 2 joist 12",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.346427274417044,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 683.7842557800099,
+      "Mz": -5653.920461384994,
+      "My": 4.734854292413513e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 2": {
+      "member": "loft bay 2 joist 2",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614174495875578,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -133.10517719583657,
+      "Mz": -4266.504332470236,
+      "My": 4.735237520315392e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 3": {
+      "member": "loft bay 2 joist 3",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614014132569306,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -23.852569544750462,
+      "Mz": -4266.242609030557,
+      "My": 4.7351991975252104e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 4": {
+      "member": "loft bay 2 joist 4",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614043862708806,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 0.9466515354563793,
+      "Mz": -4266.291130569261,
+      "My": 4.735160874735022e-14,
+      "V": -5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 5": {
+      "member": "loft bay 2 joist 5",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2614199983615433,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 1.711196523071343,
+      "Mz": -4266.545930134312,
+      "My": 4.7351225519448405e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 6": {
+      "member": "loft bay 2 joist 6",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.26144315100003135,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -0.418784730900038,
+      "Mz": -4266.923796388356,
+      "My": 4.735084229154661e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 7": {
+      "member": "loft bay 2 joist 7",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.26036689852087574,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 16.430323595613157,
+      "Mz": -4249.358649637847,
+      "My": 4.735045906364484e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 8": {
+      "member": "loft bay 2 joist 8",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.25977277299371454,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 54.41401710050407,
+      "Mz": -4239.662131139698,
+      "My": 4.735007583574302e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 2 joist 9": {
+      "member": "loft bay 2 joist 9",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.2597985605885247,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 65.62273850556089,
+      "Mz": -4240.083001610109,
+      "My": 4.7349692607841164e-14,
+      "V": 0.0,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 1": {
+      "member": "loft bay 3 joist 1",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.561503310114275,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -44.26080491276005,
+      "Mz": -9164.102507612231,
+      "My": -9.511237987037834e-14,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 10": {
+      "member": "loft bay 3 joist 10",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5608515345532966,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 23.57250673309506,
+      "Mz": -9153.465102729351,
+      "My": -9.529287329511757e-14,
+      "V": 5.684341886080802e-14,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 11": {
+      "member": "loft bay 3 joist 11",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5594080245394191,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 14.136246782198663,
+      "Mz": -9129.906071999423,
+      "My": -9.53135002827022e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 12": {
+      "member": "loft bay 3 joist 12",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5594278824319787,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 10.883642151357149,
+      "Mz": -9130.230165837738,
+      "My": -9.533412727028692e-14,
+      "V": 2.8421709430404007e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 13": {
+      "member": "loft bay 3 joist 13",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.559471102600873,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -1.0096541028414643,
+      "Mz": -9130.935547357329,
+      "My": -9.535475425787163e-14,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 14": {
+      "member": "loft bay 3 joist 14",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5595435328503164,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 114.01629523771497,
+      "Mz": -9132.117656560597,
+      "My": -9.537538124545639e-14,
+      "V": 0.0,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 15": {
+      "member": "loft bay 3 joist 15",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.7788755404049682,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -133.91830052411024,
+      "Mz": -12711.75995648247,
+      "My": -9.539600823304123e-14,
+      "V": 0.0,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 2": {
+      "member": "loft bay 3 joist 2",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.4187918859053191,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -52.49228351666132,
+      "Mz": -6834.958410149931,
+      "My": -9.512948051683383e-14,
+      "V": 0.0,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 3": {
+      "member": "loft bay 3 joist 3",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.44141682936815685,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -12.484969157919844,
+      "Mz": -7204.212335082591,
+      "My": -9.514848438202503e-14,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 4": {
+      "member": "loft bay 3 joist 4",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5616182880966328,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -75.88371801273591,
+      "Mz": -9165.979023738611,
+      "My": -9.51691113696097e-14,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 5": {
+      "member": "loft bay 3 joist 5",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5595401887661813,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -77.80551022912634,
+      "Mz": -9132.063078912957,
+      "My": -9.518973835719433e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 6": {
+      "member": "loft bay 3 joist 6",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5616161889863229,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -28.309832075426673,
+      "Mz": -9165.944764880813,
+      "My": -9.521036534477903e-14,
+      "V": 2.8421709430404007e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 7": {
+      "member": "loft bay 3 joist 7",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5616505077341173,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 2.7932360608936437,
+      "Mz": -9166.504869366496,
+      "My": -9.523099233236371e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 8": {
+      "member": "loft bay 3 joist 8",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5616884155246402,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 1.1134193170014133,
+      "Mz": -9167.123549384816,
+      "My": -9.525161931994833e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "loft bay 3 joist 9": {
+      "member": "loft bay 3 joist 9",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 83.0,
+      "weight": 16.698562499999998,
+      "dcr": 0.5617308463289,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 5.045811500172557,
+      "Mz": -9167.816047955552,
+      "My": -9.527224630753294e-14,
+      "V": 1.7053025658242404e-13,
+      "slenderness": 191.68028937095576,
+      "Lb": 83.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 10": {
+      "member": "shelf SH joist 10",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.3740485530289027,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 4.070375437010691,
+      "Mz": -6104.717854794617,
+      "My": -1.2314507066703155e-13,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 11": {
+      "member": "shelf SH joist 11",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37293109337077873,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 115.0911276773854,
+      "Mz": -6086.480179841133,
+      "My": -1.2312512260223258e-13,
+      "V": 1.1368683772161603e-13,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 12": {
+      "member": "shelf SH joist 12",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37299558089629625,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 272.6301340178823,
+      "Mz": -6087.532658577517,
+      "My": -1.2310517453743368e-13,
+      "V": 5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 13": {
+      "member": "shelf SH joist 13",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37330674098481653,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -74.4845051908128,
+      "Mz": -6092.610995420977,
+      "My": -1.2306466591793657e-13,
+      "V": 0.0,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 14": {
+      "member": "shelf SH joist 14",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37271030520803283,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -316.92919428869004,
+      "Mz": -6082.876772132888,
+      "My": -1.230172104080232e-13,
+      "V": 0.0,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 15": {
+      "member": "shelf SH joist 15",
+      "group": "Joists",
+      "material": "wood",
+      "section": "double 2x8 DF-L No.2",
+      "length": 68.5,
+      "weight": 27.5626875,
+      "dcr": 0.2586302078622606,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 1328.976663580624,
+      "Mz": -8442.029436772003,
+      "My": -9.837580391848798e-13,
+      "V": 5.684341886080802e-14,
+      "slenderness": 79.09698687897874,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 3": {
+      "member": "shelf SH joist 3",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.2960524307188829,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 33.49950018129642,
+      "Mz": -4831.769953739827,
+      "My": -1.2328470712062506e-13,
+      "V": -1.1368683772161603e-13,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 4": {
+      "member": "shelf SH joist 4",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.374408718744017,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -143.30282406109728,
+      "Mz": -6110.595995624032,
+      "My": -1.2326475905582606e-13,
+      "V": -5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 5": {
+      "member": "shelf SH joist 5",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37448869864097356,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -41.66528259056251,
+      "Mz": -6111.901320029171,
+      "My": -1.2324481099102707e-13,
+      "V": -5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 6": {
+      "member": "shelf SH joist 6",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.374581561962484,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 4.439204605413219,
+      "Mz": -6113.416910377776,
+      "My": -1.232248629262282e-13,
+      "V": 5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 7": {
+      "member": "shelf SH joist 7",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37467716499037235,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 3.7705776290989563,
+      "Mz": -6114.9772145324005,
+      "My": -1.2320491486142905e-13,
+      "V": 0.0,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 8": {
+      "member": "shelf SH joist 8",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.3747677460146761,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -0.7398900849917676,
+      "Mz": -6116.455556292835,
+      "My": -1.2318496679663002e-13,
+      "V": -5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "shelf SH joist 9": {
+      "member": "shelf SH joist 9",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 68.5,
+      "weight": 13.78134375,
+      "dcr": 0.37492733414062823,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -5.28715835042465,
+      "Mz": -6119.060139238081,
+      "My": -1.2316501873183072e-13,
+      "V": -5.684341886080802e-14,
+      "slenderness": 158.19397375795748,
+      "Lb": 68.5,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "west strip infill joist 1": {
+      "member": "west strip infill joist 1",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.000000000021934,
+      "weight": 11.467687500004413,
+      "dcr": 0.25275696302762274,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": -525.374964742296,
+      "Mz": -4125.15950836779,
+      "My": -0.0,
+      "V": -2.2737367544323206e-13,
+      "slenderness": 131.63586137528534,
+      "Lb": 57.000000000021934,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "west strip infill joist 2": {
+      "member": "west strip infill joist 2",
+      "group": "Joists",
+      "material": "wood",
+      "section": "1.5x7.25 DF-L No.2",
+      "length": 57.0,
+      "weight": 11.4676875,
+      "dcr": 0.19006432540310006,
+      "mode": "bending",
+      "combo": "S2 D+L",
+      "P": 123.11031682151692,
+      "Mz": -3101.9745202921385,
+      "My": 4.735113977329003e-14,
+      "V": 8.526512829121202e-14,
+      "slenderness": 131.63586137523467,
+      "Lb": 57.0,
+      "basis": "NDS ASD",
+      "flags": []
+    },
+    "Cross W top chord 01": {
+      "member": "Cross W top chord 01",
+      "group": "Decked cap",
+      "section": "L2\u00d72\u00d73/16",
+      "material": "steel",
+      "dcr": 0.18635410461577737,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1303.4076766159735,
+      "Mz": 112.42030466399581,
+      "My": -62.05678333573932,
+      "mode": "axial plus biaxial bending",
+      "length": 94.58577112864282,
+      "weight": 19.172964810079847,
+      "Lb": 49.95450029777097,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W top chord 02": {
+      "member": "Cross W top chord 02",
+      "group": "Decked cap",
+      "section": "L2\u00d72\u00d73/16",
+      "material": "steel",
+      "dcr": 0.328906190084024,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2685.828977050858,
+      "Mz": 126.42507379915475,
+      "My": -50.39177628050669,
+      "mode": "axial plus biaxial bending",
+      "length": 94.58577112864282,
+      "weight": 19.172964810079847,
+      "Lb": 49.95450029777097,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 01": {
+      "member": "Cross W web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 7.407550169365323e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1.8610423425148228,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 3.6599999999999966,
+      "weight": 0.6316538564306324,
+      "Lb": 3.6599999999999966,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 02": {
+      "member": "Cross W web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.014785588200749395,
+      "combo": "C5 0.9D+1.0W [WX+.pi]",
+      "P": 372.5500895645255,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 19.5,
+      "weight": 3.365368907212389,
+      "Lb": 1.5,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 03": {
+      "member": "Cross W web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 9.817551212104627e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2.466521061321395,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 3.6599999999999966,
+      "weight": 0.6316538564306324,
+      "Lb": 3.6599999999999966,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 04": {
+      "member": "Cross W web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.11757813756601222,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1612.5627312565389,
+      "Mz": -64.37791018425861,
+      "My": -1.0586259530842394e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 50.49417887242053,
+      "weight": 8.714437926793066,
+      "Lb": 50.49417887242053,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 05": {
+      "member": "Cross W web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.10289345220463936,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1399.9703665648108,
+      "Mz": -64.37791018397166,
+      "My": 6.86582233907064e-14,
+      "mode": "axial plus biaxial bending",
+      "length": 50.49417887242053,
+      "weight": 8.714437926793066,
+      "Lb": 50.49417887242053,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 06": {
+      "member": "Cross W web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.09424685168020365,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1437.5460734186086,
+      "Mz": -51.69947239243712,
+      "My": -3.345726416293744e-13,
+      "mode": "axial plus biaxial bending",
+      "length": 45.388320083475215,
+      "weight": 7.833253392796468,
+      "Lb": 45.388320083475215,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross W web 07": {
+      "member": "Cross W web 07",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.1529607069639636,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2382.985054473784,
+      "Mz": -51.69947239068701,
+      "My": 4.1493030624136246e-14,
+      "mode": "axial plus biaxial bending",
+      "length": 45.388320083475215,
+      "weight": 7.833253392796468,
+      "Lb": 45.388320083475215,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E top chord 01": {
+      "member": "Cross E top chord 01",
+      "group": "Decked cap",
+      "section": "L2\u00d72\u00d73/16",
+      "material": "steel",
+      "dcr": 0.27170144880212177,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2158.042664745037,
+      "Mz": 123.60867671463205,
+      "My": 27.715636931675125,
+      "mode": "axial plus biaxial bending",
+      "length": 94.58577112864282,
+      "weight": 19.172964810079847,
+      "Lb": 49.95450029777097,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E top chord 02": {
+      "member": "Cross E top chord 02",
+      "group": "Decked cap",
+      "section": "L2\u00d72\u00d73/16",
+      "material": "steel",
+      "dcr": 0.262350909473452,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2113.4946389078623,
+      "Mz": 106.2762501337283,
+      "My": 44.80686547611509,
+      "mode": "axial plus biaxial bending",
+      "length": 94.58577112864282,
+      "weight": 19.172964810079847,
+      "Lb": 49.95450029777097,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 01": {
+      "member": "Cross E web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 8.39837744795974e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2.1099737000382417,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 3.6599999999999966,
+      "weight": 0.6316538564306324,
+      "Lb": 3.6599999999999966,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 02": {
+      "member": "Cross E web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.014093629135630498,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]",
+      "P": 355.114908211916,
+      "Mz": 1.0621772902022941e-12,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 19.5,
+      "weight": 3.365368907212389,
+      "Lb": 18.0,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 03": {
+      "member": "Cross E web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 8.107758177006602e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2.036959713439631,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 3.6599999999999966,
+      "weight": 0.6316538564306324,
+      "Lb": 3.6599999999999966,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 04": {
+      "member": "Cross E web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.11076687428495847,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1513.9550640286443,
+      "Mz": -64.37791018429364,
+      "My": 2.859893149835248e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 50.49417887242053,
+      "weight": 8.714437926793066,
+      "Lb": 50.49417887242053,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 05": {
+      "member": "Cross E web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.1125816457443418,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1540.2277792037326,
+      "Mz": -64.3779101838507,
+      "My": -4.4293254635656573e-13,
+      "mode": "axial plus biaxial bending",
+      "length": 50.49417887242053,
+      "weight": 8.714437926793066,
+      "Lb": 50.49417887242053,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 06": {
+      "member": "Cross E web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.12113059704561602,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1870.4411831386565,
+      "Mz": -51.6994723924276,
+      "My": -1.9799146759330564e-13,
+      "mode": "axial plus biaxial bending",
+      "length": 45.388320083475215,
+      "weight": 7.833253392796468,
+      "Lb": 45.388320083475215,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cross E web 07": {
+      "member": "Cross E web 07",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.11430762467066646,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1760.5743719952159,
+      "Mz": -51.6994723928974,
+      "My": -2.565439841387568e-15,
+      "mode": "axial plus biaxial bending",
+      "length": 45.388320083475215,
+      "weight": 7.833253392796468,
+      "Lb": 45.388320083475215,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW top chord 01": {
+      "member": "Hip SW top chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.2700524875506416,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -4211.086304622646,
+      "Mz": -2843.962716950046,
+      "My": -77.60379551752597,
+      "mode": "axial plus biaxial bending",
+      "length": 140.30107946840607,
+      "weight": 33.46346866389259,
+      "Lb": 23.388392420172877,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW bottom chord 01": {
+      "member": "Hip SW bottom chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.19520402885578525,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 590.0565268122152,
+      "Mz": 3592.020169874458,
+      "My": -32.28390928715862,
+      "mode": "axial plus biaxial bending",
+      "length": 139.30003589374985,
+      "weight": 33.22470791865369,
+      "Lb": 139.30003589374985,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 01": {
+      "member": "Hip SW web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 8.185359574209376e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2.059015337748219,
+      "Mz": 0.0,
+      "My": 0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 2.7700000000000102,
+      "weight": 0.47805496784504375,
+      "Lb": 2.7700000000000102,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 02": {
+      "member": "Hip SW web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.23244066994037865,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -3526.130392017411,
+      "Mz": -56.698741938891274,
+      "My": 1.689398866758492e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 47.17351269515553,
+      "weight": 8.14134732657771,
+      "Lb": 47.17351269515553,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 03": {
+      "member": "Hip SW web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.006810603314663737,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 171.60567712400632,
+      "Mz": 2.3190601522643533e-12,
+      "My": 2.0535147205043417e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 8.349999999999994,
+      "weight": 1.4410682243704322,
+      "Lb": 8.349999999999994,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 04": {
+      "member": "Hip SW web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.07517398358604092,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1051.5844442965943,
+      "Mz": -58.295036555882,
+      "My": -1.3661677772749905e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 48.48686523173054,
+      "weight": 8.368009674823764,
+      "Lb": 48.48686523173054,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 05": {
+      "member": "Hip SW web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.004543126895125458,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": 114.47243820818697,
+      "Mz": 2.925390046322241e-13,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 13.930000000000007,
+      "weight": 2.404081480895826,
+      "Lb": 13.930000000000007,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SW web 06": {
+      "member": "Hip SW web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.019829417217621412,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -203.41265071013743,
+      "Mz": -60.525517413095464,
+      "My": 4.066758497404389e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 50.357400647769744,
+      "weight": 8.690832327591863,
+      "Lb": 50.357400647769744,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE top chord 01": {
+      "member": "Hip SE top chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.2526202694467418,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -5574.578824393365,
+      "Mz": -1644.7012614043063,
+      "My": -164.3972543258237,
+      "mode": "axial plus biaxial bending",
+      "length": 140.30107946840607,
+      "weight": 33.46346866389259,
+      "Lb": 23.388392420172867,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE bottom chord 01": {
+      "member": "Hip SE bottom chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.34160702781498076,
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -1780.9591754884245,
+      "Mz": 539.690402507712,
+      "My": -109.7443893335419,
+      "mode": "axial plus biaxial bending",
+      "length": 139.30003589374985,
+      "weight": 33.22470791865369,
+      "Lb": 139.30003589374985,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 01": {
+      "member": "Hip SE web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0001379897971829303,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -3.4711133491024793,
+      "Mz": 0.0,
+      "My": 0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 2.7700000000000102,
+      "weight": 0.47805496784504375,
+      "Lb": 2.7700000000000102,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 02": {
+      "member": "Hip SE web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.1528980079248261,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2290.479095117423,
+      "Mz": -56.698741938784046,
+      "My": 1.8083390855165088e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 47.17351269515554,
+      "weight": 8.14134732657771,
+      "Lb": 47.17351269515554,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 03": {
+      "member": "Hip SE web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0028388905095708865,
+      "combo": "C5 0.9D+1.0W [WX-.pi]",
+      "P": 71.53106790508971,
+      "Mz": 3.061539723841221e-13,
+      "My": -3.5302745814951285e-13,
+      "mode": "axial plus biaxial bending",
+      "length": 8.349999999999994,
+      "weight": 1.4410682243704322,
+      "Lb": 8.349999999999994,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 04": {
+      "member": "Hip SE web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.021336770257933544,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -237.7808655308248,
+      "Mz": -58.29503655606368,
+      "My": 6.820643156740784e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 48.48686523173052,
+      "weight": 8.36800967482376,
+      "Lb": 48.48686523173052,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 05": {
+      "member": "Hip SE web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0041483318181649844,
+      "combo": "C5 0.9D+1.0W [WX-.pi]",
+      "P": 104.5248501052127,
+      "Mz": 9.718044559736902e-14,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 13.930000000000007,
+      "weight": 2.404081480895826,
+      "Lb": 13.930000000000007,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip SE web 06": {
+      "member": "Hip SE web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.020890691172117233,
+      "combo": "C5 0.9D+1.0W [WX-.pi]",
+      "P": -239.95368242147654,
+      "Mz": -45.39413805939268,
+      "My": 1.3512790186264097e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 50.35740064776975,
+      "weight": 8.690832327591863,
+      "Lb": 50.35740064776975,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE top chord 01": {
+      "member": "Hip NE top chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.24631446028777826,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -5376.309083897173,
+      "Mz": -1644.0675307940028,
+      "My": 115.1607134596239,
+      "mode": "axial plus biaxial bending",
+      "length": 140.30107946840607,
+      "weight": 33.46346866389259,
+      "Lb": 23.388392420172856,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE bottom chord 01": {
+      "member": "Hip NE bottom chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.12957877452557293,
+      "combo": "C7 0.9D+1.0E [EX+]",
+      "P": -612.3501213546175,
+      "Mz": 421.3962107520699,
+      "My": 102.4216700445586,
+      "mode": "axial plus biaxial bending",
+      "length": 139.30003589374985,
+      "weight": 33.22470791865369,
+      "Lb": 139.30003589374985,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 01": {
+      "member": "Hip NE web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.00013605987453744006,
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -3.4225664246612784,
+      "Mz": 0.0,
+      "My": 0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 2.7700000000000102,
+      "weight": 0.47805496784504375,
+      "Lb": 2.7700000000000102,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 02": {
+      "member": "Hip NE web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.14419690068918217,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2155.3122026881956,
+      "Mz": -56.69874193878366,
+      "My": 2.563349982666822e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 47.173512695155544,
+      "weight": 8.141347326577712,
+      "Lb": 47.173512695155544,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 03": {
+      "member": "Hip NE web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0030905446489221436,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]",
+      "P": 77.87195680863539,
+      "Mz": -1.435345423097133e-14,
+      "My": 2.330463120175278e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 8.349999999999994,
+      "weight": 1.4410682243704322,
+      "Lb": 8.349999999999994,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 04": {
+      "member": "Hip NE web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.019805418176352937,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -214.63294001075167,
+      "Mz": -58.2950365558978,
+      "My": 2.717662120797415e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 48.48686523173051,
+      "weight": 8.368009674823758,
+      "Lb": 48.48686523173051,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 05": {
+      "member": "Hip NE web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0045562287511461495,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+      "P": 114.80256356861946,
+      "Mz": 4.239765775568936e-14,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 13.930000000000007,
+      "weight": 2.404081480895826,
+      "Lb": 13.930000000000007,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NE web 06": {
+      "member": "Hip NE web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.02406314141673696,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]",
+      "P": -264.8889372875158,
+      "Mz": -60.52551741273016,
+      "My": -1.189893870009101e-10,
+      "mode": "axial plus biaxial bending",
+      "length": 50.35740064776975,
+      "weight": 8.690832327591863,
+      "Lb": 50.35740064776975,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW top chord 01": {
+      "member": "Hip NW top chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.23297424957480073,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2457.486766602478,
+      "Mz": -3179.2557485831426,
+      "My": 3.9125037920153862,
+      "mode": "axial plus biaxial bending",
+      "length": 140.30107946840607,
+      "weight": 33.46346866389259,
+      "Lb": 23.388392420172867,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW bottom chord 01": {
+      "member": "Hip NW bottom chord 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.5631867143446974,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2088.9981908496698,
+      "Mz": 3920.4761069174833,
+      "My": 0.766129501316982,
+      "mode": "axial plus biaxial bending",
+      "length": 139.30003589374985,
+      "weight": 33.22470791865369,
+      "Lb": 139.30003589374985,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 01": {
+      "member": "Hip NW web 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 3.505577443415846e-05,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -0.8818229252139613,
+      "Mz": 0.0,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 2.7700000000000102,
+      "weight": 0.47805496784504375,
+      "Lb": 2.7700000000000102,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 02": {
+      "member": "Hip NW web 02",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.2068437745587852,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -3128.496767828519,
+      "Mz": -56.69874193883124,
+      "My": 5.3294886857669114e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 47.17351269515554,
+      "weight": 8.14134732657771,
+      "Lb": 47.17351269515554,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 03": {
+      "member": "Hip NW web 03",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.0045066213826802665,
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": 113.55261467824162,
+      "Mz": 2.1631247931200191e-13,
+      "My": 2.4167952633117268e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 8.349999999999994,
+      "weight": 1.4410682243704322,
+      "Lb": 8.349999999999994,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 04": {
+      "member": "Hip NW web 04",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.056406200399232186,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -767.8905422769249,
+      "Mz": -58.295036555832276,
+      "My": -9.09454550978372e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 48.486865231730526,
+      "weight": 8.36800967482376,
+      "Lb": 48.486865231730526,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 05": {
+      "member": "Hip NW web 05",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.003523850709873446,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": 88.78989998577309,
+      "Mz": 9.379397706579892e-14,
+      "My": -0.0,
+      "mode": "axial plus biaxial bending",
+      "length": 13.930000000000007,
+      "weight": 2.404081480895826,
+      "Lb": 13.930000000000007,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Hip NW web 06": {
+      "member": "Hip NW web 06",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.01899022708283045,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 331.82600926403893,
+      "Mz": -60.52551741229352,
+      "My": -5.111245644906291e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 50.357400647769744,
+      "weight": 8.690832327591863,
+      "Lb": 50.357400647769744,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "west end rafter deck post 01": {
+      "member": "west end rafter deck post 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.35013086831959755,
+      "combo": "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]",
+      "P": -66.312167972454,
+      "Mz": -3612.797329916043,
+      "My": 37.718639449085686,
+      "mode": "axial plus biaxial bending",
+      "length": 7.1299999999999955,
+      "weight": 1.2305169388935548,
+      "Lb": 7.1299999999999955,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "west end rafter rafter 01": {
+      "member": "west end rafter rafter 01",
+      "group": "Decked cap",
+      "section": "HSS3\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.364520273544008,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 188.61580952364346,
+      "Mz": 12934.361086866482,
+      "My": 430.6531403901006,
+      "mode": "axial plus biaxial bending",
+      "length": 98.5,
+      "weight": 29.987404987500284,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "east end rafter deck post 01": {
+      "member": "east end rafter deck post 01",
+      "group": "Decked cap",
+      "section": "HSS1\u00bd\u00d71\u00bd\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.5559422819681212,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -635.9706854064145,
+      "Mz": -5515.327807296564,
+      "My": -4.2053913571030535,
+      "mode": "axial plus biaxial bending",
+      "length": 7.1299999999999955,
+      "weight": 1.2305169388935548,
+      "Lb": 7.1299999999999955,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "east end rafter rafter 01": {
+      "member": "east end rafter rafter 01",
+      "group": "Decked cap",
+      "section": "HSS3\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.4668426164242674,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": 7.93849742435934e-12,
+      "Mz": -16774.756453625312,
+      "My": 2.4101609596982598e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 98.5,
+      "weight": 29.987404987500284,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Center ridge ridge 01": {
+      "member": "Center ridge ridge 01",
+      "group": "Decked cap",
+      "section": "HSS3\u00d72\u00d71/8 trial",
+      "material": "steel",
+      "dcr": 0.18609722981660787,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -3077.9038381055348,
+      "Mz": -3507.7584640798505,
+      "My": -5.443563807821668,
+      "mode": "axial plus biaxial bending",
+      "length": 48.5,
+      "weight": 14.76537199892146,
+      "Lb": 48.5,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Lower ridge tie lower ridge tie 01": {
+      "member": "Lower ridge tie lower ridge tie 01",
+      "group": "Decked cap",
+      "section": "L2\u00d72\u00d73/16",
+      "material": "steel",
+      "dcr": 0.07851970292085952,
+      "combo": "C2 1.2D+1.6L+0.5Lr",
+      "P": -498.7231503344266,
+      "Mz": -71.52176157633339,
+      "My": 3.2104689277427224e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 48.5,
+      "weight": 9.831169976128473,
+      "Lb": 48.5,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 01": {
+      "member": "Cap deck crossbar 01",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.3779063391219872,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1120.698960536057,
+      "Mz": -4608.662025632644,
+      "My": -6.150931625514777e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25000101522841,
+      "weight": 8.07674651353783,
+      "Lb": 49.25000101522841,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 02": {
+      "member": "Cap deck crossbar 02",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.4428725108713728,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2443.5540205859334,
+      "Mz": -4502.469176671172,
+      "My": 2.16478686828244e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25,
+      "weight": 8.076746347045598,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 03": {
+      "member": "Cap deck crossbar 03",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.3788608972544074,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1138.1731519987056,
+      "Mz": -4608.662025632643,
+      "My": 6.110666950446278e-13,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25000101522841,
+      "weight": 8.07674651353783,
+      "Lb": 49.25000101522841,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 04": {
+      "member": "Cap deck crossbar 04",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.4134017220325754,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1904.0602014739598,
+      "Mz": -4502.469176671155,
+      "My": -3.806140587888269e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25,
+      "weight": 8.076746347045598,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 05": {
+      "member": "Cap deck crossbar 05",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.4196173436351004,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2206.861886975869,
+      "Mz": -4366.382280738888,
+      "My": -8.010185107802202e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 48.5,
+      "weight": 7.953750209780944,
+      "Lb": 48.5,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 06": {
+      "member": "Cap deck crossbar 06",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.3963439977162115,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -1777.3479431544931,
+      "Mz": -4366.382280738907,
+      "My": 3.924564377181627e-12,
+      "mode": "axial plus biaxial bending",
+      "length": 48.5,
+      "weight": 7.953750209780944,
+      "Lb": 48.5,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 07": {
+      "member": "Cap deck crossbar 07",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.44053734067850325,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2400.8062715346045,
+      "Mz": -4502.469176671117,
+      "My": 1.8744117369351427e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25,
+      "weight": 8.076746347045598,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 08": {
+      "member": "Cap deck crossbar 08",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.423160613309658,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2082.7069813131784,
+      "Mz": -4502.469176671136,
+      "My": 1.5050479381291848e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25,
+      "weight": 8.076746347045598,
+      "Lb": 49.25,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 09": {
+      "member": "Cap deck crossbar 09",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.46535693343583917,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2721.5741473494945,
+      "Mz": -4608.662025632686,
+      "My": -2.4343193954013856e-11,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25000101522841,
+      "weight": 8.07674651353783,
+      "Lb": 49.25000101522841,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    },
+    "Cap deck crossbar 10": {
+      "member": "Cap deck crossbar 10",
+      "group": "Decked cap",
+      "section": "HSS2\u00d72\u00d70.083 trial",
+      "material": "steel",
+      "dcr": 0.465825751953007,
+      "combo": "C3 1.2D+1.6Lr+1.0L",
+      "P": -2730.1563638243456,
+      "Mz": -4608.662025632656,
+      "My": 5.9211942737557e-15,
+      "mode": "axial plus biaxial bending",
+      "length": 49.25000101522841,
+      "weight": 8.07674651353783,
+      "Lb": 49.25000101522841,
+      "basis": "Elastic and flexural-buckling screen",
+      "flags": []
+    }
+  },
+  "equilibrium": {
+    "C1 1.4D": {
+      "applied_lb": -39665.9,
+      "reaction_lb": 39665.9,
+      "residual_lb": 0.0,
+      "relative": 0.0
+    },
+    "C2 1.2D+1.6L+0.5Lr": {
+      "applied_lb": -111039.5,
+      "reaction_lb": 111039.5,
+      "residual_lb": 0.0,
+      "relative": 0.0
+    },
+    "C3 1.2D+1.6Lr+1.0L": {
+      "applied_lb": -99651.8,
+      "reaction_lb": 99651.8,
+      "residual_lb": 0.0,
+      "relative": 0.0
+    }
+  },
+  "applied": {
+    "H": {
+      "fx": 0.0,
+      "fy": -2000.0,
+      "fz": 0.0
+    },
+    "D": {
+      "fx": 0.0,
+      "fy": -28332.8,
+      "fz": 0.0,
+      "self_weight_lb": 12352.8,
+      "solar_roof_ft2": 274.5,
+      "loft_bay_1_ft2": 82.2,
+      "loft_bay_2_ft2": 82.2,
+      "loft_bay_3_ft2": 141.5,
+      "shelf_SH_ft2": 98.1,
+      "west_strip_infill_ft2": 14.9,
+      "west_wall_ft2": 473.2,
+      "east_wall_ft2": 214.6,
+      "east_outer_wall_ft2": 258.6,
+      "south_wall_ft2": 204.1,
+      "north_wall_ft2": 399.4,
+      "clerestory_ft2": 43.9,
+      "shed_west_wall_ft2": 48.4,
+      "shed_south_extension_ft2": 26.6,
+      "east_canopy_ft2": 103.8,
+      "hip_cap_plan_area_ft2": 383.51,
+      "hip_cap_vertical_lb": -1879.2
+    },
+    "Lr": {
+      "fx": 0.0,
+      "fy": -13594.1,
+      "fz": 0.0,
+      "hip_cap_plan_area_ft2": 383.51,
+      "hip_cap_vertical_lb": -7670.3
+    },
+    "L100": {
+      "fx": 0.0,
+      "fy": -41901.9,
+      "fz": 0.0
+    },
+    "WX+.pi": {
+      "fx": 7097.6,
+      "fy": 14434.5,
+      "fz": -837.5,
+      "hip_cap_vertical_lb": 5297.8
+    },
+    "WX+.ni": {
+      "fx": 6957.1,
+      "fy": 9374.9,
+      "fz": -713.7,
+      "hip_cap_vertical_lb": 3531.7
+    },
+    "WX-.pi": {
+      "fx": -7044.8,
+      "fy": 12483.8,
+      "fz": -674.5,
+      "hip_cap_vertical_lb": 4682.4
+    },
+    "WX-.ni": {
+      "fx": -7185.3,
+      "fy": 7424.2,
+      "fz": -550.7,
+      "hip_cap_vertical_lb": 2916.3
+    },
+    "WY+.pi": {
+      "fx": 302.4,
+      "fy": 11244.6,
+      "fz": 3140.3,
+      "hip_cap_vertical_lb": 3802.0
+    },
+    "WY+.ni": {
+      "fx": 161.9,
+      "fy": 6185.0,
+      "fz": 3264.0,
+      "hip_cap_vertical_lb": 2035.9
+    },
+    "WY-.pi": {
+      "fx": 302.4,
+      "fy": 12892.4,
+      "fz": -4857.0,
+      "hip_cap_vertical_lb": 5494.5
+    },
+    "WY-.ni": {
+      "fx": 161.9,
+      "fy": 7832.8,
+      "fz": -4733.2,
+      "hip_cap_vertical_lb": 3728.4
+    },
+    "EX+": {
+      "fx": 5811.9,
+      "fy": 0.0,
+      "fz": 0.0,
+      "base_shear_lb": 5811.9,
+      "seismic_weight_lb": 28332.8,
+      "Cs": 0.2051
+    },
+    "EX-": {
+      "fx": -5811.9,
+      "fy": 0.0,
+      "fz": 0.0,
+      "base_shear_lb": 5811.9,
+      "seismic_weight_lb": 28332.8,
+      "Cs": 0.2051
+    },
+    "EZ+": {
+      "fx": 0.0,
+      "fy": 0.0,
+      "fz": -5811.9,
+      "base_shear_lb": 5811.9,
+      "seismic_weight_lb": 28332.8,
+      "Cs": 0.2051
+    },
+    "EZ-": {
+      "fx": 0.0,
+      "fy": 0.0,
+      "fz": 5811.9,
+      "base_shear_lb": 5811.9,
+      "seismic_weight_lb": 28332.8,
+      "Cs": 0.2051
+    }
+  },
+  "reactions": {
+    "DOOR-W.base": {
+      "max_compression": 8573.3,
+      "max_uplift": 14.9,
+      "max_vertical": 8573.3,
+      "max_shear": 0.0
+    },
+    "EF@-6.base": {
+      "max_compression": 24402.4,
+      "max_uplift": 0.0,
+      "max_vertical": 24402.4,
+      "max_shear": 639.9
+    },
+    "EF@-63.base": {
+      "max_compression": 1792.1,
+      "max_uplift": 5190.3,
+      "max_vertical": 1792.1,
+      "max_shear": 1190.9
+    },
+    "EF@268.base": {
+      "max_compression": 3065.6,
+      "max_uplift": 131.5,
+      "max_vertical": 3065.6,
+      "max_shear": 506.5
+    },
+    "N1.base": {
+      "max_compression": 12975.5,
+      "max_uplift": 3616.3,
+      "max_vertical": 12975.5,
+      "max_shear": 375.8
+    },
+    "N2.base": {
+      "max_compression": 20177.1,
+      "max_uplift": 0.0,
+      "max_vertical": 20177.1,
+      "max_shear": 608.9
+    },
+    "S1.base": {
+      "max_compression": 4527.7,
+      "max_uplift": 1930.3,
+      "max_vertical": 4527.7,
+      "max_shear": 1383.0
+    },
+    "SW0.base": {
+      "max_compression": 12130.1,
+      "max_uplift": 0.0,
+      "max_vertical": 12130.1,
+      "max_shear": 480.4
+    },
+    "Shed hinge base": {
+      "max_compression": 6567.0,
+      "max_uplift": 0.0,
+      "max_vertical": 6567.0,
+      "max_shear": 430.9
+    },
+    "W3.base": {
+      "max_compression": 18891.6,
+      "max_uplift": 3168.2,
+      "max_vertical": 18891.6,
+      "max_shear": 1259.0
+    },
+    "W4.base": {
+      "max_compression": 16972.2,
+      "max_uplift": 7873.8,
+      "max_vertical": 16972.2,
+      "max_shear": 4910.5
+    }
+  },
+  "drift": {
+    "S5 D+0.6W [WX+.pi]": {
+      "drift_in": 0.1497,
+      "ratio": 1721.0
+    },
+    "S5 D+0.6W [WX-.pi]": {
+      "drift_in": 0.1609,
+      "ratio": 1602.0
+    },
+    "S5 D+0.6W [WY+.pi]": {
+      "drift_in": 0.1173,
+      "ratio": 2198.0
+    },
+    "S5 D+0.6W [WY-.pi]": {
+      "drift_in": 0.0946,
+      "ratio": 2723.0
+    }
+  },
+  "deflection": {
+    "B-1": {
+      "span_in": 243.8,
+      "S1 D": {
+        "defl_in": -0.1059,
+        "ratio": 2301.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.5265,
+        "ratio": 463.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1615,
+        "ratio": 1509.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.4617,
+        "ratio": 528.0
+      }
+    },
+    "B-1A": {
+      "span_in": 281.5,
+      "S1 D": {
+        "defl_in": -0.1055,
+        "ratio": 2669.0
+      },
+      "S2 D+L": {
+        "defl_in": -1.0242,
+        "ratio": 275.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0875,
+        "ratio": 3216.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.7808,
+        "ratio": 361.0
+      }
+    },
+    "B-2": {
+      "span_in": 281.5,
+      "S1 D": {
+        "defl_in": -0.108,
+        "ratio": 2607.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.7783,
+        "ratio": 362.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1217,
+        "ratio": 2313.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.6211,
+        "ratio": 453.0
+      }
+    },
+    "B-N": {
+      "span_in": 281.5,
+      "S1 D": {
+        "defl_in": -0.0137,
+        "ratio": 20526.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0445,
+        "ratio": 6325.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0219,
+        "ratio": 12859.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0429,
+        "ratio": 6557.0
+      }
+    },
+    "B-S": {
+      "span_in": 281.5,
+      "S1 D": {
+        "defl_in": -0.0006,
+        "ratio": 441422.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0164,
+        "ratio": 17158.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0012,
+        "ratio": 233343.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0059,
+        "ratio": 47964.0
+      }
+    },
+    "B-SO": {
+      "span_in": 281.5,
+      "S1 D": {
+        "defl_in": -0.0156,
+        "ratio": 18044.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0171,
+        "ratio": 16499.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0254,
+        "ratio": 11063.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0241,
+        "ratio": 11690.0
+      }
+    },
+    "BE": {
+      "span_in": 331.0,
+      "S1 D": {
+        "defl_in": -0.089,
+        "ratio": 3720.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.2519,
+        "ratio": 1314.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1406,
+        "ratio": 2354.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.2499,
+        "ratio": 1324.0
+      }
+    },
+    "BE.upper": {
+      "span_in": 265.5,
+      "S1 D": {
+        "defl_in": -0.1161,
+        "ratio": 2288.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.4062,
+        "ratio": 654.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1768,
+        "ratio": 1502.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.3776,
+        "ratio": 703.0
+      }
+    },
+    "BR-N-1": {
+      "span_in": 134.8,
+      "S1 D": {
+        "defl_in": -0.0254,
+        "ratio": 5310.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0276,
+        "ratio": 4880.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0253,
+        "ratio": 5324.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.027,
+        "ratio": 4992.0
+      }
+    },
+    "BR-N-2": {
+      "span_in": 134.8,
+      "S1 D": {
+        "defl_in": -0.0251,
+        "ratio": 5376.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.022,
+        "ratio": 6124.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0264,
+        "ratio": 5104.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0238,
+        "ratio": 5669.0
+      }
+    },
+    "BR-NU-1": {
+      "span_in": 144.8,
+      "S1 D": {
+        "defl_in": -0.0287,
+        "ratio": 5040.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0191,
+        "ratio": 7586.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0241,
+        "ratio": 5999.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0181,
+        "ratio": 8019.0
+      }
+    },
+    "BR-S-1": {
+      "span_in": 146.3,
+      "S1 D": {
+        "defl_in": -0.0398,
+        "ratio": 3674.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0404,
+        "ratio": 3621.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0397,
+        "ratio": 3686.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0402,
+        "ratio": 3643.0
+      }
+    },
+    "BR-S-2": {
+      "span_in": 141.7,
+      "S1 D": {
+        "defl_in": -0.0363,
+        "ratio": 3904.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0359,
+        "ratio": 3944.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0363,
+        "ratio": 3906.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.036,
+        "ratio": 3935.0
+      }
+    },
+    "BR-W-2": {
+      "span_in": 139.8,
+      "S1 D": {
+        "defl_in": -0.0223,
+        "ratio": 6280.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0233,
+        "ratio": 5996.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0219,
+        "ratio": 6391.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0228,
+        "ratio": 6142.0
+      }
+    },
+    "BW": {
+      "span_in": 331.0,
+      "S1 D": {
+        "defl_in": -0.0985,
+        "ratio": 3359.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.1904,
+        "ratio": 1739.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1733,
+        "ratio": 1910.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.2235,
+        "ratio": 1481.0
+      }
+    },
+    "BWI": {
+      "span_in": 265.5,
+      "S1 D": {
+        "defl_in": -0.0668,
+        "ratio": 3975.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.4671,
+        "ratio": 568.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0759,
+        "ratio": 3497.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.3733,
+        "ratio": 711.0
+      }
+    },
+    "CT.bottom": {
+      "span_in": 245.5,
+      "S1 D": {
+        "defl_in": -0.0442,
+        "ratio": 5555.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0208,
+        "ratio": 11799.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1047,
+        "ratio": 2345.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.072,
+        "ratio": 3408.0
+      }
+    },
+    "CT.diag.E": {
+      "span_in": 46.4,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "CT.diag.W": {
+      "span_in": 46.4,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": -0.0263,
+        "ratio": 1764.0
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0089,
+        "ratio": 5221.0
+      }
+    },
+    "CT.top": {
+      "span_in": 245.5,
+      "S1 D": {
+        "defl_in": -0.044,
+        "ratio": 5576.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0206,
+        "ratio": 11927.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1043,
+        "ratio": 2353.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0716,
+        "ratio": 3429.0
+      }
+    },
+    "Cross Center girder": {
+      "span_in": 197.0,
+      "S1 D": {
+        "defl_in": -0.0155,
+        "ratio": 12711.0
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0151,
+        "ratio": 13084.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "Cross E girder": {
+      "span_in": 197.0,
+      "S1 D": {
+        "defl_in": -0.0092,
+        "ratio": 21397.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0068,
+        "ratio": 29028.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.03,
+        "ratio": 6562.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0228,
+        "ratio": 8628.0
+      }
+    },
+    "Cross W girder": {
+      "span_in": 197.0,
+      "S1 D": {
+        "defl_in": -0.0091,
+        "ratio": 21696.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0064,
+        "ratio": 30818.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0299,
+        "ratio": 6598.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0224,
+        "ratio": 8777.0
+      }
+    },
+    "DOOR-W": {
+      "span_in": 112.5,
+      "S1 D": {
+        "defl_in": -0.0218,
+        "ratio": 5164.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0872,
+        "ratio": 1290.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0342,
+        "ratio": 3289.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0802,
+        "ratio": 1403.0
+      }
+    },
+    "E-N2": {
+      "span_in": 112.5,
+      "S1 D": {
+        "defl_in": -0.0027,
+        "ratio": 42365.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0124,
+        "ratio": 9082.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0033,
+        "ratio": 34109.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0104,
+        "ratio": 10780.0
+      }
+    },
+    "E-S2": {
+      "span_in": 112.5,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": -0.0007,
+        "ratio": 161347.0
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0001,
+        "ratio": 948722.0
+      }
+    },
+    "E-S3": {
+      "span_in": 112.5,
+      "S1 D": {
+        "defl_in": -0.0297,
+        "ratio": 3786.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.1188,
+        "ratio": 947.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0473,
+        "ratio": 2379.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.1097,
+        "ratio": 1026.0
+      }
+    },
+    "E.W3": {
+      "span_in": 123.7,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "E.clerestory": {
+      "span_in": 117.8,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "E.slope": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0089,
+        "ratio": 18047.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.027,
+        "ratio": 5965.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0155,
+        "ratio": 10342.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0274,
+        "ratio": 5864.0
+      }
+    },
+    "E.top": {
+      "span_in": 197.0,
+      "S1 D": {
+        "defl_in": -0.0451,
+        "ratio": 4370.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.226,
+        "ratio": 872.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0551,
+        "ratio": 3576.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.1883,
+        "ratio": 1046.0
+      }
+    },
+    "LT.R01": {
+      "span_in": 54.1,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R02": {
+      "span_in": 54.2,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R03": {
+      "span_in": 54.2,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R04": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R05": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R06": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R07": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R08": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R09": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R10": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R11": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "LT.R12": {
+      "span_in": 54.3,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "N-M": {
+      "span_in": 117.8,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "N1": {
+      "span_in": 230.3,
+      "S1 D": {
+        "defl_in": -0.0006,
+        "ratio": 410355.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0051,
+        "ratio": 45228.0
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0034,
+        "ratio": 67484.0
+      }
+    },
+    "N2": {
+      "span_in": 230.3,
+      "S1 D": {
+        "defl_in": -0.003,
+        "ratio": 77646.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0121,
+        "ratio": 18969.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0041,
+        "ratio": 56725.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0107,
+        "ratio": 21589.0
+      }
+    },
+    "R-W1": {
+      "span_in": 245.5,
+      "S1 D": {
+        "defl_in": -0.0414,
+        "ratio": 5930.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.038,
+        "ratio": 6455.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0989,
+        "ratio": 2483.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.082,
+        "ratio": 2994.0
+      }
+    },
+    "R-W4": {
+      "span_in": 245.5,
+      "S1 D": {
+        "defl_in": -0.0108,
+        "ratio": 22779.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0335,
+        "ratio": 7337.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0194,
+        "ratio": 12667.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0343,
+        "ratio": 7155.0
+      }
+    },
+    "RS @ 129.67": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.034,
+        "ratio": 4726.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0401,
+        "ratio": 4006.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1059,
+        "ratio": 1519.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0832,
+        "ratio": 1933.0
+      }
+    },
+    "RS @ 170.58": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0309,
+        "ratio": 5195.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0512,
+        "ratio": 3143.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1011,
+        "ratio": 1590.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0645,
+        "ratio": 2491.0
+      }
+    },
+    "RS @ 47.833": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0479,
+        "ratio": 3353.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0587,
+        "ratio": 2739.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1288,
+        "ratio": 1248.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.1164,
+        "ratio": 1382.0
+      }
+    },
+    "RS @ 6.9167": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0588,
+        "ratio": 2732.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0749,
+        "ratio": 2147.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.146,
+        "ratio": 1101.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.1362,
+        "ratio": 1180.0
+      }
+    },
+    "RS @ 88.75": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0366,
+        "ratio": 4391.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0565,
+        "ratio": 2847.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.1099,
+        "ratio": 1462.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0972,
+        "ratio": 1654.0
+      }
+    },
+    "S1": {
+      "span_in": 106.5,
+      "S1 D": {
+        "defl_in": -0.0021,
+        "ratio": 49541.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0041,
+        "ratio": 25983.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0035,
+        "ratio": 30065.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0047,
+        "ratio": 22873.0
+      }
+    },
+    "S3": {
+      "span_in": 50.6,
+      "S1 D": {
+        "defl_in": -0.0166,
+        "ratio": 3049.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0846,
+        "ratio": 599.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0236,
+        "ratio": 2146.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0728,
+        "ratio": 695.0
+      }
+    },
+    "SW0": {
+      "span_in": 119.7,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "Shed hinge post": {
+      "span_in": 106.5,
+      "S1 D": {
+        "defl_in": -0.0217,
+        "ratio": 4908.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0948,
+        "ratio": 1123.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0329,
+        "ratio": 3240.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0849,
+        "ratio": 1254.0
+      }
+    },
+    "Shed west beam": {
+      "span_in": 65.5,
+      "S1 D": {
+        "defl_in": -0.0001,
+        "ratio": 569724.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0002,
+        "ratio": 266304.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0001,
+        "ratio": 460263.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0002,
+        "ratio": 280252.0
+      }
+    },
+    "W.rear.brace": {
+      "span_in": 145.0,
+      "S1 D": {
+        "defl_in": -0.0348,
+        "ratio": 4162.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0483,
+        "ratio": 3002.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0503,
+        "ratio": 2886.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0571,
+        "ratio": 2540.0
+      }
+    },
+    "W.slope": {
+      "span_in": 160.8,
+      "S1 D": {
+        "defl_in": -0.0529,
+        "ratio": 3041.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.1036,
+        "ratio": 1552.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.095,
+        "ratio": 1692.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.1225,
+        "ratio": 1312.0
+      }
+    },
+    "W.top": {
+      "span_in": 197.0,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "W1": {
+      "span_in": 50.6,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "W2": {
+      "span_in": 117.8,
+      "S1 D": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S2 D+L": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S3 D+Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": 0.0,
+        "ratio": null
+      }
+    },
+    "W3": {
+      "span_in": 236.2,
+      "S1 D": {
+        "defl_in": -0.0507,
+        "ratio": 4656.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.3175,
+        "ratio": 744.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0629,
+        "ratio": 3753.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.2599,
+        "ratio": 909.0
+      }
+    },
+    "W4": {
+      "span_in": 230.3,
+      "S1 D": {
+        "defl_in": -0.0011,
+        "ratio": 219028.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.005,
+        "ratio": 46081.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0013,
+        "ratio": 176157.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0038,
+        "ratio": 60360.0
+      }
+    },
+    "loft bay 1 joist 1": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3008.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 1 joist 10": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32931.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3027.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32931.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3916.0
+      }
+    },
+    "loft bay 1 joist 11": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32924.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3026.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32924.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3915.0
+      }
+    },
+    "loft bay 1 joist 12": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0022,
+        "ratio": 25960.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0251,
+        "ratio": 2270.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0022,
+        "ratio": 25960.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0194,
+        "ratio": 2941.0
+      }
+    },
+    "loft bay 1 joist 2": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 1 joist 3": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3893.0
+      }
+    },
+    "loft bay 1 joist 4": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3893.0
+      }
+    },
+    "loft bay 1 joist 5": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 1 joist 6": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3008.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 1 joist 7": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32878.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3021.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32878.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3908.0
+      }
+    },
+    "loft bay 1 joist 8": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32939.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3028.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32939.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3917.0
+      }
+    },
+    "loft bay 1 joist 9": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32936.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3027.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32936.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3917.0
+      }
+    },
+    "loft bay 2 joist 1": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3008.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 2 joist 10": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32931.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3027.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32931.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3916.0
+      }
+    },
+    "loft bay 2 joist 11": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32924.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3026.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32924.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3915.0
+      }
+    },
+    "loft bay 2 joist 12": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0022,
+        "ratio": 25960.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0251,
+        "ratio": 2270.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0022,
+        "ratio": 25960.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0194,
+        "ratio": 2941.0
+      }
+    },
+    "loft bay 2 joist 2": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 2 joist 3": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3893.0
+      }
+    },
+    "loft bay 2 joist 4": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32773.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3893.0
+      }
+    },
+    "loft bay 2 joist 5": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3009.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32771.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 2 joist 6": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3008.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32769.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3892.0
+      }
+    },
+    "loft bay 2 joist 7": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32878.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0189,
+        "ratio": 3021.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32878.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3908.0
+      }
+    },
+    "loft bay 2 joist 8": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32939.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3028.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32939.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3917.0
+      }
+    },
+    "loft bay 2 joist 9": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 32936.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0188,
+        "ratio": 3027.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 32936.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0146,
+        "ratio": 3917.0
+      }
+    },
+    "loft bay 3 joist 1": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10504.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10504.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1245.0
+      }
+    },
+    "loft bay 3 joist 10": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10514.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0862,
+        "ratio": 963.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10514.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0666,
+        "ratio": 1246.0
+      }
+    },
+    "loft bay 3 joist 11": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10536.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.086,
+        "ratio": 966.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10536.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0664,
+        "ratio": 1249.0
+      }
+    },
+    "loft bay 3 joist 12": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10535.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.086,
+        "ratio": 966.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10535.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0664,
+        "ratio": 1249.0
+      }
+    },
+    "loft bay 3 joist 13": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10535.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.086,
+        "ratio": 965.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10535.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0664,
+        "ratio": 1249.0
+      }
+    },
+    "loft bay 3 joist 14": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10534.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.086,
+        "ratio": 965.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10534.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0665,
+        "ratio": 1249.0
+      }
+    },
+    "loft bay 3 joist 15": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0104,
+        "ratio": 7999.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.1197,
+        "ratio": 693.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0104,
+        "ratio": 7999.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0924,
+        "ratio": 899.0
+      }
+    },
+    "loft bay 3 joist 2": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0063,
+        "ratio": 13222.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0644,
+        "ratio": 1290.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0063,
+        "ratio": 13222.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0498,
+        "ratio": 1665.0
+      }
+    },
+    "loft bay 3 joist 3": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0065,
+        "ratio": 12701.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0678,
+        "ratio": 1224.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0065,
+        "ratio": 12701.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0525,
+        "ratio": 1581.0
+      }
+    },
+    "loft bay 3 joist 4": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1244.0
+      }
+    },
+    "loft bay 3 joist 5": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10534.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.086,
+        "ratio": 965.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10534.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0665,
+        "ratio": 1249.0
+      }
+    },
+    "loft bay 3 joist 6": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1244.0
+      }
+    },
+    "loft bay 3 joist 7": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10502.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1244.0
+      }
+    },
+    "loft bay 3 joist 8": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10501.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10501.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1244.0
+      }
+    },
+    "loft bay 3 joist 9": {
+      "span_in": 83.0,
+      "S1 D": {
+        "defl_in": -0.0079,
+        "ratio": 10501.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0863,
+        "ratio": 962.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0079,
+        "ratio": 10501.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0667,
+        "ratio": 1244.0
+      }
+    },
+    "shelf SH joist 10": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19024.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0391,
+        "ratio": 1750.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19024.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2264.0
+      }
+    },
+    "shelf SH joist 11": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19070.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.039,
+        "ratio": 1755.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19070.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0302,
+        "ratio": 2270.0
+      }
+    },
+    "shelf SH joist 12": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19067.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.039,
+        "ratio": 1755.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19067.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0302,
+        "ratio": 2270.0
+      }
+    },
+    "shelf SH joist 13": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19055.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0391,
+        "ratio": 1753.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19055.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0302,
+        "ratio": 2268.0
+      }
+    },
+    "shelf SH joist 14": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19079.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.039,
+        "ratio": 1756.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19079.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0302,
+        "ratio": 2272.0
+      }
+    },
+    "shelf SH joist 15": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0027,
+        "ratio": 25315.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0271,
+        "ratio": 2531.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0027,
+        "ratio": 25315.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.021,
+        "ratio": 3265.0
+      }
+    },
+    "shelf SH joist 3": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.003,
+        "ratio": 22864.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.031,
+        "ratio": 2211.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.003,
+        "ratio": 22864.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.024,
+        "ratio": 2855.0
+      }
+    },
+    "shelf SH joist 4": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19009.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1748.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19009.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2261.0
+      }
+    },
+    "shelf SH joist 5": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19006.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1748.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19006.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2261.0
+      }
+    },
+    "shelf SH joist 6": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 19002.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1747.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 19002.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2260.0
+      }
+    },
+    "shelf SH joist 7": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 18998.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1747.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 18998.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2260.0
+      }
+    },
+    "shelf SH joist 8": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 18995.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1746.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 18995.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2259.0
+      }
+    },
+    "shelf SH joist 9": {
+      "span_in": 68.5,
+      "S1 D": {
+        "defl_in": -0.0036,
+        "ratio": 18988.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0392,
+        "ratio": 1746.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0036,
+        "ratio": 18988.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0303,
+        "ratio": 2258.0
+      }
+    },
+    "west strip infill joist 1": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0017,
+        "ratio": 33671.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0183,
+        "ratio": 3112.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0017,
+        "ratio": 33671.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0142,
+        "ratio": 4025.0
+      }
+    },
+    "west strip infill joist 2": {
+      "span_in": 57.0,
+      "S1 D": {
+        "defl_in": -0.0014,
+        "ratio": 42027.0
+      },
+      "S2 D+L": {
+        "defl_in": -0.0138,
+        "ratio": 4138.0
+      },
+      "S3 D+Lr": {
+        "defl_in": -0.0014,
+        "ratio": 42027.0
+      },
+      "S4 D+0.75L+0.75Lr": {
+        "defl_in": -0.0107,
+        "ratio": 5342.0
+      }
+    }
+  },
+  "seismic": {
+    "base_shear_lb": 5811.9,
+    "seismic_weight_lb": 28332.8,
+    "SDS": 0.6667,
+    "SD1": 0.4095,
+    "Ta": 0.1825,
+    "Cs": 0.2051,
+    "Cs_max": 0.6905,
+    "Cs_min": 0.0293,
+    "k": 1.0
+  },
+  "gaps": [],
+  "stable": true,
+  "message": "",
+  "force_balance_residual_lb_pynite_xyz": {
+    "C1 1.4D": [
+      1.7954527475882998e-06,
+      2.8798822313547134e-06,
+      -9.885516238372638e-06
+    ],
+    "C2 1.2D+1.6L+0.5Lr": [
+      7.133194527830788e-07,
+      1.649367914069444e-05,
+      -4.22814501229718e-05
+    ],
+    "C3 1.2D+1.6Lr+1.0L": [
+      2.8838778204920423e-06,
+      1.1784795788116753e-05,
+      -3.396816205969433e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]": [
+      -2.4111802304105368e-05,
+      7.327325874939561e-06,
+      -4.191358209482132e-05
+    ],
+    "C5 0.9D+1.0W [WX+.pi]": [
+      -2.441923879814567e-05,
+      -2.0950155885657296e-06,
+      -1.83182309001495e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.ni]": [
+      -2.2316324248095043e-05,
+      8.779577910900116e-06,
+      -4.400243938107451e-05
+    ],
+    "C5 0.9D+1.0W [WX+.ni]": [
+      -2.2388323486666195e-05,
+      -1.0963740351144224e-06,
+      -2.0466581645450788e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]": [
+      2.7971927920589224e-05,
+      1.3235126971267164e-05,
+      4.249333073857997e-06
+    ],
+    "C5 0.9D+1.0W [WX-.pi]": [
+      2.740789932431653e-05,
+      3.587992978282273e-06,
+      2.7717531224880076e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]": [
+      3.0421762858168222e-05,
+      1.3965298421680927e-05,
+      2.057447545666946e-06
+    ],
+    "C5 0.9D+1.0W [WX-.ni]": [
+      2.9565927434305195e-05,
+      4.633984644897282e-06,
+      2.5677390681266843e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]": [
+      -7.755086073757411e-06,
+      8.596907719038427e-06,
+      -4.3088783968414646e-05
+    ],
+    "C5 0.9D+1.0W [WY+.pi]": [
+      -7.767420470372599e-06,
+      -9.65774233918637e-07,
+      -1.9429940948612057e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.ni]": [
+      -4.68025965005836e-06,
+      9.5286377472803e-06,
+      -4.51584692200413e-05
+    ],
+    "C5 0.9D+1.0W [WY+.ni]": [
+      -5.680382855643984e-06,
+      1.5300247468985617e-07,
+      -2.149196780010243e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]": [
+      3.428033949148812e-06,
+      9.009032510221004e-06,
+      2.3352276912191883e-07
+    ],
+    "C5 0.9D+1.0W [WY-.pi]": [
+      3.0490133440252976e-06,
+      -4.3046020437031984e-07,
+      2.3795183551555965e-05
+    ],
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.ni]": [
+      5.79661147526167e-06,
+      9.895273251459002e-06,
+      -1.9339859136380255e-06
+    ],
+    "C5 0.9D+1.0W [WY-.ni]": [
+      5.19076127147855e-06,
+      5.950096237938851e-07,
+      2.1622479835059494e-05
+    ],
+    "C6 1.2D+1.0E+1.0L [EX+]": [
+      -2.4620939257147256e-05,
+      9.568175300955772e-06,
+      -4.974360246967624e-05
+    ],
+    "C7 0.9D+1.0E [EX+]": [
+      -2.3803570002201013e-05,
+      1.713015080895275e-07,
+      -2.8176724702982936e-05
+    ],
+    "C6 1.2D+1.0E+1.0L [EX-]": [
+      2.5561807888152543e-05,
+      1.2975549907423556e-05,
+      -6.3928598118545565e-06
+    ],
+    "C7 0.9D+1.0E [EX-]": [
+      2.6111257284355816e-05,
+      3.510998794808984e-06,
+      1.5457886769515428e-05
+    ],
+    "C6 1.2D+1.0E+1.0L [EY+]": [
+      -9.619832037233156e-06,
+      1.006423553917557e-05,
+      -7.214441211544909e-05
+    ],
+    "C7 0.9D+1.0E [EY+]": [
+      -9.240625992223972e-06,
+      1.0172843758482486e-06,
+      -5.033396155340597e-05
+    ],
+    "C6 1.2D+1.0E+1.0L [EY-]": [
+      1.076476025246853e-05,
+      1.1864263797178864e-05,
+      1.566721130075166e-05
+    ],
+    "C7 0.9D+1.0E [EY-]": [
+      1.1570882996803089e-05,
+      2.695131115615368e-06,
+      3.759362061828142e-05
+    ],
+    "S1 D": [
+      1.237121292074761e-06,
+      2.041986590484157e-06,
+      -7.084400150791925e-06
+    ],
+    "S2 D+L": [
+      8.477943871376681e-07,
+      1.0665724403224885e-05,
+      -2.6452553098910148e-05
+    ],
+    "S3 D+Lr": [
+      2.407448268737511e-06,
+      2.6216875994578004e-06,
+      -1.0917741933458291e-05
+    ],
+    "S4 D+0.75L+0.75Lr": [
+      1.7844084942986171e-06,
+      8.71886732056737e-06,
+      -2.46004858384663e-05
+    ],
+    "S5 D+0.6W [WX+.pi]": [
+      -1.4100630323810037e-05,
+      -3.6025812732987106e-07,
+      -1.4276149556735618e-05
+    ],
+    "S5 D+0.6W [WX-.pi]": [
+      1.7163594748126343e-05,
+      3.086483047809452e-06,
+      1.3395470205068705e-05
+    ],
+    "S5 D+0.6W [WY+.pi]": [
+      -4.211805759268827e-06,
+      3.192362783011049e-07,
+      -1.4953634035919094e-05
+    ],
+    "S5 D+0.6W [WY-.pi]": [
+      2.4960931455098034e-06,
+      6.131449481472373e-07,
+      1.1047702173527796e-05
+    ]
+  },
+  "deflection_violations": [],
+  "cap_service_vertical_in": 0.3446696677518362,
+  "wind_mph": 96.0,
+  "second_order": false,
+  "deck_shear": 20000,
+  "max_cap_element_length_in": 24,
+  "strength_combinations": 27,
+  "service_combinations": 8,
+  "removed_eave_crossbars": 10,
+  "heels_on_girders": true,
+  "crossbar_station": 0.5,
+  "level_end_rafters": true,
+  "elastic_buckling_factors": {
+    "C1 1.4D": 20.552359375478474,
+    "C2 1.2D+1.6L+0.5Lr": 12.588596505266644,
+    "C3 1.2D+1.6Lr+1.0L": 1.1408364249335468,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.pi]": 21.767551539614406,
+    "C5 0.9D+1.0W [WX+.pi]": 50.28249512002517,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX+.ni]": 19.00214659739597,
+    "C5 0.9D+1.0W [WX+.ni]": 51.18980486694034,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.pi]": 2.761305464423874,
+    "C5 0.9D+1.0W [WX-.pi]": 2.7638958768756487,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WX-.ni]": 2.5451277951463065,
+    "C5 0.9D+1.0W [WX-.ni]": 2.5473282529477554,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.pi]": 9.310400364584336,
+    "C5 0.9D+1.0W [WY+.pi]": 14.000875086825975,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY+.ni]": 8.647044859446273,
+    "C5 0.9D+1.0W [WY+.ni]": 12.552757035749075,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.pi]": 18.901001635336357,
+    "C5 0.9D+1.0W [WY-.pi]": 98.03302450697734,
+    "C4 1.2D+1.0W+1.0L+0.5Lr [WY-.ni]": 16.123444684150993,
+    "C5 0.9D+1.0W [WY-.ni]": 55.83701207785428,
+    "C6 1.2D+1.0E+1.0L [EX+]": 18.79065249728602,
+    "C7 0.9D+1.0E [EX+]": 29.255594413296105,
+    "C6 1.2D+1.0E+1.0L [EX-]": 2.48901276780953,
+    "C7 0.9D+1.0E [EX-]": 2.461363372832389,
+    "C6 1.2D+1.0E+1.0L [EY+]": 4.420872980719191,
+    "C7 0.9D+1.0E [EY+]": 5.153791812632017,
+    "C6 1.2D+1.0E+1.0L [EY-]": 15.784115113347994,
+    "C7 0.9D+1.0E [EY-]": 22.564000999162644
+  },
+  "crane_stations_vertical_in_D_plus_L_plus_H": {
+    "Cross Center girder crane front south": -0.05537566680982038,
+    "Cross Center girder crane front north": -0.048708726088081,
+    "Cross Center girder crane rear south": -0.10484882563574668,
+    "Cross Center girder crane rear north": -0.096260523057177,
+    "Fascia at 88.75,268": -0.0434462318943144
+  },
+  "base_vertical_reactions_lb_D_plus_L_plus_H": {
+    "DOOR-W.base": 5589.864123345795,
+    "EF@-6.base": 15575.339304457715,
+    "EF@-63.base": -3190.545247045985,
+    "EF@268.base": 1573.0999842300414,
+    "N1.base": 7595.117383850548,
+    "N2.base": 13045.60205188615,
+    "S1.base": 949.1418410134929,
+    "SW0.base": 7271.50904456843,
+    "Shed hinge base": 4186.0647579073675,
+    "W3.base": 12152.945971488265,
+    "W4.base": 7486.58416730496
+  },
+  "governing_elastic_mode": {
+    "combo": "C3 1.2D+1.6Lr+1.0L",
+    "multiplier": 1.1408364249335468,
+    "peak_translation_nodes": [
+      {
+        "node": "Cap node 23",
+        "translation_relative_to_peak": 1.0
+      },
+      {
+        "node": "west end rafter rafter 01 mesh 1.2",
+        "translation_relative_to_peak": 0.6546414879682727
+      },
+      {
+        "node": "west end rafter rafter 01 mesh 1.1",
+        "translation_relative_to_peak": 0.3516010304772043
+      },
+      {
+        "node": "Cap node 10",
+        "translation_relative_to_peak": 0.13319674191524886
+      },
+      {
+        "node": "Cap node 11",
+        "translation_relative_to_peak": 0.11489350879224425
+      },
+      {
+        "node": "west end rafter rafter 01 mesh 0.2",
+        "translation_relative_to_peak": 0.02658039926428835
+      },
+      {
+        "node": "Cap node 12",
+        "translation_relative_to_peak": 0.016557689919765615
+      },
+      {
+        "node": "Cap node 14",
+        "translation_relative_to_peak": 0.0024086477456424383
+      },
+      {
+        "node": "Cap node 9",
+        "translation_relative_to_peak": 0.002400255631867012
+      },
+      {
+        "node": "Cap deck crossbar 01 mesh 0.1",
+        "translation_relative_to_peak": 0.002041754006771839
+      },
+      {
+        "node": "Cap deck crossbar 03 mesh 0.2",
+        "translation_relative_to_peak": 0.001953224166635136
+      },
+      {
+        "node": "Cap node 13",
+        "translation_relative_to_peak": 0.0018422526210916685
+      }
+    ]
+  },
+  "crane_only": {
+    "tip_vertical_from_runway_motion_in": -0.06020465337773913,
+    "tip_vertical_with_trial_boom_flex_in": -0.1526101072408922,
+    "station_vertical_in": {
+      "Cross Center girder crane front south": -0.0013669640596313387,
+      "Cross Center girder crane front north": -0.00975350796359672,
+      "Cross Center girder crane rear south": 0.05777951571479246,
+      "Cross Center girder crane rear north": 0.052532050853368595,
+      "Fascia at 88.75,268": -0.015802590001132908
+    },
+    "base_vertical_reactions_lb": {
+      "DOOR-W.base": -24.786052868168287,
+      "EF@-6.base": -199.52096481146694,
+      "EF@-63.base": 44.599829715791586,
+      "EF@268.base": -215.2475377126246,
+      "N1.base": 1394.2787454286376,
+      "N2.base": 1032.0069168916464,
+      "S1.base": -6.474222224598776,
+      "SW0.base": -122.69561564845633,
+      "Shed hinge base": -13.411064653240844,
+      "W3.base": 37.42984854124537,
+      "W4.base": 73.82011735163839
+    },
+    "force_residual_lb": [
+      2.340388909338742e-07,
+      1.0403269357084355e-08,
+      1.9199358902710628e-07
+    ],
+    "moment_residual_lb_in": [
+      0.14613329759595217,
+      -0.003996862743861129,
+      -0.17714885586337914
+    ],
+    "center_runway_end_vertical_lb": {
+      "CT.top": 455.3959090741039,
+      "R-W4": -2455.3959090742283
+    }
+  },
+  "crane_load_basis": {
+    "tip_load_lb": 2000.0,
+    "tip_y_in": 312.0,
+    "outer_hook_y_in": 306.0,
+    "tail_y_in": 192.0,
+    "front_y_in": 258.0,
+    "rear_y_in": 198.0,
+    "wheelbase_in": 60.0,
+    "tip_overhang_in": 54.0,
+    "x_in": 88.75,
+    "tip_reach_past_north_posts_in": 41.5,
+    "boom_front_moment_lb_ft": 9000.0,
+    "trial_boom": {
+      "Ix_in4": 82.7,
+      "steel_E_psi": 29000000.0,
+      "section": "W8\u00d724",
+      "tip_deflection_from_boom_bending_in": 0.09240545386315306
+    },
+    "reactions_on_building": {
+      "Cross Center girder": {
+        "front south": {
+          "x": 88.75,
+          "y": 254.0,
+          "force_z_lb": -1900.0
+        },
+        "front north": {
+          "x": 88.75,
+          "y": 262.0,
+          "force_z_lb": -1900.0
+        },
+        "rear south": {
+          "x": 88.75,
+          "y": 194.0,
+          "force_z_lb": 900.0
+        },
+        "rear north": {
+          "x": 88.75,
+          "y": 202.0,
+          "force_z_lb": 900.0
+        }
+      }
+    },
+    "total_modeled_vertical_lb": 2000.0,
+    "equipment_sensitivity": false,
+    "vertical_impact": 1,
+    "tip_group_lb": 2000.0,
+    "boom_self_weight_lb": 0,
+    "moving_carriage_weight_lb": 0,
+    "front_row_down_lb": 3800.0,
+    "rear_row_up_lb": 1800.0,
+    "trolley_pair_spacing_in": 8.0
+  },
+  "center_runway_end_bending_released": false,
+  "kingposts_continuous": false
+}
