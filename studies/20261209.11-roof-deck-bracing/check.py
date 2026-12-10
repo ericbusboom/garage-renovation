@@ -55,6 +55,17 @@ def inspect_deck_shear(model, combos):
     print(f'Peak sampled deck shear {shear:.1f} plf ({quad}, {case})', flush=True)
 
 
+def continuous_kingposts(cap, model):
+    """Keep each tube continuous through its internal level-rafter joint."""
+    for name in ('Cross W web 02', 'Cross E web 02'):
+        parent = cap.bars[name]
+        for index, (bar, _) in enumerate(cap.segment_groups[name]):
+            end_i = bar.start == parent.start
+            end_j = bar.end == parent.end
+            model.def_releases(f'{name}#{index}', Ryi=end_i, Rzi=end_i,
+                               Rxj=end_j, Ryj=end_j, Rzj=end_j)
+
+
 class StudyComplete(Exception):
     """Exit the accepted build after the study's solves, before any exports."""
 
@@ -83,13 +94,7 @@ def main():
         def build_loads(*positional, **keywords):
             builder = load_builder(*positional, **keywords)
             if args.continuous_kingposts:
-                for name in ('Cross W web 02', 'Cross E web 02'):
-                    parent = cap.bars[name]
-                    for index, (bar, _) in enumerate(cap.segment_groups[name]):
-                        end_i = bar.start == parent.start
-                        end_j = bar.end == parent.end
-                        builder.model.def_releases(f'{name}#{index}', Ryi=end_i, Rzi=end_i,
-                                                   Rxj=end_j, Ryj=end_j, Rzj=end_j)
+                continuous_kingposts(cap, builder.model)
             return builder
 
         for stiffness in args.stiffness:
