@@ -11,6 +11,8 @@ December 10, 2026 · Layout study based on the [accepted first-floor geometry](.
 | 18.4 in. east, Powerwall inset 6 in. | 37.6 in. | 36 in. | 8.05 sq ft | 7.41 sq ft |
 | 12.4 in. east, Powerwall surface-mounted | 43.6 in. | 36 in. | 5.43 sq ft | 4.99 sq ft |
 
+The S1 and E-S2 post centers are 63 in. south of the existing garage wall’s outside face at y=0. Both wall-shift trials keep that north–south dimension. The shed pad runs to the post centerline in the model.
+
 The pad area uses the 63 in. run from the south frame line to y=0. The inside strip uses the 58 in. run from the south inside face to y=0. The existing pad can stay in place. The plans keep the door, counter, sink, laundry, and Powerwall north–south station in place. The Powerwall follows the relocated west wall east. The proposed short return from the original jamb closes the gap at the entrance, with the hinge post retained to preserve the door opening. Moving the shed wall line requires coordination of the south corner column, shed west beam and supports, the wall return, the south braces and the foundation.
 
 ## Wall and utility coordination

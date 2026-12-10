@@ -134,7 +134,19 @@ def plan(ax, option):
     text(ax, 227.5, 18, "Washer\n/ dryer")
     text(ax, 227.5, -46, "Sink")
     text(ax, 131, 11, "South entry")
-    ax.set(xlim=(102, 254), ylim=(-80, 35), aspect="equal")
+    if not option.shift:
+        post_x, post_y, _ = FRAME["members"]["S1"]["start"]
+        ax.plot([100, JAMB], [0, 0], color=GRAY, linewidth=.75)
+        ax.plot([100, post_x], [post_y, post_y], color=GRAY, linewidth=.75)
+        ax.annotate("", (101, post_y), (101, 0), arrowprops=dict(
+            arrowstyle="<->", color=INK, linewidth=1.2, shrinkA=0, shrinkB=0))
+        text(ax, 95, post_y / 2, f"{-post_y:g}″", INK, "bold", size=11, rotation=90)
+        ax.plot(post_x, post_y, marker="o", markersize=3.5, color="white",
+                markeredgecolor=INK, zorder=9)
+        text(ax, post_x, -71, "S1 post center", size=8)
+        text(ax, 120, 2.5, "Garage wall face", size=7.5,
+             bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    ax.set(xlim=(90, 254), ylim=(-80, 35), aspect="equal")
     ax.axis("off")
 
 
