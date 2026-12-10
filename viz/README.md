@@ -16,6 +16,8 @@ the largest version number or newest modification time. The current accepted lay
 
 The [accepted garage assembly](latest/garage-3d.html) uses
 OpenSCAD and three.js for category visibility, sections, and measurement.
+Its sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
+frame and the 2,000 lb static force arrows.
 The [previous assembly](20261207.02-openscad-garage/garage-3d.html) retains the flat cap framing. The
 [model registry](assembly-models.json) links the accepted assembly and separate
 experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html),

@@ -2,6 +2,8 @@
 
 **December 10, 2026 · 36 and 48 in reach study**
 
+The 36 in configuration was selected. See the [accepted model and installed load rerun](../../viz/20261210.04-accepted-sliding-tube-crane/README.md).
+
 [Open the 36 in 3D study](../../viz/20261210.02-sliding-tube-crane/garage-3d.html) · [Both reaches and stowed position](../../viz/20261210.02-sliding-tube-crane/tube-layout.svg) · [Solver files](../../viz/20261210.02-sliding-tube-crane/README.md)
 
 Cross W and Cross E remain the two W8×24 runways. Four beam trolleys support the sliding guides, two under each runway. The trolleys are parked in the operating position while the two **96 in HSS4×4×¼ tubes** slide north–south through their guides. A front HSS crosshead joins the legs, with a fixed centered hoist near the nose. The optional rear crosshead closes the U into a rectangle and can help control racking. In this layout both crossheads stay outside their respective guides along the modeled stroke. The equipment case includes both crossheads. The solver treats the lift as centered, with equal force on the two tracks.

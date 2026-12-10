@@ -306,6 +306,8 @@ def main():
     parser.add_argument('--openscad', default=shutil.which('openscad') or
                         '/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD')
     variants = parser.add_mutually_exclusive_group()
+    variants.add_argument('--accepted-crane', action='store_true',
+                          help='Rebuild the accepted garage viewer and sliding-crane analysis')
     variants.add_argument('--flat-cap', action='store_true', help='Rebuild the previous flat-cap assembly')
     variants.add_argument('--level-end-rafters', action='store_true',
                           help='Build the accepted level end rafters (the default)')
@@ -317,6 +319,11 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
+
+    if args.accepted_crane:
+        from accepted_crane import build_accepted
+        build_accepted(args.openscad, output)
+        return
 
     if not args.flat_cap:
         from accepted_layout import build_accepted_layout

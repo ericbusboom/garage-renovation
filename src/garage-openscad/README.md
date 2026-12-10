@@ -1,6 +1,13 @@
 # Garage OpenSCAD build
 
-The retained frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and its Python design revisions. The default build uses the W8×24 roof with level end rafters, the accepted southeast plan in `data/model/accepted-southeast-layout.json`, and BR-N-2 in the upper northwest bay. Use `--ground-floor-north-brace` to rebuild the preceding level-end-rafter layout or `--flat-cap` for the earlier flat-cap assembly. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
+Rebuild the current accepted viewer and analysis with
+`python src/garage-openscad/build.py /tmp/garage-accepted --accepted-crane`.
+This publishes the selected 36 in sliding-tube crane, its stowed and deployed load
+cases, and the continuous roof kingposts. The display uses the reviewed garage and
+crane study meshes. The bounds, member colors, and load-case metadata are written
+to the same output directory.
+
+For native OpenSCAD exports of the underlying garage building, the retained frame comes from `lean_to_rafters.build()`, which resolves the COMPAS baseline and its Python design revisions. The base-building build uses the W8×24 roof with level end rafters, the accepted southeast plan in `data/model/accepted-southeast-layout.json`, and BR-N-2 in the upper northwest bay. Use `--ground-floor-north-brace` to rebuild the preceding level-end-rafter layout or `--flat-cap` for the earlier flat-cap assembly. `build.py` passes member IDs, endpoints, section dimensions, rafter cut profiles, and deck extents to OpenSCAD. [`frame.scad`](frame.scad) defines the display profiles for the members. HSS sections use their outside dimensions. Connection hardware and welds are outside the scope of the model.
 
 - [`walls.scad`](walls.scad) defines the walls, doors, glazing, and stairwell partition. It uses frame datums and the retained opening measurements from `data/model/parameters.json`. The retained south wall follows the structural visualization’s 5 in. thickness.
 - [`roofs.scad`](roofs.scad) defines the solar roof, hipped cap, lean-to, trim, and skylight from frame datums.
