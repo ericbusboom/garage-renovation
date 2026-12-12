@@ -5,27 +5,32 @@ from unittest.mock import patch
 import argparse
 import json
 
-from post import HERE, NAME, BASE_NODE, JOINT, add_to_frame, accepted_crane, roof_fascia
+from post import HERE, NAME, BASE_NODE, B1A, B2, add_to_frame, accepted_crane, roof_fascia
+from solve_review import change_for_test
 
 
 class Finished(Exception):
     """Stop before the accepted exporter checks an unchanged member roster."""
 
 
-def check(state, variant, openscad, shear=False):
+def check(state, variant, openscad, shear=False, site=B1A, omit_floor_wind=False):
     solve = roof_fascia.solve
     row = {}
 
     def solve_with_post(cap, *, load_builder, **options):
-        add_to_frame(cap.frame)
+        add_to_frame(cap.frame, site)
         if shear:
             # Diagnostic only. Both ends meeting BWI at each station release bending.
-            for beam, joint in [('B-1A', JOINT), ('B-2', '@3.75,185')]:
+            for crossing in (B1A, B2):
+                beam, joint = crossing.beam, crossing.joint
                 assert sum(m == beam and joint in (i, j) for m, i, j in cap.frame.segments) == 2
                 cap.frame.pinned_ends.append((beam, joint))
 
         def factory(*args, **kwargs):
             builder = load_builder(*args, **kwargs)
+            if omit_floor_wind:
+                change_for_test(builder, 'floor_wind_off')
+                row['wind_on_interior_floors'] = False
             factory.model = builder.model
             return builder
 
@@ -43,6 +48,15 @@ def check(state, variant, openscad, shear=False):
                                                        key=base.RxnFY.get),
                    member_demand_capacity={m:round(float(result['members'][m]['dcr']), 4)
                                            for m in (NAME, 'BWI', 'B-1A', 'B-2')})
+        if site == B2:
+            # Capture the signed minimum as well as the gravity maximum.
+            cases = roof_fascia.roof.loads.strength_combos('L100')
+            minimum = min(cases, key=base.RxnFY.get)
+            row.update(station=site.station, minimum_base_reaction_lb=round(float(base.RxnFY[minimum]), 1),
+                       minimum_case=minimum, floor_check_flags=result['deflection_violations'],
+                       crossing_vertical_D_plus_L_in={
+                           c.station:round(float(factory.model.nodes[c.joint].DY['S2 D+L']), 4)
+                           for c in (B1A, B2)})
         print(row, flush=True)
         raise Finished
 
