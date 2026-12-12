@@ -63,7 +63,7 @@ class Section:
     family: str          # 'HSS' | 'W' | 'wood'
     b: float             # outside width  (in)
     d: float             # outside depth  (in)
-    t: float             # design wall thickness, 0 for W / wood
+    t: float             # HSS design wall, W flange thickness or zero for wood
     A: float
     Iy: float            # weak-axis second moment (about the local y axis)
     Iz: float            # strong-axis second moment
@@ -77,6 +77,7 @@ class Section:
     weight: float        # lb/ft
     compact: bool = True
     note: str = ''
+    tw: float = 0.0  # W web thickness, separate from the flange
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -137,7 +138,7 @@ def _frac(v: float) -> str:
 
 
 def wide_flange(name, A, d, bf, tw, tf, Ix, Iy, Zx, Zy, Sx, Sy, J, rx, ry, wt) -> Section:
-    return Section(name, 'W', bf, d, tf, A, Iy, Ix, J, Zy, Zx, Sy, Sx, ry, rx, wt, True)
+    return Section(name, 'W', bf, d, tf, A, Iy, Ix, J, Zy, Zx, Sy, Sx, ry, rx, wt, True, tw=tw)
 
 
 def sawn_lumber(name: str, b: float, d: float) -> Section:

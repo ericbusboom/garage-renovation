@@ -62,7 +62,7 @@ class Check:
     dcr: float
     mode: str                 # what governs
     combo: str
-    P: float = 0.0            # lb, + tension
+    P: float = 0.0            # lb, + compression
     Mz: float = 0.0           # lb-in, strong axis
     My: float = 0.0
     V: float = 0.0
@@ -136,9 +136,13 @@ def shear_capacity(sec: sections.Section, Fy_ksi: float) -> float:
     if sec.family == 'HSS':
         Aw = 2.0 * (sec.d - 3.0 * sec.t) * sec.t
     else:
-        Aw = sec.d * sec.t if sec.t else sec.A
-        Aw = sec.d * 0.245 if sec.name == 'W8X24' else (
-             sec.d * 0.170 if sec.name == 'W6X8.5' else Aw)
+        # Section.t holds flange thickness on W sections. The shear area uses the web.
+        if sec.family == 'W':
+            if sec.tw <= 0:
+                raise ValueError(f'{sec.name} needs a web thickness for shear')
+            Aw = sec.d * sec.tw
+        else:
+            Aw = sec.d * sec.t if sec.t else sec.A
     return PHI_V * 0.6 * Fy_ksi * Aw
 
 
