@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage · Matching the two W12 roof beams</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7f6;color:#192a32;font:16px/1.46 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:24px 24px 56px;margin:auto}nav,.links,.controls{display:flex;align-items:center;gap:10px 21px;flex-wrap:wrap}
+nav{padding-bottom:16px;border-bottom:1px solid #b8cccb;font-size:14px}nav b{font-size:12px;letter-spacing:.1em;color:#51666c;margin-right:auto}
+a{font-weight:600;color:#136177;text-underline-offset:3px}.open{background:#095b52;color:white;padding:10px 15px;border-radius:5px;text-decoration:none}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.13}h1{font-size:clamp(31px,4vw,48px);margin:23px 0 10px}h2{font-size:26px;margin:0 0 12px}h3{font-size:18px;margin:0 0 6px}p{max-width:960px;margin:9px 0 14px}section{margin:26px 0 0;padding-top:21px;border-top:1px solid #b8cccb}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.card,.scroll{border:1px solid #c7d8d6;border-radius:7px;background:white}.card{padding:15px;min-width:0}
+svg{display:block;width:100%;font:14px system-ui;fill:#273b41}select{font:inherit;max-width:100%;background:white;border:1px solid #94aeac;border-radius:5px;padding:9px;color:inherit}label{font-size:14px;font-weight:600;max-width:100%}
+small,.note{display:block;color:#4f6369;font-size:14px}.scroll{overflow:auto;margin-top:12px}table{width:100%;text-align:right;white-space:nowrap;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 12px;border-bottom:1px solid #dae3e3}th{font-weight:600;background:#e5efed}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}tr.hi{background:#e1f4eb;font-weight:650}
+.warn{color:#aa361c;font-weight:700}.flag{border-left:4px solid #ad5729;background:#fff2e5;padding:12px 16px;margin:17px 0}.foot{margin-top:16px;font-size:14px}
+@media(max-width:820px){.pair{grid-template-columns:1fr}main{padding:15px}nav b{width:100%}.card{padding:11px}select{display:block;font-size:14px}}
+</style>
+<main>
+<nav><b>GARAGE &nbsp; / &nbsp; STUDY 10 &nbsp; · &nbsp; DEC 11, 2026</b><a href="../20261211.07-accepted-frame/garage-3d.html">Accepted model</a><a class="open" id="full3d" href="match19/garage-3d.html#corner">Matching W12s in 3D ↗</a></nav>
+<h1>Can R-W1 and BE.upper use the same W12?</h1>
+<p>In the matching trial, R-W1 and BE.upper meet at S3 with their top flanges level. Both use W12×19, the same section as B-2. The loft spans independently. All four 3D trials keep the roof and floor lines, the BWI post and the outer BE. None uses a sliding loft joint.</p>
+<div class="links"><a href="match19/garage-3d.html#corner">Both W12s in 3D</a><a href="match19/garage-3d.html#rw">R-W1 and five shoes</a><a href="match19/garage-3d.html#south">S3 corner</a><a href="match19/garage-3d.html#east">East frame</a><a href="#common">W12 results ↓</a></div>
+<div class="controls"><label>Compare with accepted &nbsp; <select id="option"></select></label></div>
+<div style="display:flex;gap:16px;align-items:center;margin-top:10px"><div style="width:74px;flex:none" id="profile"></div><div id="profileNote"></div></div>
+<div class="pair"><div class="card"><h3>Accepted · Three short beams</h3><div id="before"></div><small>Both east posts extend to the loft. BE.upper ends at each post and releases bending there.</small></div>
+<div class="card"><h3 id="trialTitle"></h3><div id="after"></div><small id="trialText"></small></div></div>
+<div class="links"><a href="w15/garage-3d.html#east">W8×15 in 3D</a><a href="garage-3d.html#east">HSS with both posts</a><a href="omit8/garage-3d.html#east">HSS without E.W3</a><a href="match19/garage-3d.html#post">E.W3</a><a href="match19/garage-3d.html#cler">E.clerestory</a><a href="match19/garage-3d.html#north">N2 end</a></div>
+<p class="note">These matching side views show the inner frame. The purple BE is projected from 36 in farther east. R-W1 runs perpendicular to BE.upper at S3. The 3D links open the four named trials. The amber volumes mark interfaces still to be detailed.</p>
+<section id="common">
+<h2>One W12 or two weights?</h2>
+<p>W12 names a nominal depth. W12×16 and W12×19 weigh 16 and 19 lb per foot. Only the two <b>All</b> rows use a single section across the twelve beams in this comparison. The W8 roof group and other profiles stay as selected.</p>
+<div class="scroll"><table><thead><tr><th>Package</th><th>R-W1</th><th>BE.upper</th><th>At 114 in¹</th><th>Outer BE</th><th>B-2 live</th><th>Δ lb</th></tr></thead><tbody id="packages"></tbody></table></div>
+<p class="note">¹ BE.upper at the same demand with an assumed maximum unbraced length of 114 in. The preceding column uses the full continuous span, except in the accepted three-piece layout. Percentages are primary peak demand divided by modeled capacity. B-2 live is sag in inches against a 0.677 in target. Δ lb is gross member steel versus accepted. Negative means less steel.</p>
+<p><b>Matched</b> changes R-W1 and BE.upper to the named section and uses W12×19 at B-2. <b>Simple</b> releases bending at both R-W1 ends. <b>Ring</b> also uses W12×19 at outer BE with the original R-W1 end assumptions. <b>All</b> standardizes the previous W12 and W14 members plus BE.upper. <b>Diagonals</b> adds two steel tubes between E.top and BE.upper to the matched pair.</p>
+<div class="flag" id="warning"></div>
+<div class="scroll"><table><thead><tr><th>Package</th><th>R-W1 at 114 in</th><th>BE at 114 in</th><th>R-W1 roof sag</th><th>BE total sag</th><th>Peak except BE.upper</th></tr></thead><tbody id="restraints"></tbody></table></div>
+<p class="note">The second table tests the effect of changing the assumed unbraced lengths, holding demand fixed. R-W1 uses 245½ in and BE uses 83 in in the first table. Here each is checked at 114 in. Sag in inches uses dead plus roof live for R-W1 and dead plus floor live for BE. The peak excludes only BE.upper and retains the original restraint lengths.</p>
+<p><b>Keep the two W12 weights under review.</b> The all-19 option adds about 496 lb compared with Ring. Releasing the bending restraint at both ends of R-W1 moves it from about 70% to 99%. The actual end details matter. The two added diagonals lower BE.upper to about 48% but occupy wall space. Check whether the roof can furnish effective restraint first.</p>
+<p>R-W1 and BE.upper share a top elevation at S3. Five roof shoes touch the new R-W1 in the W12×19 model. Check their reduced contact area, the S3 connections, and all twelve rafter clips. BE.upper and R-W1 still need lateral restraint and slenderness checks. Outer BE relies on the existing 83 in restraint assumption. Changing the outer beam to W12×19 at the same axis leaves ¾ in gaps at three supports and twelve rafter seats. It also conflicts with six beam ends and eight ribs.</p>
+</section>
+<section>
+<h2>Why try a rectangular tube alongside a W-beam?</h2>
+<p>BE.upper sits tight to the roof, storage and twelve rafter ends. These options keep the top edge and use the same two short posts and independent loft. A positive gap means each rafter needs a connection that reaches farther. A negative gap means the flange runs into the current cut. The last column assumes engineered lateral restraint at a closer spacing.</p>
+<div class="scroll"><table><thead><tr><th>BE.upper</th><th>Width</th><th>Rafter gap</th><th>Roof overlap</th><th>Storage overlap</th><th>Full 22 ft 1½ in</th><th>114 in</th></tr></thead><tbody id="widths"></tbody></table></div>
+<p class="note">Overlap in cubic inches refers to the girder alone in the existing model. Small overlaps can indicate a fit-up adjustment. All attachments need their own checks. No option has an installed price yet.</p>
+</section><section>
+<h2>Does a hanger move the loft load off E.top?</h2>
+<p>At E.W3, the upper girder and roof beam remain linked by a stiff post. A hanger below the girder can pull on both. The table follows the additional force caused by loading the loft. Select a crane position and upper deck stiffness to compare like for like.</p>
+<label>Primary run &nbsp; <select id="run"></select></label>
+<div class="scroll"><table><thead><tr><th>At the E.W3 line</th><th>Lift on B-2</th><th>Down on BE.upper</th><th>Down on E.top</th><th>Roof share</th></tr></thead><tbody id="share"></tbody></table></div>
+<p class="note">Pounds, from the factored C2 combination minus a separate solve with only the loft live load removed. Negative means the opposite direction. Small forces can still circulate between levels with no loft hanger. Roof share divides the added E.top load by the added lift on B-2 where a direct link exists. The clerestory also connects to sloped framing, so the same two-way split does not apply there.</p>
+<p><b>What if only the bottom half of E.W3 remains?</b> In the three B-2 link trials there is a vertical link from the loft to BE.upper, with open space above it. For the 8 in tube in the stowed 5 kip/in run the link lifts B-2 by 2,343 lb under dead plus loft live load. Under dead plus roof live load it pushes down by 1,670 lb. A tension-only hanger would go slack and needs a separate analysis. The clerestory still links the girder to the roof.</p>
+<div class="card"><h3 id="direction"></h3><div id="balance"></div></div>
+<p class="note">Arrows show the actual vertical forces on BE.upper in C3, the roof-heavy stowed case at 5 kip/in. The twelve sloped rafters are grouped. The arrows report joint forces only. They exclude the weight applied between these stations. S3 bears on B-S at loft height. Its reaction still has to reach the foundations through B-S and its supports.</p>
+</section>
+<section>
+<h2>Compare strength, sag and weight</h2>
+<p>Percentages are preliminary member demand divided by modeled capacity. The continuous upper-girder screen takes no intermediate lateral bracing credit. A high ratio flags a problem to resolve. A low ratio leaves the connections and supports to check.</p>
+<div class="scroll"><table><thead><tr><th>Frame option</th><th>BE.upper</th><th>E.top</th><th>N2</th><th>B-2 live</th><th>Peak</th><th>R = 2</th><th>Δ lb</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">Member peaks cover both crane positions and 5 and 20 kip/in deck assumptions. R = 2 is a separate deployed 20 kip/in sensitivity. Δ lb is gross modeled steel versus accepted before connection hardware and cuts. Positive means added steel. The last column excludes erection labor. B-2 live deflection is in inches, with a 0.677 in target for its original span.</p>
+<div id="limit" class="flag"></div>
+<div class="scroll"><table><thead><tr><th>Selected option</th><th>Accepted</th><th>Trial</th></tr></thead><tbody id="detail"></tbody></table></div>
+<p class="note">¹ Maximum vertical movement relative to the line between S3 and N2. ² Peak unamplified horizontal component in the seismic runs.</p>
+</section>
+<section>
+<h2>What controls the choice?</h2>
+<p><b>Check the direction of force at both post ends.</b> In the matched W12×19 trial the short E.W3 post sees 120 to 2,090 lb of tension at its foot. In the two-post tube trial, E.W3 can lift BE.upper. A seat alone cannot carry that tension. E.clerestory sees forces in both directions. Verify the tube walls, load introduction, welds, end restraint, supplier reactions and the actual rotation at each interface.</p>
+<p><b>Keep the loft independent for the next review.</b> Making the existing three pieces heavier barely changes the route to the roof. Running a second W12×19 below the upper beam requires breaking the transverse spans at three crossings in the tested detail. That lower girder deflects about 1.18 in under live load against 0.74 in. Even with an assumed 83 in brace interval it exceeds the strength screen.</p>
+<p><b>Check beam width as well as depth.</b> W8×18 overlaps the roof and storage envelopes. The 3 in wide tube clears them along the beam and leaves a 0.47 in gap at each existing rafter face. Detail those twelve interfaces, both end connections and the wall opening. Resolve remaining local overlaps at the posts, glazing, storage and roof.</p>
+<p><b>Separate gravity framing from seismic qualification.</b> Rigid joints and diagonals describe assumed elastic behavior. They do not establish a qualified moment or braced frame. Check the lateral system, diaphragms, the BWI post footing and W4 uplift before selecting an option.</p>
+<div class="flag">Study only. The accepted assembly is unchanged. The 3D contact volumes are for coordination. These comparisons do not authorize construction, member removal or a steel order.</div>
+<div class="links foot"><a href="checks.csv">160 frame runs</a><a href="forces.csv">Load paths</a><a href="local-ends.csv">Local end forces</a><a href="supports.csv">Base reactions</a><a href="match19/members.csv">W12 member checks</a><a href="match19/geometry.json">W12 geometry</a><a href="results.json">Comparisons</a></div>
+</section></main>
+<script>
+const data=/*DATA*/,M=data.options, $=id=>document.getElementById(id);
+const names={
+ match19:'Matched W12×19',match16:'Matched W12×16',simple19:'Simple ends · W12×19',ring19:'Ring · W12×19',all16:'All W12×16',all19:'All W12×19',web19:'Diagonals · W12×19',
+ tube8:'HSS 8×3×¼ · Both upper posts',omit8:'HSS 8×3×¼ · Omit E.W3',tube10:'HSS 10×3×¼ · Both upper posts',omit10:'HSS 10×3×¼ · Omit E.W3',
+ w13:'W8×13 · Independent loft',w15:'W8×15 · Independent loft',
+ suspend8:'HSS 8×3×¼ · B-2 link only',suspend10:'HSS 10×3×¼ · B-2 link only',suspend12:'W12×19 · B-2 link only',
+ accepted:'Accepted W6×8.5',heavy:'Three heavier W12×19 pieces',clear16:'W12×19 · Keep B-2 W12×16',clear:'W12×19 · Independent loft',clear12:'W12×16 · Independent loft',
+ light8:'W8×18 · Independent loft',mid8:'W8×21 · Independent loft',clear8:'W8×24 · Independent loft',
+ frame:'W12×19 · Rigid post feet',portal:'W12×19 · Rigid feet and ends',brace:'W12×19 · Two diagonals',
+ tie:'W12×19 · Two loft hangers',rigid:'Hangers + rigid post feet',bracedTie:'Hangers + diagonals',tie8:'W8×24 · Two loft hangers',pair:'W12×19 · Upper and lower'};
+function label(n){
+ const c=M[n].config;
+ if(M[n].schedule['R-W1']===c.size)return 'R-W1 and BE.upper both use '+c.size.replace('X','×')+'. Outer BE is '+M[n].schedule.BE.replace('X','×')+'. '+(n==='simple19'?'Simple R-W1 ends. ':c.diagonal?'Two new upper diagonals. ':'')+'Both posts stop at BE.upper.';
+ if(c.mode==='split')return 'Three individual spans frame into the original posts. Both posts reach the loft.';
+ if(c.lower)return 'BE.lower runs below BE.upper. B-1, B-1A and B-2 end at the new lower girder and resume on its other side.';
+ if(c.mode==='omit')return 'Only the clerestory post connects to BE.upper. E.W3 is omitted. No connection to B-2.';
+ if(c.mode==='suspend')return 'A pin-ended tube links W12×16 B-2 to BE.upper. No post above that link. The clerestory ends on BE.upper.';
+ if(c.mode==='tie')return 'Two pin-ended steel tubes connect the loft to BE.upper. They can take tension or compression. '+(c.diagonal?'Two upper diagonals added.':c.moment?'Upper post feet modeled rigid.':'');
+ return (c.diagonal?'Two upper diagonals. ':c.endfix?'Rigid upper feet and girder ends. ':c.moment?'Rigid upper post feet. ':'Simple post feet. ')+(c.b2?'B-2 is W12×19.':'B-2 stays W12×16.')+' The loft is clear of both posts.';
+}
+const svg=(inner,h,title)=>'<svg viewBox="0 0 480 '+h+'" role="img" aria-label="'+title+'">'+inner+'</svg>';
+function elev(n){
+ const c=M[n].config,split=c.mode==='split',omit=['omit','suspend'].includes(c.mode),tie=c.mode==='tie';
+ const x=y=>44+(y-2.5)*1.46,z=h=>380-h*1.46;
+ const line=(a,b,d,e,col,w,extra='')=>'<line x1="'+x(a)+'" y1="'+z(b)+'" x2="'+x(d)+'" y2="'+z(e)+'" stroke="'+col+'" stroke-width="'+w+'" '+extra+'/>';
+ const teal='#367277',blue='#2360ab',green='#008364',orange='#d96729',purple='#806298',ink='#526770';
+ const top=234,up=158;
+ const word=(xx,yy,s)=>'<text text-anchor="middle" x="'+xx+'" y="'+yy+'">'+s+'</text>';
+ let fig=line(-7,0,280,0,'#9eb5b9',2)+line(-10,112.5,268,112.5,purple,9)+line(2.5,112.5,2.5,163,teal,8)+line(268,0,268,top,teal,8)+line(71,top,268,top,'#538899',11)+line(2.5,162,71,208,ink,5);
+ if(split)for(const [a,b] of [[5,68.5],[73.5,182.5],[187.5,265.5]])fig+=line(a,up,b,up,green,n==='heavy'?15:8);
+ else fig+=line(5,up,265.5,up,green,12);
+ if(c.diagonal)fig+=line(71,up,185,top,ink,5)+line(185,up,268,top,ink,5);
+ for(const y of (omit?[71]:[71,185])){
+   fig+=line(y,split?112.5:162,y,top-3,orange,8);
+   if(tie)fig+=line(y,112.5,y,154,'#b35334',5);
+ }
+ if(c.mode==='suspend')fig+=line(185,112.5,185,154,'#b35334',5);
+ if(c.lower)fig+=line(2.5,112.5,268,112.5,blue,14);
+ for(const y of [2.5,71,128,185])fig+=line(y,106.5,y,118.5,blue,7);
+ fig+=word(275,21,'E.top')+word(143,21,'E.clerestory')+word(c.diagonal?383:350,77,omit?'Open bay':'E.W3')+word(227,132,'BE.upper')+word(20,178,'S3')+word(454,136,'N2');
+ for(const [y,s] of [[2.5,'B-S'],[71,'B-1'],[128,'B-1A'],[185,'B-2']])fig+=word(x(y),245,s);
+ fig+=word(235,279,c.lower?'BE.lower on inner line':'Outer BE · 36 in beyond this line')+word(234,368,'Grade');
+ fig+=line(156,79,156,107,c.lower?blue:purple,1.5);
+ return svg(fig,392,names[n]+' viewed from the east');
+}
+const opt=$('option'),run=$('run'),keys=Object.keys(names);
+keys.forEach(k=>opt.add(new Option(names[k],k)));
+Object.keys(M.accepted.changes).forEach((k,i)=>run.add(new Option(['Stowed · 5','Stowed · 20','Deployed · 5','Deployed · 20'][i]+' kip/in',k)));
+const row=(id,values,sel=false)=>$(id).insertAdjacentHTML('beforeend','<tr class="'+(sel?'hi':'')+'"><td>'+values.join('</td><td>')+'</td></tr>');
+const pct=x=>'<span class="'+(x>1?'warn':'')+'">'+(100*x).toFixed(1)+'%</span>';
+const num=x=>Math.round(x).toLocaleString('en-US'),inch=x=>x.toFixed(3)+' in';
+$('before').innerHTML=elev('accepted');
+function update(){
+ const n=opt.value,o=M[n],c=o.config;
+ const hollow=c.size.startsWith('HSS'), depth=parseInt(c.size.replace(/^HSS|^W/,'')), gap=data.fit[c.size]?.gap_per_side??0, width=3.94-2*gap;
+ const x=41-width*4,h=depth*8,w=8*width;
+ $('profile').innerHTML='<svg viewBox="0 0 82 '+(h+8)+'" role="img" aria-label="Section of BE.upper"><g fill="#008364">'+(hollow?'<rect x="'+(x+1.25)+'" y="5.25" width="'+(w-2.5)+'" height="'+(h-2.5)+'" rx="3" fill="none" stroke="#008364" stroke-width="2.5"/>':'<path d="M'+x+' 4h'+w+'v3h-'+(w/2-1.2)+'v'+(h-6)+'h'+(w/2-1.2)+'v3h-'+w+'v-3h'+(w/2-1.2)+'v-'+(h-6)+'h-'+(w/2-1.2)+'Z"/>')+'</g></svg>';
+ $('profileNote').innerHTML=(hollow?'<b>HSS '+depth+'×3×¼</b> is hollow rectangular steel, '+depth+' inches tall and 3 inches wide with a nominal ¼-inch wall.':'<b>'+c.size.replace('X','×')+'</b> is a wide-flange steel I-beam. Its flanges are '+width.toFixed(2)+' inches wide.')+'<small>Green shows BE.upper in end view. The section is schematic. B-2 is '+(c.b2?'W12×19.':'W12×16.')+'</small>';
+ const destination={tube8:['garage-3d.html#east','HSS in 3D'],omit8:['omit8/garage-3d.html#east','Open bay in 3D'],w15:['w15/garage-3d.html#east','W8×15 in 3D']}[n]||['match19/garage-3d.html#corner','Matched W12×19 in 3D'];
+ $('full3d').href=destination[0];$('full3d').textContent=destination[1]+' ↗';
+ $('packages').innerHTML=$('restraints').innerHTML='';
+ for(const k of ['accepted','match16','match19','simple19','ring19','all16','all19','web19']){
+   const r=M[k],s=r.members,l=r.sag['B-2'][0];
+   if(k!=='accepted')row('restraints',[names[k],pct(r.restraint['R-W1'][1]),pct(r.restraint.BE[1]),inch(r.chords['R-W1'][2]),inch(r.sag.BE[1]),r.other[1]+' · '+pct(r.other[0])],n===k);
+   row('packages',[names[k],pct(s['R-W1']),pct(s['BE.upper']),k==='accepted'?'—':pct(r.restraint['BE.upper'][1]),pct(s.BE),'<span class="'+(l>.677083?'warn':'')+'">'+l.toFixed(3)+'</span>',(r.delta>0?'+':'')+num(r.delta)],n===k)
+ }
+ $('warning').innerHTML='<b>BE.upper controls the matched W12×19 trial.</b> Its full-span check is '+pct(M.match19.members['BE.upper'])+'. Crediting restraint every 114 in brings that to '+pct(M.match19.restraint['BE.upper'][1])+'. The model does not establish the strength or stiffness of that restraint. The 3D viewer shows the full-span result.';
+ $('widths').innerHTML='';
+ for(const k of ['w13','w15','light8','clear','tube8']){
+   const o=M[k],f=data.fit[o.config.size],g=f.gap_per_side;
+   row('widths',[names[k].split(' ·')[0],(3.94-2*g).toFixed(2)+' in',(g>0?'+':'')+inch(g),f.roof.toFixed(3),f.storage.toFixed(3),pct(o.members['BE.upper']),pct(o.restraint['BE.upper'][1])],n===k);
+ }
+ $('after').innerHTML=elev(n);$('trialTitle').textContent=names[n];$('trialText').textContent=label(n);
+ for(const id of ['share','table','detail'])$(id).innerHTML='';
+ for(const k of new Set(['accepted','heavy','tie','rigid','tie8','suspend8','suspend10','suspend12','tube8','omit8',n])){
+   const d=M[k].changes[run.value];
+   row('share',[names[k],num(d.w_loft_up),num(d.w_upper_down),num(d.w_etop_down),d.w_loft_up>0?(100*d.w_etop_down/d.w_loft_up).toFixed(0)+'%':'—'],k===n);
+ }
+ const q=o.roof;
+ $('direction').textContent='Roof-heavy case · '+names[n];
+ $('balance').innerHTML='<div class="scroll"><table><thead><tr><th>Force on BE.upper</th><th>S3 end</th><th>Clerestory</th><th>E.W3 line</th><th>N2 end</th><th>12 rafters</th></tr></thead><tbody><tr><td>Vertical · lb</td>'+
+ [q.south_up,-q.c_upper_down,-q.w_upper_down,q.north_up,q.rafters_up].map((v,i)=>'<td>'+(i===2&&c.mode==='omit'?'Post omitted':(v>0?'↑ ':'↓ ')+num(Math.abs(v)))+'</td>').join('')+'</tr></tbody></table></div>';
+ for(const k of keys){
+    const a=M[k],m=a.members,d=a.sag['B-2'][0];
+    row('table',[names[k],pct(m['BE.upper']),pct(m['E.top']),pct(m.N2),'<span class="'+(d>.677083?'warn':'')+'">'+d.toFixed(3)+'</span>',pct(a.main[0]),pct(a.reduced[0]),(a.delta>0?'+':'')+num(a.delta)],k===n);
+ }
+ const range=o.restraint['BE.upper'];
+ $('limit').innerHTML='<b>'+names[n]+'</b> · '+o.main[1]+' controls the primary member check at '+pct(o.main[0])+'. '+(c.mode==='split'?'The original three spans have a longest interval of 114 in.':'BE.upper reaches '+pct(o.members['BE.upper'])+' at the full span and '+pct(range[1])+' assuming effective restraint every 114 in. Intermediate bracing requires verification.')+' '+o.upper_flags.join(' · ');
+ for(const [title,get] of [['R-W1 · south roof',a=>pct(a.members['R-W1'])],['W.top',a=>pct(a.members['W.top'])],['BE · outboard',a=>pct(a.members.BE)],['B-1 live · target 0.677 in',a=>inch(a.sag['B-1'][0])],['B-2 total · target 1.016 in',a=>inch(a.sag['B-2'][1])],['BE.upper · dead + roof live movement¹',a=>inch(a.chords['BE.upper'][2])],['BWI post compression',a=>num(a.post)+' lb'],['W4 uplift',a=>num(a.w4)+' lb'],['W4 uplift at R = 2',a=>num(a.w4R2)+' lb'],['Loft lateral movement²',a=>inch(a.move)]]){
+    row('detail',[title,get(M.accepted),get(o)]);
+ }
+}
+if(keys.includes(location.hash.slice(1)))opt.value=location.hash.slice(1);
+opt.onchange=()=>{history.replaceState(null,'','#'+opt.value);update()};run.onchange=update;update();
+</script></html>
