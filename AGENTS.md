@@ -12,6 +12,10 @@ Show only the accepted model in the garage web viewer's navigation (Eric, 2026-1
 
 Buy the garage roof framing as finished structural products (Eric, 2026-12-07). Prefer a standard supplier system that fits the roof and bearings, or have a truss manufacturer engineer and deliver complete assemblies. Update the model from the supplier’s submittal. The experimental shapes are for comparison and vendor coordination.
 
+Keep all new garage supports independent of and clear of the original foundations (Eric, 2026-12-12). The existing floor may be cut and excavated for new foundations. Give the old slab and footings no structural credit. Preserve the accepted post locations in comparison studies unless Eric selects a change.
+
+Treat cabinets, machines and other shop items as movable for foundation planning (Eric, 2026-12-12). Their locations can inform staging. Check fixed utilities separately.
+
 ## Project documentation
 
 Keep project documents, research, and study updates organized in the internal

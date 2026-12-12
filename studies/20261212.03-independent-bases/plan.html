@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent garage foundations · Layout study</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f3;color:#1d343d;margin:0;font:15px/1.45 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:18px 24px 64px}
+a{color:#066455;text-underline-offset:3px;font-weight:550}nav,.bar,.legend,.actions{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}nav,.bar{justify-content:space-between}
+nav{padding-bottom:14px;border-bottom:1px solid #d3dad8;font-size:14px}.sub,small,.legend{color:#4c626c;font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;line-height:1.07;margin:20px 0 8px}h2{font-size:21px;letter-spacing:-.022em}h3{font-size:16px;margin-bottom:6px}
+p{margin:6px 0 12px}.tag{font-size:12px;color:#875015;font-weight:680;letter-spacing:.07em;text-transform:uppercase}
+button,select{cursor:pointer;background:white;color:inherit;font:inherit;border:1px solid #b5c6c4;padding:8px 12px;border-radius:7px}button[aria-pressed=true]{background:#174542;color:white;border-color:#174542}
+.actions{gap:7px;margin:15px 0}.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}.block{border:1px solid #cedad7;background:white;border-radius:14px;padding:18px;min-width:0}
+#plan{width:100%;max-height:530px;display:block}#plan text{fill:#19373d;font:650 14px system-ui,sans-serif;stroke:white;stroke-width:3;paint-order:stroke;stroke-linejoin:round}#plan .anno{font-size:12px;fill:#5a6f73}
+#plan a:hover circle{fill:#e5861d}.legend{justify-content:center;gap:4px 13px}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px;font-variant-numeric:tabular-nums}
+.stats strong{display:block;font-size:24px;letter-spacing:-.03em;color:#105c55}.warn{color:#9f401c}.notice{background:#f3f6f5;padding:12px;border-radius:8px;margin:11px 0}
+label{font-size:14px}select{padding:5px 8px;font-size:14px}input{accent-color:#17635d}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin:9px 0}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid #e1e6e4}th{color:#435f65;font-size:12px}td:first-child,th:first-child{text-align:left}
+section{margin-top:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:10px}.pair p{margin-bottom:2px}summary{cursor:pointer;color:#086552;font-weight:580}.scroll{overflow:auto}tr.active{background:#eaf5f2}
+@media(max-width:920px){.layout,.pair{grid-template-columns:1fr}main{padding:12px}.block{padding:14px}.actions button{font-size:13px;padding:7px 9px}.stats strong{font-size:21px}}
+@media print{body{background:white}.block{break-inside:avoid}button[aria-pressed=false],nav{display:none}.layout{grid-template-columns:1fr 1fr}main{padding:0}}
+</style>
+<main>
+<nav><a href="../20261212.01-accepted-w12/garage-3d.html">← Accepted assembly</a><a href="garage-3d.html">Three cuts in 3D ↗</a><a href="../20261212.01-accepted-w12/footings.html">Post loads</a><span class="tag">Study only · December 12, 2026</span></nav>
+<h1>Working around the old foundations</h1>
+<p>The floor can be opened. All support comes from new work. The 12 steel post locations stay fixed.</p>
+<div class="actions" id="choices" aria-label="Layout comparison"></div>
+<div class="layout">
+<div class="block">
+<div class="bar"><label>Extra reserve at old walls <select id="buffer"><option>0</option><option>6</option><option>12</option><option>18</option><option selected>24</option><option>30</option></select> in</label>
+<label><input id="shop" type="checkbox"> Movable shop items</label></div>
+<svg id="plan" viewBox="-103 -357 404 465" role="img" aria-label="Plan of new bearing areas around the old wall perimeter, with fixed post labels"></svg>
+<div class="legend"><span><i style="background:#75ceb1"></i>Through floor</span><span><i style="background:#96c6e5"></i>Outside</span><span><i style="background:#f4d4cb"></i>Protected</span><span><i style="background:#da802a"></i>Transfer path</span></div>
+<p class="sub">Click a post to see it in the accepted garage. The shaded band models the original walls plus the chosen allowance, including former door openings. It tests uncertainty in plan only.</p>
+</div>
+<div class="block" aria-live="polite">
+<h2 id="title"></h2><p id="note"></p>
+<div id="stats"></div><div id="check" class="notice"></div>
+<div id="analysis">
+<div class="bar"><h3>Group equilibrium</h3><label>Lever arm <select id="arm"><option>0</option><option selected>24</option><option>48</option></select> in</label></div>
+<div id="tbl"></div><p class="warn" id="wind"></p><p id="spanCheck" class="sub"></p>
+<p class="sub">Pressure uses all 36 primary service cases and ideal compression-only springs. No fit means compression contact could not be established in every case. Restraint is a lower bound from factored force and overturning, before concrete weight. R = 2 is a separate seismic sensitivity. Changing the lever arm tests the effect of shear below the floor.</p>
+</div>
+<details id="moves"><summary>Movable items over work areas</summary><p id="moveList" class="sub"></p></details>
+</div>
+</div>
+<section class="block"><h2>Transfer checks for the preferred layout</h2>
+<div class="pair">
+<div><h3><a href="garage-3d.html#westSpan">West wall · B-2 and W3 ↗</a></h3><p>Span over the old foundation to a new interior support. A separate 103 in simple span carrying the two vertical post loads sees about <b id="moment"></b> kip-ft in the primary strength cases. The outer end can lift. Direct burial of J097 on this wall line is excluded.</p></div>
+<div><h3><a href="garage-3d.html#entrySpan">South entry · jambs and E-S3 ↗</a></h3><p>Use one new outside strip and an interior area by the laundry. Both jambs and the shed corner need a load path across the protected band. Keep the door sweep and threshold clear. Verify the available vertical gap before choosing steel or concrete transfers.</p></div>
+<div><h3>North return · N2 and E-N2</h3><p>The third interior area sits south of the old north wall and works with a new exterior strip. Removing that area puts the gravity resultant outside the remaining support in this geometry. A bridge still has to fit at the north jamb.</p></div>
+<div><h3 class="warn">No crossing is approved</h3><p>The orange lines show where the new structure must pass above old concrete without touching or loading it. If there is no room, move the transfer up into the new frame and reanalyze. Keep soil disturbance, temporary support and services out of the old foundation’s influence zone.</p></div>
+</div></section>
+<section class="block"><h2>Can we skip one of the floor openings?</h2>
+<p>Each interior area works with a different set of exterior supports. Removing one area while keeping the rest of the preferred layout shows why all three are worth investigating.</p>
+<div class="scroll"><table><tr><th>Interior area removed</th><th>Service cases needing extra restraint</th><th>Items to move if retained</th></tr>
+<tr><td>IW · west wall</td><td>12 of 36</td><td>D1</td></tr>
+<tr><td>IN · near N2</td><td>36 of 36</td><td>GF-C3 lower</td></tr>
+<tr><td>IE · shed corner</td><td>36 of 36</td><td>GF-C1 and laundry</td></tr></table></div>
+<p class="sub">This check uses a 24 in lever arm, zero foundation weight and unlimited compression on the remaining areas. The counts identify cases where gravity and bearing alone cannot balance overturning. Shop items only affect installation. Locate fixed services separately. Extra slab openings may be needed for access and transfer members.</p>
+</section>
+<section class="block"><h2>Comparison at a 24 in lever arm</h2>
+<div id="compare" class="scroll"></div>
+<p class="sub">Bearing area is a cost indicator. It excludes excavation room, beams, caps, shoring, anchor hardware, depth, reinforcing and slab repair. No concrete quantity or price is established. The screened layouts use the same frame reactions.</p>
+<div class="bar"><a href="block-cases.csv">6,800 group load cases ↓</a><a href="search.csv">Area search ↓</a><a href="targets.csv">Pressure sensitivity ↓</a><a href="https://github.com/ericbusboom/garage-renovation/tree/main/studies/20261212.03-independent-bases">Methods and sources ↗</a></div>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), entries=Object.entries, [W,L,XE,YN]=data.dimensions;
+let choice=Object.hasOwn(data.options,location.hash.slice(1))?location.hash.slice(1):'repeat';
+$('choices').innerHTML=entries(data.options).map(([k,q])=>'<button data-key="'+k+'">'+q.title+'</button>').join('');
+$('choices').onclick=e=>{if(e.target.dataset.key){choice=e.target.dataset.key;location.hash=choice;draw()}};
+window.onhashchange=()=>{choice=Object.hasOwn(data.options,location.hash.slice(1))?location.hash.slice(1):'repeat';draw()};
+$('moment').textContent=data.west.factored.value.toFixed(1);
+function rect([a,b,c,d],fill,stroke,tag=''){return '<rect x="'+a+'" y="'+(-d)+'" width="'+(c-a)+'" height="'+(d-b)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.1"><title>'+tag+'</title></rect>'}
+function label(x,y,t,c=''){return '<text x="'+x+'" y="'+(-y)+'" class="'+c+'" text-anchor="middle">'+t+'</text>'}
+function line(a,b,color,width=1,dash=''){return '<line x1="'+a[0]+'" y1="'+(-a[1])+'" x2="'+b[0]+'" y2="'+(-b[1])+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function outline(b,fill){
+ const [w,s,e,n]=data.wall;
+ return '<path d="M'+(-b)+' '+b+'H'+(W+b)+'V'+(-L-b)+'H'+(-b)+'Z M'+(w+b)+' '+(-s-b)+'H'+(W-e-b)+'V'+(-L+n+b)+'H'+(w+b)+'Z" fill="'+fill+'" fill-rule="evenodd"/>';
+}
+function force(x){return x.value.toFixed(2)}
+function draw(){
+ const option=data.options[choice],b=+$('buffer').value,h=$('arm').value;
+ const clashes=option.conflicts[b],items=entries(option.overlaps).filter(([z,j])=>j.length);
+ document.querySelectorAll('[data-key]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.key===choice));
+ let map=rect([0,0,W,L],'#f0f3f1','#778989')+outline(b,'#f4d4cb')+outline(0,'#bf7463');
+ map+=line([-80,YN],[XE,YN],'#526a72',1,'5 4')+line([XE,YN],[XE,-92],'#526a72',1,'5 4')+label(123,338,'Estimated property lines','anno')+label(-64,338,'↑ N');
+ for(const [k,r] of entries(option.boxes)){
+  const flag=clashes.includes(k)||option.limits.includes(k),inside=k.startsWith('I');
+  map+=rect(r,flag?'#ef9c85':inside?'#75ceb1':'#96c6e5',flag?'#921f11':inside?'#0c6a5b':'#215c85',k+' · '+(r[2]-r[0]).toFixed(1)+' × '+(r[3]-r[1]).toFixed(1)+' in');
+  if(inside)map+=label((r[0]+r[2])/2,(r[1]+r[3])/2-5,({IW:'IW',IN:'IN',IE:'IE',ID:'ID'})[k],'anno');
+ }
+ if($('shop').checked)for(const [k,r] of entries(data.items))map+=rect(r,'#72629236','#726292',k);
+ for(const [a,c] of option.lines||[])map+=line(a,c,'#d07819',2.7,'6 3');
+ const offsets={'W4':[-38,16],W3:[-42,0],J097:[1,-22],N1:[0,-22],N2:[-14,-23],'E-N2':[24,-23],'E-S2':[21,-16],'E-S3':[23,20],S1:[0,-29],SW0:[0,-30],'DOOR-W':[-22,20],Hinge:[14,20]};
+ for(const [k,[x,y]] of entries(data.posts)){
+  const [dx,dy]=offsets[k];map+='<a href="../20261212.01-accepted-w12/garage-3d.html#base-'+k+'">'+line([x,y],[x+dx,y+dy],'#253b45')+'<circle cx="'+x+'" cy="'+(-y)+'" r="5" fill="#183f4a" stroke="#fff" stroke-width="1.3"/>'+label(x+dx,y+dy-4,k)+'</a>';
+ }
+ map+=line([19,118],[79,118],'#53666e',1.8)+label(49,124,'5 ft','anno')+label(123,98,'Existing floor','anno');
+ $('plan').innerHTML=map;$('title').textContent=option.title;$('note').textContent=option.note;
+ $('stats').innerHTML=option.groups?'<div class="stats">'+[[Object.keys(option.boxes).length,'Bearing areas'],[option.area,'Total ft²'],[option.inside,'Inside ft²']].map(([v,t])=>'<div><strong>'+v+'</strong><small>'+t+'</small></div>').join('')+'</div>':'';
+ $('check').innerHTML=(clashes.length?'<b class="warn">'+clashes.length+' area overlaps</b> · '+clashes.join(', '):'<b>Bearing areas clear the test band at '+b+' in</b>')+(option.limits.length?'<br>Beyond estimated property line · '+option.limits.join(', '):'')+'<br><small>Plan test only. Actual footing edges, depth, soil and safe work limits remain unknown.</small>';
+ $('moveList').textContent=items.map(([z,j])=>z+' · '+j.join(', ')).join(' / ')||'None projected.';
+ $('analysis').hidden=!option.groups;
+ if(option.groups){
+ let table='<table><tr><th>Group</th><th>Service psf</th><th>Min. kip</th><th>R = 2 kip</th></tr>';
+ for(const [k,g] of entries(option.groups)){
+  const z=g.depths[h];
+  table+='<tr><td>'+k+'</td><td>'+(z.allService?Math.round(z.allService.value).toLocaleString('en-US'):'<b class="warn">No fit</b>')+'</td><td>'+force(z.primary)+'</td><td>'+force(z.reduced)+'</td></tr>';
+ }
+ $('wind').textContent=choice==='wider'?'At the 48 in lever arm, service wind puts the south group near 1,610 psf with about one fifth of its area in contact.':'';
+ const span=choice==='wider'?data.westWider:choice==='repeat'?data.west:null;
+ $('spanCheck').textContent=span?'West transfer alone · '+span.span+' in span · '+span.factored.value.toFixed(1)+' kip-ft factored bending · '+span.tension.value.toFixed(1)+' kip outer uplift.':'';
+ $('tbl').innerHTML=table+'</table><b>Whole layout · '+option.depths[h].map(force).join(' / ')+' kip</b><br><small>Simultaneous restraint bounds, primary / R = 2. Individual peaks occur in different cases.</small>';
+ }
+ $('compare').innerHTML='<table><tr><th>Layout</th><th>Areas</th><th>Inside ft²</th><th>Total ft²</th><th>Peak service psf</th><th>Min. restraint kip</th></tr>'+entries(data.options).filter(([k,q])=>q.groups).map(([k,q])=>'<tr class="'+(k===choice?'active':'')+'"><td>'+q.title+'</td><td>'+Object.keys(q.boxes).length+'</td><td>'+q.inside+'</td><td>'+q.area+'</td><td>'+(Object.values(q.groups).every(g=>g.depths[24].allService)?Math.round(Math.max(...Object.values(q.groups).map(g=>g.depths[24].allService.value))):'No fit')+'</td><td>'+force(q.peak)+'</td></tr>').join('')+'</table>';
+}
+for(const id of ['shop','buffer','arm'])$(id).onchange=draw;draw();
+</script>
+</html>
