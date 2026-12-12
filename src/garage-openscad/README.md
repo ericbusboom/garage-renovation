@@ -1,6 +1,6 @@
 # Garage OpenSCAD build
 
-Rebuild the current accepted utility viewer and geometry with
+Rebuild the preceding utility viewer and geometry with
 `python src/garage-openscad/accepted_utilities.py /tmp/garage-accepted-utilities`.
 It exports the changed shed and loft equipment from `utilities.scad` and
 `data/model/accepted-utility-layout.json` over the retained crane release.
@@ -37,3 +37,7 @@ Open [the viewer](http://127.0.0.1:8765/garage-3d.html) while the server is runn
 The color dropdown uses the original structural viewer’s demand/capacity, governing-load, and moment-frame palettes. The accepted build writes its display geometry as JSON. The previous decked-roof release includes the coupled first- and second-order screening for that geometry.
 
 The mural is a detail from Diego Rivera’s *Detroit Industry*, photographed by Mary Ann Sullivan. The reference image in `data/images/rivera-north-main-scene.jpg` is for personal and educational use.
+
+## Selected west post
+
+Run `python src/garage-openscad/accepted_post.py` from the project root to assemble the selected B-2 post release. It preserves the utility layout. The upper frame and crane analyses predate this support. Use the [post study](../../studies/20261211.03-b2-post/README.md) for the comparison basis.
