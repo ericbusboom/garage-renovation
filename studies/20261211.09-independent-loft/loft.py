@@ -26,7 +26,8 @@ KH=1e6
 B2={'B-2':'W12X19'}
 RING=dict.fromkeys(RIM,'W8X18')
 LIGHT={**B2,**SELECT,**RING}
-OPTIONS={'guide':B2,'locked':B2,'short':B2,'soft':B2,'free':B2,'originalSize':{},
+OPTIONS={'guide':B2,'locked':B2,'tied16':{},'short':B2,'soft':B2,'free':B2,'originalSize':{},
+         'fitted':B2,'offset':B2,
          'rim':{**B2,**RING},'posts':{**B2,**SELECT},'light':LIGHT,
          'both19':{**LIGHT,**dict.fromkeys(COMMON,'W12X19')},
          'south19':{**LIGHT,'R-W1':'W12X19'},
@@ -48,10 +49,11 @@ class Contact:
     with the balancing couple returned to the loft by a rigid offset. Each
     active branch uses the coordinated study's converged second order step.
     """
-    def __init__(self,m,case,free,option):
+    def __init__(self,m,case,free,option,zero):
         self.base=System(m,case,free)
         self.cache={}
-        self.mode=option
+        self.mode='locked' if option=='tied16' else option
+        self.zero=zero
         self.travel=.25 if option=='short' else TRAVEL
         self.kh=1e4 if option=='soft' else KH
         self.record={}
@@ -90,24 +92,25 @@ class Contact:
 
     def solve(self,m,case,rhs,fixed,d2):
         # Solve each combination independently, including re-closing contacts.
-        active=self.branch([0.,0.])
+        active=self.branch(-self.zero)
         attempted=set()
         while True:
             if active in attempted:
                 active=next(v for v in product((-1,0,1),repeat=2) if v not in attempted)
             attempted.add(active)
             s=self.tangent(active)
-            bias=self.b[1::3].T@np.array([KY*self.travel if v==1 else 0 for v in active])
+            bias=self.b[1::3].T@np.array([KY*(z+(self.travel if v==1 else 0)) if v else 0
+                                          for z,v in zip(self.zero,active)])
             m.study=s
             s.solve(m,case,rhs+bias,fixed,d2)
             d=m.D(case).ravel()
             rel=(self.B@d).reshape(2,3)
-            wanted=self.branch(rel[:,1])
+            wanted=self.branch(rel[:,1]-self.zero)
             if active==wanted:break
             active=wanted
         # Independent check of the nonlinear law on the original matrix.
         force=rel*self.kh
-        y=rel[:,1]
+        y=rel[:,1]-self.zero
         force[:,1]=KY*(np.minimum(y,0)+np.maximum(y-self.travel,0))
         if self.mode=='locked':force[:,1]=KY*y
         if self.mode=='free':force[:,1]=0
@@ -153,6 +156,14 @@ def service(b,name):
 
 def run(folder,option,case,openscad):
     state,deck,mode=case.split('-')
+    # Fit the lower seat to the stowed dead-load position of the vertically
+    # free comparison. Keep this same datum under subsequent crane deployment.
+    zero=np.zeros(2)
+    if option in ('fitted','offset'):
+        path=folder/f'free-stowed-{deck}-review.json'
+        seat=json.loads(path.read_text())['contact'][S1]
+        zero=np.array([seat[n]['opening_in'] for n in FEET])
+        if option=='offset':zero-=.25
     previous=c.layout
     original=c.modify
     def layout(cap,mode):
@@ -178,7 +189,7 @@ def run(folder,option,case,openscad):
 
     def step(m,lc,p,fer,free,fixed,d2,*args,**kwargs):
         assert not np.any(d2)
-        if not hasattr(m,'guide'):m.guide=Contact(m,lc,free,option)
+        if not hasattr(m,'guide'):m.guide=Contact(m,lc,free,option,zero)
         m.guide.solve(m,lc,(p-fer).ravel(),fixed,d2)
 
     def save(state,deck,mode,b,r,f):
@@ -211,7 +222,7 @@ def run(folder,option,case,openscad):
             r['springs']={k:dict(start=s.i_node.name,end=s.j_node.name,k_lb_in=s.ks,
                           envelope_lb=max((float(abs(s.axial(lc))),lc) for lc in m.load_combos))
                           for k,s in m.springs.items()}
-        r.update(option=option,case=case,audit=m.study.audit,contact=m.guide.record,
+        r.update(option=option,case=case,zero_in=zero.tolist(),audit=m.study.audit,contact=m.guide.record,
                  spans={n:service(b,n) for n in ('B-1','B-1A','B-2','BE')})
         path=folder/f'{option}-{case}.json'
         path.write_text(json.dumps(r,default=float,allow_nan=False)+'\n')

@@ -185,11 +185,12 @@ def audit(g,mesh,changed,objs,old):
                           travel_samples=41,verified_end_contacts=2)
     report['context']=[]
     for k,d in mesh.items():
-        if d['category'] in {'frame','crane','roofs','floors','opening'}:continue
+        if d['category'] in {'frame','crane'}:continue
         obj=unpack(d)
         for x in sorted(changed):
             vol=(obj^objs[x]).volume()
             if vol>.001:
+                assert d['category']!='floors',(k,x,vol)
                 prior=(obj^old[x]).volume() if x in old else 0.
                 report['context'].append([k,x,round(prior,4),round(vol,4)])
                 if k!='Walls' and x in old:assert vol<=prior+.001,(k,x,prior,vol)

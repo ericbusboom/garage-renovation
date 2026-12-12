@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent loft · East post review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f7;color:#19282e;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:26px 26px 50px}
+nav,.row{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+nav{border-bottom:1px solid #bfcecd;padding:0 0 17px;font-size:14px}
+a{color:#075f79;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}
+nav b{margin-right:auto;letter-spacing:.09em;color:#425d65;font-size:12px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.032em}h1{margin:24px 0 10px;font-size:clamp(32px,4vw,50px)}
+h2{margin:0 0 12px;font-size:27px}h3{margin:0;font-size:18px}p{margin:9px 0 13px;max-width:940px}
+.open{display:inline-block;background:#105960;color:white;border-radius:5px;padding:10px 17px;text-decoration:none}
+section{margin-top:28px;padding-top:23px;border-top:1px solid #bfcecd}
+figure{margin:0;min-width:0}svg{display:block;width:100%;font:14px Arial,sans-serif;fill:#263c47}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 12px}
+.panel{background:white;border:1px solid #ccd8d9;padding:15px;border-radius:9px}
+small,.note{display:block;color:#51626b;font-size:14px}
+.scroll{overflow-x:auto;border:1px solid #ccd8d9;border-radius:7px;background:white;margin-top:14px}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:15px}
+td,th{padding:9px 14px;border-bottom:1px solid #dce5e5}
+th{background:#e7eeee;color:#3b555b;font-size:13px}
+td:first-child,th:first-child,.why td:last-child,.why th:last-child{text-align:left}
+tr:last-child td{border:0}tr.focus{background:#e4f5ef;font-weight:600}.warn{color:#a33813;font-weight:700}
+select{display:block;padding:9px;background:white;border:1px solid #8ca2a5;border-radius:5px;font:inherit;max-width:100%;color:#1a323a}
+label{font-size:14px;font-weight:600;max-width:100%}
+.panel strong{font-size:21px;color:#155b65} .call{margin-top:18px;border-left:4px solid #ba5b2c;background:#fff3e6;padding:12px 16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:16px}nav b{width:100%}td,th{padding:8px}}
+</style>
+<main>
+<nav><b>GARAGE &nbsp; / &nbsp; STUDY 09 &nbsp; · &nbsp; DEC 11, 2026</b><a href="../20261211.07-accepted-frame/garage-3d.html">Accepted model</a><a href="../20261211.08-east-beam/">Original load path</a><a class="open" href="garage-3d.html">Open full trial in 3D ↗</a></nav>
+<h1>Let the loft carry its own load</h1>
+<p>The accepted connections let the roof pick up part of the floor through two east posts. In this trial the posts can slide vertically at the loft. B-2 gets a deeper section with its top held flush. The existing BWI post and continuous N2 stay put.</p>
+<div class="grid">
+<figure class="panel"><h3>Accepted &nbsp;·&nbsp; Shared joint</h3><svg id="prior" viewBox="0 0 465 205" role="img" aria-label="Accepted E.W3 bears on B-2 with translations tied, pulling up on the beam in the loft case."></svg>
+<small>In the stowed C2 case, E.W3 pulls up on B-2 by about 9,000 lb and down on the upper joint by about 9,850 lb.</small></figure>
+<figure class="panel"><h3>Trial &nbsp;·&nbsp; Guided foot</h3><svg id="trial" viewBox="0 0 465 205" role="img" aria-label="Trial E.W3 can rise relative to B-2 while the guide transfers horizontal forces."></svg>
+<small>Under the same load, the guide rises 0.760 in relative to B-2. Its vertical pull is zero. The head still carries 1,239 lb in tension.</small></figure>
+</div>
+<div class="row"><a href="garage-3d.html#b2">B-2 span</a><a href="garage-3d.html#cross">BWI crossing</a><a href="garage-3d.html#post">E.W3</a><a href="garage-3d.html#cler">E.clerestory</a><a href="garage-3d.html#slot">Cut through guide</a></div>
+<p class="note">Matching elevations looking north through B-2. Steel positions are schematic and the guide symbol is enlarged. The 3D trial shows the unloaded fit with both carriages at the lower stop.</p>
+<section>
+<h2>Where the load goes</h2>
+<p>Once the two feet can lift, the roof beams work much more evenly. BE and the support below BWI pick up more load. No posts or beams were removed.</p>
+<div class="scroll"><table><thead><tr><th>Peak across four primary runs</th><th>Accepted</th><th>Guides + B-2</th><th>Lighter option</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="note">Each member has its own governing combination. Percentages compare demand with modeled capacity. Horizontal movement is the largest unamplified seismic component. The 3D color menu uses the middle column. Both E.top and W.top now peak under C3, the roof-heavy combination.</p>
+<h2 style="margin-top:26px">How much does the loft sag?</h2>
+<div class="scroll"><table><thead><tr><th>With both guides</th><th>Live + hoist*</th><th>Added after dead</th><th>Live target</th><th>Total</th><th>Total target</th></tr></thead><tbody id="service"></tbody></table></div>
+<p class="note">Inches below the support chord. *The hoist applies when deployed. The added movement compares loaded and dead-only states at matching points. The live target is span/360 and the total target is span/240. B-1 is closest to the live target.</p>
+</section>
+<section>
+<h2>Watch the guide move</h2>
+<p>Choose a load case. The teal housing stays on the beam. The gold carriage moves with the post. At the bottom it can bear down. At the top it can pull up. Between stops it transfers only horizontal force.</p>
+<div class="row"><label>Crane · roof stiffness (kip/in) · test<select id="run"></select></label><label>Load combination<select id="combo"></select></label></div>
+<div class="grid" id="guides" aria-live="polite"></div>
+<p class="note">Vertical section showing the carriage only, with the near fork plate hidden. Pin rotation and elastic contact compression omitted. The blue dimensions show the full inch of trial movement. In the initial fit, neither upper stop engaged in 544 combinations per foot. E.clerestory bore down in 205, reaching 2,522 lb. E.W3 stayed open throughout the initial fit tests.</p>
+<div class="scroll"><table><thead><tr><th>Foot condition</th><th>E.W3 travel</th><th>E.W3 pull</th><th>Clerestory travel</th><th>Clerestory pull</th></tr></thead><tbody id="stops"></tbody></table></div>
+<p><b>Do not specify one inch from these results.</b> If the bearing is set after dead load and the carriage starts ¼ in above it, E.W3 uses almost the entire slot. The last two rows use the relative position under stowed dead load as the installation reference. This tests starting position only. Real erection stages and tolerances remain open.</p>
+<div class="call"><b>A short slot puts the floor back on the roof.</b> A ¼ in stop took up to 5,837 lb of pull at E.W3. A vertically tied pin took 8,372 lb. The one-inch trial used up to 0.7635 in at E.W3 and 0.599 in at E.clerestory. Verify usable travel after construction tolerances, installation sequence, friction, rotation and seismic movement.</div>
+</section>
+<section>
+<h2>What can get lighter?</h2>
+<p>Price the four W8×18 roof beams first, then price 3/16 in walls for twelve 5 in square posts separately. Retain both W8×24 crane girders, BE and R-W1 at W14×22, and the quarter-inch walls at N2 and the two guided posts.</p>
+<div class="scroll"><table class="why"><thead><tr><th>Trial with guides</th><th>lb saved</th><th>BE</th><th>Main peak</th><th>R = 2 peak</th><th>E.W3 rise</th><th>Decision</th></tr></thead><tbody id="options"></tbody></table></div>
+<p class="note">Nominal member weight versus accepted, including the 70 lb increase for B-2. Excludes connections, offcuts, field work and fabrication. Main peak covers four runs. R = 2 is a separate sensitivity. E.W3 rise is in inches across all runs of each option. Only the first row is modeled in 3D.</p>
+<details><summary>Which sections change?</summary><p id="sections"></p></details>
+</section>
+<section>
+<h2>Check the east beam restraints first</h2>
+<p>BE runs between E-S3 and E-N2 across this bay. The member check assumes effective restraint at all three loft crossings. The modeled shear plates leave that assumption unverified. The following test holds the peak bending demand fixed and varies the assumed unbraced length.</p>
+<figure class="panel"><svg viewBox="0 0 740 92" role="img" aria-label="BE in plan between E-S3 and E-N2. B-1, B-1A, B-2 meet it at intervals of 68.5, 57, 57 and 83 inches.">
+<path stroke="#196192" stroke-width="10" d="M45 43H695"/><path stroke="#49888b" stroke-width="8" d="M213 43V16M352 43V16M492 43V16"/>
+<path stroke="#273e51" stroke-width="17" d="M45 34V52M695 34V52"/>
+<g text-anchor="middle" font-weight="bold"><text x="45" y="22">E-S3</text><text x="172" y="19">B-1</text><text x="310" y="19">B-1A</text><text x="454" y="19">B-2</text><text x="695" y="22">E-N2</text>
+<text x="129" y="73">68.5 in</text><text x="283" y="73">57 in</text><text x="422" y="73">57 in</text><text x="594" y="73">83 in</text><text x="586" y="21">BE · plan</text></g></svg></figure>
+<div class="scroll"><table><thead><tr><th>Assumed effective restraint</th><th>Longest gap</th><th>Trial W14×22</th><th>Pair option W12×19</th></tr></thead><tbody id="brace"></tbody></table></div>
+<p class="note">Strong-axis flexure only. Applying the peak moment to the longest gap is a sensitivity test. Confirm the actual compression flange, brace stiffness, strength and force path for both directions of bending. Also verify the assumed 36 in restraint of B-2.</p>
+</section>
+<section><h2>Before releasing any steel</h2>
+<p><b>Engineer the two ends together.</b> The E.W3 head sees up to 1,432 lb axial tension. The foot takes up to 913 lb sideways. The carriage and spherical bearing illustrate the needed motion. They have no verified assembly sequence, welds, pin capacity or stop rating. Ask the engineer and roof supplier to price a simpler standard detail achieving the same movement.</p>
+<p><b>Review lateral resistance and foundations.</b> W4 uplift reaches 20.9 kips with 10.0 kips simultaneous shear. Uplift reaches 35.8 kips in the separate R = 2 run. BR-W-2 reaches 96.5% in that run. Verify diaphragm transfer, brace connections, anchors, soil and the BWI footing. One kip equals 1,000 lb.</p>
+<p><b>Resolve physical conflicts.</b> The new solids add no frame overlaps above 0.001 in³. The original 236 roof overlaps remain. The straight fork interfered at eight clerestory positions. The revised guide cleared all 1,088 tested positions in the initial fit. Review the east wall pocket, glazing, crate B1 and shelving S2. Use the engineered roof supplier’s bearings and member geometry before final checks.</p>
+<p class="call">Preliminary comparison for structural review. The accepted assembly is unchanged. The calculations do not establish permit compliance, construction safety or an equipment rating.</p>
+<div class="row"><a href="checks.csv">91 runs</a><a href="members.csv">191 trial members</a><a href="guide-forces.csv">Guide forces</a><a href="support-forces.csv">Base reactions</a><a href="geometry.json">CAD record</a><a href="results.json">Comparisons</a></div>
+</section></main>
+<script>
+const data=/*DATA*/, opt=data.options, $=id=>document.getElementById(id);
+const pct=x=>'<span class="'+(x>1?'warn':'')+'">'+(x*100).toFixed(1)+'%</span>';
+const row=(id,items,focus=false)=>$(id).insertAdjacentHTML('beforeend','<tr class="'+(focus?'focus':'')+'"><td>'+items.join('</td><td>')+'</td></tr>');
+function elevation(id,trial){
+  $(id).innerHTML='<path d="M20 127H432" stroke="#7b9eb0" stroke-dasharray="3 3"/>'+
+  '<path fill="#135c89" d="M37 127H424V142H37z"/><path fill="#546b79" d="M75 142h9v49h-9zM67 142h25v5H67z"/>'+
+  '<path stroke="#305464" stroke-width="3" d="M73 127h13m-6 0v15m-7 0h13M417 125h14m-7 0v19m-7 0h14"/>'+
+  '<path stroke="#0d847e" stroke-width="4" d="M364 14h17m-9 0v13m-8 0h17"/>'+
+  '<path fill="#d96326" d="M367 29h10V'+(trial?104:127)+'h-10z"/>'+
+  '<text x="306" y="25">E.top</text><text x="314" y="63">E.W3</text>'+
+  '<text x="99" y="162">BWI + post</text><text x="414" y="162">BE</text>'+
+  '<text x="36" y="115">B-2  /  W12×'+(trial?'19':'16')+'</text>'+
+  '<text x="213" y="190">Floor elevation unchanged</text>'+
+  (trial?'<rect x="362" y="102" width="20" height="25" fill="#267b81"/><rect x="367" y="105" width="10" height="18" fill="white"/><circle cx="372" cy="110" r="5" fill="#ebae42"/><path stroke="#586e76" d="M330 108H359"/><text x="230" y="112">Guide opens</text>':
+  '<path stroke="#ad3d1f" stroke-width="3" d="M352 126V91m-6 7 6-8 6 8"/><text x="216" y="108">Pull from above</text>');
+}
+elevation('prior',false);elevation('trial',true);
+const base=['accepted','guide','light'].map(n=>opt[n]);
+for(const k of ['E.top','W.top','E.W3','E.clerestory','N2','B-2','BE'])row('compare',[k,...base.map(m=>pct(m.members[k]))],k==='E.top');
+for(const [n,k] of [['BWI post compression','post'],['W4 uplift','lift']])row('compare',[n,...base.map(m=>(m[k]/1000).toFixed(2)+' kip')]);
+row('compare',['Loft horizontal movement',...base.map(m=>m.loft.toFixed(3)+' in')]);
+for(const [n,k] of [['B-2 · W12×16','originalSize'],['B-2 · W12×19','guide'],['B-1 · W12×16','guide'],['B-1A · W12×16','guide'],['BE · W14×22','guide']]){
+ const r=opt[k].sag[n.split(' ')[0]],L=n.startsWith('BE')?265.5:243.75;
+ row('service',[n,...[r.live,r.increment,L/360,r.total,L/240].map((v,i)=>'<span class="'+(i<=1&&v>L/360?'warn':'')+'">'+v.toFixed(3)+'</span>')],n.includes('×19'));
+}
+for(const [key,name] of [['tied16','Tied pin · B-2 W12×16'],['locked','Tied pin · B-2 W12×19'],['short','¼ in stop'],['guide','1 in stop · initial fit'],['fitted','1 in stop · fitted under dead load'],['offset','Same · starting ¼ in up']]){
+ const fs=opt[key].feet;
+ row('stops',[name,...['E.W3','E.clerestory'].flatMap(k=>[key==='locked'||key==='tied16'?'Tied':Math.min(fs[k].travel,key==='short' ? .25 : 1).toFixed(4)+' in',Math.round(fs[k].pull).toLocaleString('en-US')+' lb'])],key==='guide');
+}
+const labels=['Stowed · 5 · primary','Stowed · 20 · primary','Deployed · 5 · primary','Deployed · 20 · primary','Deployed · 20 · R = 2','Deployed · 20 · lift in seismic','Deployed · 20 · soft loft','Stowed · 5 · wind exposure C'];
+const run=$('run'),combo=$('combo');
+Object.keys(data.cases).forEach((t,i)=>run.add(new Option(labels[i],t)));
+function choose(){
+ const names=Object.keys(data.cases[run.value]),old=combo.value;
+ combo.replaceChildren(...names.map(s=>new Option(s,s)));
+ combo.value=names.includes(old)?old:names.find(s=>s.startsWith('C2 '));
+ draw();
+}
+function draw(){
+ $('guides').innerHTML=data.cases[run.value][combo.value].map(([state,y,p,h],i)=>{
+ const shift=42*y;
+ return '<div class="panel"><h3>'+(i?'E.clerestory on B-1':'E.W3 on B-2')+'</h3>'+
+ '<svg viewBox="0 0 445 220" role="img" aria-label="Carriage is '+y.toFixed(3)+' inches above lower bearing">'+
+ '<rect x="18" y="12" width="157.5" height="184" rx="2" fill="#247a7c"/><rect x="55" y="41" width="84" height="126" fill="#edf3f5"/>'+
+ '<g transform="translate(0,-'+shift+')"><rect x="55" y="83" width="84" height="84" fill="#f3b547"/><circle cx="97" cy="125" r="31.5" fill="#425f75"/><circle cx="97" cy="125" r="15.75" fill="#be612c" stroke="#713419"/></g>'+
+ '<path d="M16 196H178" stroke="#195f8b" stroke-width="15"/><path d="M206 83v42m-6-42h12m-12 42h12" stroke="#196192" stroke-width="2"/>'+
+ '<path d="M97 '+(125-shift)+'H227" stroke="#273e51" stroke-dasharray="4 3"/><circle cx="206" cy="'+(125-shift)+'" r="5" fill="#be612c"/>'+
+ '<text x="237" y="56">1 in upper stop</text><text x="237" y="111" style="font-size:23px;font-weight:bold">'+y.toFixed(3)+' in</text><text x="237" y="145">0 in bearing</text>'+
+ '<text x="237" y="188" fill="#195f8b">Pin travel</text></svg>'+
+ '<strong>'+(state==='open'?'Open':'Bearing')+' · '+Math.max(0,Math.round(p)).toLocaleString('en-US')+' lb down</strong><br>'+Math.round(h)+' lb horizontal · '+(1-y).toFixed(3)+' in to upper stop</div>';
+ }).join('');
+}
+run.onchange=choose;combo.onchange=draw;choose();
+for(const [key,name,decision] of [
+ ['guide','B-2 only','Review guides'],['rim','+ Four W8×18','Price roof fit'],['posts','+ Twelve thinner posts','Price joint work'],
+ ['light','+ Both reductions','Price together'],['south19','Both + R-W1 W12×19','Rework five seats'],
+ ['both19','Both + W12×19 pair','Only 0.020 in left'],['rails','Both + lighter rails','Check trolley fit'],
+ ['common','Both + BE W12×16, R-W1 W12×19','BE over capacity'],['w12','Both + W12×16 pair','Both over capacity']]){
+ const m=opt[key];
+ row('options',[name,Math.round(m.saved),pct(m.members.BE),pct(m.main[0]),pct(m.reduced[0]),Math.min(1,m.feet['E.W3'].travel).toFixed(4),decision],key==='light');
+}
+const changes=opt.light.changes;
+$('sections').textContent='W8×18 on '+Object.keys(changes).filter(n=>changes[n]==='W8X18').join(', ')+'. HSS5×5×3/16 on '+Object.keys(changes).filter(n=>changes[n].startsWith('HSS')).join(', ')+'. All options include B-2 W12×19. Pair refers to BE and R-W1. Roof stiffness selectors are in kip/in.';
+['All three','Without B-1A','Without B-1','Without B-2','Only end supports'].forEach((s,i)=>row('brace',[s,[83,114,125.5,140,265.5][i]+' in',pct(opt.guide.brace[i]),pct(opt.both19.brace[i])]));
+</script>
+</html>
