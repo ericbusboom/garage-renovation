@@ -1,0 +1,38 @@
+<div id="loft-crossings">
+<style>
+#loft-crossings{--line:color-mix(in srgb,var(--foreground) 60%,var(--background));--beam:color-mix(in srgb,var(--foreground) 12%,var(--background));--mark:var(--viz-series-1);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:var(--font-size-base);text-align:center;color:var(--foreground)}
+#loft-crossings svg{display:block;margin:auto;width:174px;max-width:100%;height:144px;stroke:var(--line);fill:var(--beam)}
+#loft-crossings text{stroke:none;fill:var(--foreground);font-family:ui-monospace,monospace}
+#loft-crossings circle{stroke:var(--mark);fill:var(--background);stroke-width:2}
+#loft-crossings .through{fill:color-mix(in srgb,var(--mark) 25%,var(--background));stroke:var(--mark)}
+#loft-crossings .note{color:var(--muted-foreground)}
+@media(max-width:540px){#loft-crossings{grid-template-columns:auto}#loft-crossings section{display:flex;align-items:center;gap:calc(var(--font-size-base)*.5);text-align:left}#loft-crossings svg{width:155px;flex-shrink:0;margin:0}}
+</style>
+<section>
+<svg viewBox="0 0 174 144" role="img" aria-label="Plan of the accepted model. Both beams run through each crossing.">
+ <path d="M10 42H126V54H10Z M10 91H126V103H10Z"/>
+ <path d="M47 22H59V127H47Z" class="through"/>
+ <path d="M47 42H59V54H47Z M47 91H59V103H47Z" fill="var(--mark)"/>
+ <text x="53" y="15" text-anchor="middle">BWI</text><text x="131" y="53">B-2</text><text x="131" y="102">B-1A</text>
+</svg>
+<div><strong>Both continuous</strong><div>BWI 0.894</div><div class="note">Overlapping steel</div></div>
+</section>
+<section>
+<svg viewBox="0 0 174 144" role="img" aria-label="Continuous BWI with bending released in the four transverse beam ends.">
+ <path d="M10 42H38V54H10Z M68 42H126V54H68Z M10 91H38V103H10Z M68 91H126V103H68Z"/>
+ <path d="M47 22H59V127H47Z" class="through"/>
+ <circle cx="42" cy="48" r="4"/><circle cx="64" cy="48" r="4"/><circle cx="42" cy="97" r="4"/><circle cx="64" cy="97" r="4"/>
+ <text x="53" y="15" text-anchor="middle">BWI</text><text x="131" y="53">B-2</text><text x="131" y="102">B-1A</text>
+</svg>
+<div><strong>BWI continuous</strong><div>BWI 1.188</div><div class="note">Flagged run</div></div>
+</section>
+<section>
+<svg viewBox="0 0 174 144" role="img" aria-label="Continuous B-2 and B-1A with bending released on the four BWI ends.">
+ <path d="M47 22H59V32H47Z M47 64H59V81H47Z M47 113H59V127H47Z"/>
+ <path d="M10 42H126V54H10Z M10 91H126V103H10Z" class="through"/>
+ <circle cx="53" cy="37" r="4"/><circle cx="53" cy="59" r="4"/><circle cx="53" cy="86" r="4"/><circle cx="53" cy="108" r="4"/>
+ <text x="53" y="15" text-anchor="middle">BWI</text><text x="131" y="53">B-2</text><text x="131" y="102">B-1A</text>
+</svg>
+<div><strong>Cross beams continuous</strong><div>B-1A 0.954</div><div class="note">Deflection L/211</div></div>
+</section>
+</div>

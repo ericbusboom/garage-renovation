@@ -19,7 +19,7 @@ import frame
 import loads
 
 BASE = ROOT / "viz" / accepted_crane.RELEASE
-TRIALS = ("baseline", "floor_wind_off", "runway_pins", "through_BWI", "split_BWI", "storage_mass")
+TRIALS = ("baseline", "reference_linear", "brace_pins", "floor_wind_off", "runway_pins", "through_BWI", "split_BWI", "storage_mass")
 RUNWAYS = {"Cross W girder", "Cross E girder"}
 
 
@@ -49,6 +49,14 @@ def change_for_test(b, trial):
             assert abs(added + .25*b.applied["L100"].fy) < .1
             return weights
         b.nodal_weights = with_storage
+    elif trial == "brace_pins":
+        for name in ("CT.diag.E","CT.diag.W","W.rear.brace"):
+            a, z = b.index[name][0], b.index[name][-1]
+            if a == z:
+                b.model.def_releases(a, Ryi=True, Rzi=True, Ryj=True, Rzj=True, Rxj=True)
+            else:
+                b.model.def_releases(a, Ryi=True, Rzi=True)
+                b.model.def_releases(z, Ryj=True, Rzj=True, Rxj=True)
     elif trial == "runway_pins":
         for name in sorted(RUNWAYS):
             a, z = b.index[name][0], b.index[name][-1]
@@ -113,6 +121,8 @@ def rerun(out, openscad, state, trial, soft=False):
             change_for_test(b, trial)
             factory.builder = b
             return b
+        if trial == "reference_linear":
+            kw["second_order"] = False  # keep 12 in mesh and brace refinement
         result = solve(cap, load_builder=factory, **kw)
         if trial == "baseline":
             err = max(abs(v["dcr"]-saved["members"][m]["dcr"]) for m,v in result["members"].items())
