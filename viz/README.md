@@ -18,8 +18,8 @@ Eric selected the [coordinated frame](20261211.07-accepted-frame/README.md) on D
 The [accepted garage assembly](latest/garage-3d.html) includes the B-2 post and the physical frame connections.
 Use **Frame** to see the structure and **Assembly** to restore the building.
 The [frame analysis](../studies/20261211.06-coordinated-frame/README.md) and [post comparison](../studies/20261211.03-b2-post/README.md) remain separate.
-Use **Southeast shed** and **Loft utilities** for the equipment locations. The sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
-frame and the 2,000 lb static force arrows.
+Use **Color** for the full frame, including roof members. Click a member to see its peak ratio and governing case across the four primary runs.
+Use **Southeast shed** and **Loft utilities** for the equipment locations. **Sliding crane** turns the stowed or deployed assembly on and off. Cross W and Cross E stay with the frame. **Deploy crane** shows full travel and the 2,000 lb static force arrows.
 The [previous assembly](20261207.02-openscad-garage/garage-3d.html) retains the flat cap framing. The
 [model registry](assembly-models.json) links the accepted assembly and separate
 experiments, including the [lighter upper frame](20261207.03-light-upper-frame/garage-3d.html),
