@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why E.top works harder · Garage frame study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1a3442;--sub:#49606e;--pale:#e6ecec;--paper:#fff;--cool:#006e73;--hot:#b34119;--line:#c5d1d4;font:16px/1.45 'Barlow',system-ui,sans-serif;color:var(--ink);background:#f4f6f5;font-variant-numeric:tabular-nums}
+body{margin:0}main,nav{max-width:1100px;width:94%;margin:auto}
+header{background:var(--ink)}nav{display:flex;align-items:center;gap:20px;padding:13px 0;flex-wrap:wrap;color:white;font-size:.91rem}nav a{color:white}nav b{margin-right:auto;letter-spacing:.075em;text-transform:uppercase}
+a{color:#005d72;text-underline-offset:3px}
+h1,h2,.metric{font:600 clamp(1.9rem,4vw,2.75rem)/1.08 "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+h2{font-size:2rem;margin-bottom:.4em}
+h3,p{margin:.45em 0}.intro{max-width:900px;font-size:1.13rem}
+section{padding:25px 0;border-bottom:1px solid var(--line)}
+.kicker,.meta,th{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.065em;color:var(--sub)}
+.kicker{color:var(--cool);margin:0 0 6px} .small,figcaption{font-size:.91rem;color:var(--sub)}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+button,select{cursor:pointer;background:white;color:var(--ink);border:1px solid #9fb2b8;font:600 .96rem/1.35 Barlow,system-ui,sans-serif;padding:8px 13px;border-radius:5px;max-width:100%}
+button:hover,select:hover{border-color:var(--cool);background:#e4f1ee}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #df922c;outline-offset:2px}
+.grid,.north{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:13px 0}
+.north{grid-template-columns: minmax(280px, .82fr) 1.18fr;align-items:center}
+.panel{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden;padding:14px 18px;margin:0}
+.metric{font-size:2.05rem}.metric small{font:500 .95rem Barlow,system-ui,sans-serif}
+.row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.bar{background:var(--pale);height:6px;margin:10px 0 0}.bar i{height:100%;display:block;background:var(--ink);transition:width .25s}
+svg{width:100%;display:block;max-height:362px}
+svg text{font:600 14px 'Barlow',system-ui,sans-serif;fill:var(--ink)}
+svg .minor{font-size:12.5px;fill:var(--sub);font-weight:500}
+svg .hot,.hot{fill:var(--hot);color:var(--hot)}
+svg .cool,.cool{fill:var(--cool);color:var(--cool)}
+.call{background:#fbeee3;border-left:4px solid var(--hot);padding:12px 16px;margin:14px 0 0}
+.wrap{overflow-x:auto;margin:.75rem 0}
+table{border-collapse:collapse;width:100%;background:white;text-align:right;white-space:nowrap}
+td,th{padding:7px 11px;border-bottom:1px solid #dbe3e5}
+td:first-child,th:first-child{text-align:left}
+th{background:#e7edee}td:first-child{font-weight:600}tr.active td{background:#dcefed}
+td.alert{color:#a12e12;font-weight:700}summary{cursor:pointer;font-weight:600;padding:10px 0}
+footer{margin:18px 0 40px}.links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:780px){.grid,.north{grid-template-columns:1fr}.panel{padding:12px}nav{gap:12px}nav b{width:100%}td,th{padding:6px}section{padding:18px 0}}
+@media print{header,.controls,select{display:none}section,figure{break-inside:avoid}.wrap{overflow:visible}body{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav><b>Garage  /  Frame study 08</b><a href="#east">East vs west</a><a href="#north">N-M &amp; N2</a><a href="#steel">Weight</a><a href="../20261211.07-accepted-frame/garage-3d.html">Accepted 3D model ↗</a></nav></header>
+<main>
+<section id="east">
+<p class="kicker">11 Dec 2026  /  Analysis only  /  Accepted geometry unchanged</p>
+<h1>Why E.top works harder</h1>
+<p class="intro">In the model, the loft pulls down on the east roof beam. E.W3 starts on B-2 and acts as a hanger when B-2 bends. Across the building, W3 continues to the foundation.</p>
+<p>In the viewer E.top peaks at 57.5% in C2 and W.top at 19.5% in C3. Compare them under the <b>same load</b> below. Try <b>Remove loft live</b> to isolate the difference.</p>
+<div class="controls" id="loads" aria-label="Load comparison"></div>
+<div class="small" id="case" aria-live="polite"></div>
+<div class="grid" id="views"></div>
+<p class="small">Same scale, south at left. Selected members only. Bars show the largest absolute strong-axis moment at beam segment ends, on a common 35 kip-ft scale. Arrows show the force from each upper post at loft level. At continuous posts some force goes straight into the post below. One kip is 1,000 lb.</p>
+<div class="call"><b>Check the two east attachments first.</b> E.W3 pulls up on B-2 in all 236 primary strength cases, by 0.27 to 9.07 kips. E.clerestory pulls up on B-1 in 149 cases and bears down in the others. The solids show contact. The solver assumes the joints can transmit tension, shear and bending.</div>
+<details><summary>Compare the simultaneous forces and movements</summary>
+<div class="wrap"><table><thead><tr><th>Upper post</th><th>At loft · kip</th><th>At roof · kip</th><th>Loft drop · in</th><th>Roof drop · in</th></tr></thead><tbody id="forces"></tbody></table></div>
+<p class="small">Positive axial force means compression, negative means tension. Drops are absolute vertical movements at analysis nodes, positive downward. Factored results serve to trace force paths. Use service cases to assess sag.</p></details>
+</section>
+<section>
+<p class="kicker">01  /  Connection sensitivity</p>
+<h2>What if the loft can’t hang from the roof?</h2>
+<p>Releasing bending at the two post feet leaves the vertical force path intact. Removing that path shifts demand back to the loft. Compare C2 end moments with S2 relative sag under dead and loft live loads, crane stowed.</p>
+<div class="wrap"><table><thead><tr><th>East post feet</th><th>E.top · kip-ft</th><th>W.top · kip-ft</th><th>B-1 sag · in</th><th>B-2 sag · in</th></tr></thead><tbody id="tie"></tbody></table></div>
+<p class="small">The last two rows also release bending at both feet. A free vertical end can neither pull nor bear. These are diagnostic limits. A real bearing seat can close, slip or lift off. Confirm the details at B-1, B-2 and the roof, then model their stiffness and construction sequence.</p>
+</section>
+<section id="north">
+<p class="kicker">02  /  North elevation</p>
+<h2>Wind governs N-M. Gravity still loads it.</h2>
+<div class="north">
+<figure class="panel">
+<svg viewBox="0 0 420 344" role="img" aria-label="North wall looking north with B-N, N-M, N2, E-N2, BR-NU-1 and the positions of trial pins">
+<path d="M28 310H402 M43 37V310 M130 37V310 M231 37V178 M371 178V310" fill="none" stroke="#82949b" stroke-width="6"/>
+<path d="M43 310L130 178L43 46 M231 178L329 41" fill="none" stroke="#a9b9be" stroke-width="5"/>
+<path d="M43 37H329 M43 178H371" stroke="#294454" stroke-width="9"/>
+<path d="M329 37V310" stroke="#006e73" stroke-width="8"/>
+<g fill="#fff" stroke="#b34119" stroke-width="3" id="joints"></g>
+<text x="43" y="22">R-W4</text><text x="329" y="22" text-anchor="end">E.top end</text>
+<text x="203" y="108" text-anchor="middle">N-M</text><text x="256" y="105" transform="rotate(-54 256 105)" class="minor">BR-NU-1</text>
+<text x="342" y="92" class="cool">N2</text><text x="216" y="201">B-N</text><text x="377" y="239">E-N2</text>
+<text x="43" y="332" text-anchor="middle">W4</text><text x="130" y="332" text-anchor="middle">N1</text>
+<text x="329" y="332" text-anchor="middle" class="cool">N2</text><text x="374" y="332" text-anchor="middle">E-N2</text>
+<path d="M329 280H371" stroke="#334952"/><text x="350" y="272" text-anchor="middle" class="minor">36 in</text>
+</svg>
+<figcaption>Looking north. Choose a pin trial below. Orange rings mark bending releases at the selected post ends.</figcaption>
+</figure>
+<div>
+<p>N-M connects B-N to R-W4 at the foot of the upper diagonal. Its 13.4% peak occurs in C4 with the crane deployed. Wind increases the absolute midheight bending about local y from 0.041 to 0.604 kip-ft in that comparison.</p>
+<p>With the same crane position and deck, C3 pushes down on B-N through N-M by 2.44 kips without wind. The viewer’s color names the case giving the highest utilization. Each member can have a different case.</p>
+<h3>Can a pin at the loft help N2?</h3>
+<p id="pinresult" aria-live="polite"></p>
+<p class="small">N2 runs to the roof. E-N2 stops at BE and B-N. Values below are simultaneous C2 base reactions and absolute upper N2 end moments about local y for the stowed crane and 5 kip/in deck.</p>
+</div></div>
+<div class="controls" id="pins" aria-label="N2 joint releases"></div>
+<div class="wrap"><table><thead><tr><th>Trial</th><th>Loft · kip-ft</th><th>Roof · kip-ft</th><th>N2 peak</th><th>E-N2 peak</th><th>NW chord</th><th>NW chord · R=2</th></tr></thead><tbody id="pinrows"></tbody></table></div>
+<p class="small">Peak percentages cover four primary runs. The last column is a separate higher seismic demand test with the crane deployed and 20 kip/in deck. The trial northwest hip bottom chord 01 exceeds 100% with either roof release. Neither seismic response factor has been qualified.</p>
+</section>
+<section id="steel">
+<p class="kicker">03  /  Section screening</p>
+<h2>Where the steel weight could come out</h2>
+<p>Start pricing with W.top, CT.top and R-W4 at W8×18, plus twelve 5-inch posts at 3/16-inch wall. This leaves E.top, both crane rails, N2, E.W3 and E.clerestory at their accepted sizes. All options need connection and fit checks.</p>
+<label for="trial"><b>Comparison &nbsp;</b></label><select id="trial"></select>
+<div id="trialresult" aria-live="polite"></div>
+<div class="wrap"><table><thead><tr><th>Member</th><th>Accepted</th><th>Peak</th><th>Trial</th><th>Peak</th><th>Trial case</th></tr></thead><tbody id="members"></tbody></table></div>
+<details><summary>Fit, bracing and modeling limits</summary>
+<p>BE as W12×16 conflicts with six beam ends and eight ribs at the accepted axes. Three bearings and twelve rafter contacts lose 0.85 in. R-W1 as W12×16 or W12×19 loses five shoes. Its compression slenderness warning remains. BE relies on intermediate lateral restraint. Verify the real connection stiffness, including flange restraint, before taking credit.</p>
+<p>Holding the top fixed, a W8×18 lowers the modeled trolley surface 0.28 in and cuts projected roller overlap from 2.05 to 1.425 in. The fit check covers geometry only. Verify wheel contact, local bending, lift dynamics, fatigue, uplift and restraint with the crane supplier.</p>
+<p>The 12 thinner posts retain the 5 in outline. Check HSS walls, welds, bracing, cap plates and anchors. W4 has a low member ratio and still sees about 20 kips of uplift in the accepted analysis. Confirm support stiffness, construction stages, diaphragm behavior, seismic system, and supplier roof reactions with the structural engineer.</p>
+</details>
+</section>
+<footer><p><b>Preliminary engineering study.</b> The accepted layout remains in place. No change has been selected for fabrication. Savings use nominal section weights and analytical lengths, before connection steel or labor.</p>
+<p class="links"><a href="post-forces.csv">Axial forces</a><a href="checks.csv">Run checks</a><a href="members.csv">Member results</a><a href="results.json">All comparisons</a><a href="../20261211.06-coordinated-frame/results.html">Original review</a></p></footer>
+</main>
+<script>
+'use strict';
+const DATA=/* RESULTS */;
+const el=id=>document.getElementById(id), d=DATA.options, paths=DATA.paths;
+const pct=x=>(100*x).toFixed(1)+'%', fmt=(x,n=2)=>x.toFixed(n);
+const peak=(r,n)=>Math.max(...r[n].map(a=>Math.abs(a.moment_kft)));
+function buttons(id,labels,start,fn){
+ const host=el(id);
+ function activate(k){
+  for(const child of host.children) child.setAttribute('aria-pressed',child.value===k);
+  fn(k);
+ }
+ for(const [value,label] of Object.entries(labels)){
+  const b=document.createElement('button');
+  b.type='button'; b.textContent=label; b.value=value;
+  b.onclick=()=>activate(value); host.append(b);
+ }
+ activate(start);
+}
+function panel(east,r){
+ const name=east?'E.top':'W.top', posts=east?['E.clerestory','E.W3','N2']:['W2','W3','W4'];
+ const m=peak(r,name), xs=[62,221.6,337.8];
+ let svg='<svg viewBox="0 0 400 375" role="img" aria-label="'+name+' and upper post forces on the loft">';
+ function line(x,y,xx,yy,w,col='#8297a1',props=''){
+  svg+='<path d="M'+x+' '+y+'L'+xx+' '+yy+'" stroke="'+col+'" stroke-width="'+w+'" '+props+'/>';
+ }
+ function label(x,y,t,cls='',anchor='middle'){
+  svg+='<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+t+'</text>';
+ }
+ const roof=34,loft=204.5,grade=362,steel='#284453';
+ line(14,grade,385,grade,2); line(12,loft,386,loft,1,'#9bb2bb','stroke-dasharray="3 5"');
+ if(east){
+  line(62,139,338,139,5,'#c4d0d5');
+  label(142,132,'BE.upper','minor');
+  label(137,268,'No post below','minor');
+  label(137,284,'E.clerestory or E.W3','minor');
+ } else {
+  line(xs[1],loft,xs[2],grade,5,'#bdcbd0');
+  line(xs[1],loft,xs[2],roof+6,5,'#bdcbd0');
+  line(13,loft,359,loft,12,steel);
+  label(141,228,'BW');
+ }
+ line(58,roof,342,roof,11,steel);
+ for(let i=0;i<3;i++){
+  const x=xs[i], n=posts[i], f=r[n].foot_kip;
+  const col=f<0?'#b34119':'#006e73';
+  line(x,roof+5,x,(i===2||(!east&&i===1))?grade:loft,7,steel);
+  label(x,21,n);
+  if(east){
+   line(x-11,loft-8,x+11,loft-8,4); line(x-11,loft+8,x+11,loft+8,4);
+   line(x,loft-7,x,loft+7,3);
+   label(i===2?x-24:x,233,['B-1','B-2','B-N'][i]);
+  }
+  const y=f<0?78:110, a=f<0?1:-1;
+  line(x,73,x,115,10,'white');
+  line(x,76,x,111,5,col);
+  svg+='<path fill="'+col+'" d="M'+x+' '+(y-6*a)+'l-9 '+(15*a)+'h18Z"/>';
+  svg+='<rect x="'+(x-45)+'" y="151" width="90" height="27" rx="3" fill="white" stroke="'+col+'"/>';
+  label(x,169,(f<0?'↑ ':'↓ ')+fmt(Math.abs(f))+' kip',f<0?'hot':'cool');
+  if(i===2||(!east&&i===1)){
+   line(x-15,grade-3,x+15,grade-3,5,steel);
+   label(x-10,350,n,'minor','end');
+  }
+ }
+ label(14,350,'Foundation','minor','start');
+ svg+='</svg>';
+ return '<figure class="panel"><div class="row"><b>'+name+' · W8×24</b><span class="metric">'+fmt(m)+' <small>kip-ft</small></span></div><div class="bar"><i style="width:'+Math.min(100,m/35*100)+'%"></i></div>'+svg+
+  '<figcaption>'+(east?'B-1 and B-2 are seen end-on. N2 goes to grade.':'W2 sits on BW. W3 and W4 go to grade.')+'</figcaption></figure>';
+}
+const descriptions={gravity:'C2 · 1.2 dead + 1.6 loft live + 0.5 roof live',noLoft:'Same as C2 with loft live removed · 1.2 dead + 0.5 roof live',loft:'Loft live alone · 100 psf on five floor surfaces',roof:'Roof live alone · includes sloping roof and canopy',roofHeavy:'C3 · 1.2 dead + loft live + 1.6 roof live',dead:'S1 · dead load alone'};
+buttons('loads',{gravity:'Full gravity · C2',noLoft:'Remove loft live',loft:'Loft live only',roof:'Roof live only',roofHeavy:'Roof-heavy · C3',dead:'Dead only'},'gravity',key=>{
+ const r=paths.accepted.rows[key];
+ el('case').textContent=descriptions[key]+'   /   Crane stowed   /   5 kip/in upper deck';
+ el('views').innerHTML=panel(true,r)+panel(false,r);
+ el('forces').innerHTML=['E.W3','W3','E.clerestory','W2','N2','W4','N-M'].map(n=>'<tr><td>'+n+'</td>'+['foot_kip','head_kip','drop_in','head_drop_in'].map(k=>'<td>'+fmt(r[n][k],3)+'</td>').join('')+'</tr>').join('');
+});
+el('tie').innerHTML=Object.entries({accepted:'Accepted model',hinge:'Both pinned, ties retained',free3:'E.W3 free vertically',freeBoth:'Both free vertically'}).map(([k,label])=>{
+ const r=paths[k].rows.gravity, sag=paths[k].sag_S2;
+ return '<tr><td>'+label+'</td><td>'+fmt(peak(r,'E.top'))+'</td><td>'+fmt(peak(r,'W.top'))+'</td><td>'+fmt(sag['B-1'],3)+'</td><td>'+fmt(sag['B-2'],3)+'</td></tr>';
+}).join('');
+const pins={base:'Continuous N2',upper:'Upper foot pinned',split:'Both loft ends pinned',head:'Roof pin only',double:'Upper foot + roof pins'};
+const ratio=x=>'<td class="'+(x>=1?'alert':'')+'">'+pct(x)+'</td>';
+const moment=(o,k)=>fmt(Math.abs(o.end_C2[k][4])/12000);
+buttons('pins',pins,'base',selected=>{
+ const o=d[selected];
+ el('joints').innerHTML=({base:[],upper:[167],split:[167,189],head:[43],double:[43,167]})[selected].map(y=>'<circle cx="329" cy="'+y+'" r="6"/>').join('');
+ el('pinresult').innerHTML='<b>'+pins[selected]+'</b> gives '+moment(o,'foot')+' kip-ft at the upper foot and '+moment(o,'roof')+' kip-ft at the head. Base reactions are '+fmt(o.bases_C2[0]/1000)+' kips at N2 and '+fmt(o.bases_C2[1]/1000)+' at E-N2.';
+ el('pinrows').innerHTML=Object.entries(pins).map(([k,label])=>{
+  const t=d[k];
+  return '<tr class="'+(k===selected?'active':'')+'"><td>'+label+'</td><td>'+moment(t,'foot')+'</td><td>'+moment(t,'roof')+'</td>'+['N2','E-N2','Hip NW bottom chord 01'].map(n=>ratio(t.members[n][1])).join('')+ratio(t.stress[2])+'</tr>';
+ }).join('');
+});
+const names={fixedRails:'12 thinner posts + 3 lighter roof beams',lean:'12 thinner posts + 5 lighter roof beams',integrated:'12 thinner posts + 5 lighter roof beams + W12 pair',three18:'W.top, CT.top and R-W4 at W8×18',five18:'Five W8×18, retain E.top',five15:'Five W8×15, retain E.top',all18:'Six W8×18',all21:'Six W8×21',cross18:'Two cross girders at W8×18',cross15:'Two cross girders at W8×15',select:'12 posts at HSS5×5×3/16',thin:'15 posts at HSS5×5×3/16',four:'15 posts at HSS4×4×1/4',east:'BE at W12×16',south:'R-W1 at W12×16',both:'BE and R-W1 at W12×16',common:'BE at W12×16 and R-W1 at W12×19',package:'W12 pair + 5 lighter roof beams',...pins};
+for(const [k,name] of Object.entries(names)) el('trial').add(new Option(k==='base'?'Accepted sizes and joints':name,k));
+const section=s=>s.replaceAll('X','×');
+function weight(){
+ const o=d[el('trial').value];
+ const memberNames=[...new Set([...Object.keys(o.changes),'E.top','W.top','CT.top','R-W4','Cross W girder','Cross E girder','BE','R-W1','B-SO','B-1','B-2','N2','E.W3','E.clerestory','N-M',...DATA.posts,'Hip NW bottom chord 01','BR-W-2'])];
+ el('trialresult').innerHTML='<p><b>'+Math.round(o.lb).toLocaleString()+' lb lighter</b> · Highest primary ratio '+pct(o.peak)+' on '+o.worst+' · '+(o.stress?'R=2 test '+pct(o.stress[0])+' on '+o.stress[1]:'No separate R=2 test')+'</p><p class="small">Primary peak across four runs. Loft horizontal component '+fmt(o.drift,3)+' in, unamplified. W4 uplift '+fmt(o.W4/1000,1)+' kips. Highlighted rows change size.</p>';
+ el('members').innerHTML=memberNames.map(n=>{
+  const m=o.members[n], b=d.base.members[n];
+  return '<tr class="'+(n in o.changes?'active':'')+'"><td>'+n+'</td><td>'+section(b[0])+'</td>'+ratio(b[1])+'<td>'+section(m[0])+'</td>'+ratio(m[1])+'<td>'+m[3].split(' ')[0]+' · '+m[2].replace('-review','')+'</td></tr>';
+ }).join('');
+}
+el('trial').onchange=weight;weight();
+</script></body></html>
