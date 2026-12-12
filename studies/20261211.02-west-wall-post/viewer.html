@@ -1,0 +1,50 @@
+<section aria-label="West wall post">
+  <div class="presets">
+    <button class="btn" id="whole-post">Whole garage</button>
+    <button class="btn" id="bay-post">Window bay</button>
+    <button class="btn" id="head-post">Post head</button>
+  </div>
+  <label class="check" style="margin:10px 0">
+    <input type="checkbox" id="post-overlay" checked> Show highlights through walls
+  </label>
+  <svg style="display:block;width:100%;max-width:330px" viewBox="0 0 280 241" role="img"
+       aria-label="West wall from the shop. One steel post between the windows continues into concrete below the floor. Embedment depth is undetermined.">
+    <defs>
+      <pattern id="concrete" width="13" height="11" patternUnits="userSpaceOnUse">
+        <rect width="13" height="11" fill="#969eaa" fill-opacity=".22"/>
+        <path d="M1 7l3 -2 1 3zM9 2h1v1H9" fill="currentColor" opacity=".44"/>
+      </pattern>
+    </defs>
+    <g fill="currentColor" font-size="12">
+      <text x="3" y="13">From the shop</text><text x="271" text-anchor="end" y="13">North →</text>
+      <text x="142.5" text-anchor="middle" y="28" font-weight="600">B-1A</text>
+      <text x="258" text-anchor="middle" y="28">B-2</text>
+    </g>
+    <g transform="translate(14 183) scale(2.04 -1.28) translate(-65 0)">
+      <path fill="var(--chip)" stroke="var(--muted)" stroke-width=".5" d="M65 0H185V106.5H65"/>
+      <rect x="65" y="106.5" width="125" height="12" fill="#1975bf"/>
+      <rect x="126" y="106.5" width="4" height="12" fill="#e87225"/>
+      <rect x="183" y="106.5" width="4" height="12" fill="#079572"/>
+      <g fill="#88d0e7" stroke="#246581" stroke-width=".5">
+        <rect x="73" y="48" width="28.5" height="24"/>
+        <rect x="153.25" y="48" width="28.75" height="24"/>
+      </g>
+      <rect x="126" width="4" height="106.5" fill="#ce297c"/>
+      <path fill="none" stroke="currentColor" stroke-width=".65" d="M101.5 76V91 M153.25 76V91 M101.5 87H153.25"/>
+    </g>
+    <path d="M11 183H270" stroke="currentColor"/>
+    <path d="M113 183H172V213L151 209L138 215L113 211Z" fill="url(#concrete)" stroke="var(--muted)"/>
+    <path d="M142.5 183V211" stroke="#ce297c" stroke-width="8"/>
+    <path d="M133 207l6 2 7 -4 6 3" fill="none" stroke="var(--panel)" stroke-width="2"/>
+    <g font-size="12" fill="currentColor" text-anchor="middle">
+      <text x="43" y="44" fill="white" font-weight="600">BWI</text>
+      <rect x="109" y="62" width="65" height="20" rx="3" fill="var(--panel)"/>
+      <text x="141" y="76">51¾ in</text>
+      <text x="59" y="110" fill="#143944">South</text><text x="223" y="110" fill="#143944">North</text>
+      <text x="41" y="176">Floor</text><text x="225" y="201">Concrete</text>
+      <path d="M189 197H162" stroke="currentColor"/>
+      <text x="140" y="234">Schematic · embedment depth open</text>
+    </g>
+  </svg>
+</section>
+<div id="post-panel"></div>
