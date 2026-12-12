@@ -5,3 +5,5 @@ Eric selected one post at B-2 and BWI (J097) on December 11, 2026. [Open the ass
 The new support sits on the demolition line. The model preserves the existing window pending a replacement design. It shows a provisional HSS4×4×¼ to the underside of the loft steel. The below-floor embedment is schematic. The post head, footing and intersecting beams still require detailing. This selection establishes layout only.
 
 Regenerate from the repository root with `python src/garage-openscad/accepted_post.py`. The saved comparison geometry is the source. No alternate post or old member analysis colors appear in the selected viewer.
+
+The [connection review](../../studies/20261211.05-frame-review/README.md) tests the new support with revised beam ends. Its detail model is separate from this selection.

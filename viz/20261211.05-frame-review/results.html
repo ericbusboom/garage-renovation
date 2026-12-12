@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage frame review · What changed</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f4;color:#192f3a;font:16px/1.5 system-ui;margin:0}main{max-width:888px;margin:auto;padding:24px 5% 4em}
+nav,header,section{border-bottom:1px solid #cbd5d8;padding:18px 0}nav{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:14px}
+a{color:#105f87;text-underline-offset:3px}strong,th{font-weight:630}p{margin:.6em 0}h1,h2{line-height:1.16;margin:.3em 0 .6em;letter-spacing:-.025em}h1{font-size:clamp(28px,5vw,42px)}h2{font-size:22px}
+small{color:#52666d}header small{letter-spacing:.08em;text-transform:uppercase;font-weight:620}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px} .bar{display:grid;grid-template-columns:6em 1fr 4.5em;gap:10px;align-items:center;margin:12px 0;font-variant-numeric:tabular-nums}
+.track{height:14px;border-right:2px solid #274453;background:#dce4e6}.bar span{display:block;height:100%;background:#217ec4}.bar strong{text-align:right}
+aside{border-left:4px solid #e87225;padding:6px 14px;margin:16px 0;background:#fff4e8}
+svg{width:100%;display:block}text{font:13px system-ui;fill:currentColor}
+@media(max-width:650px){.grid{grid-template-columns:1fr;gap:5px} .bar{font-size:14px}}@media print{nav{display:none}section{break-inside:avoid}}
+</style>
+<main>
+<nav><a href="garage-3d.html">← Review the full garage</a><a href="../20261211.04-accepted-b2-post/garage-3d.html">Accepted assembly</a></nav>
+<header>
+<small>Garage renovation &nbsp; / &nbsp; December 11, 2026 &nbsp; / &nbsp; Preliminary study</small>
+<h1>Keep the B-2 post and change the joints</h1>
+<p>The post holds up the blue beam, BWI. Let the orange and green beams stop on either side of it. This gives both long spans room to bend within the project target, using the same beam sizes.</p>
+<p><strong>Eric selected the post location.</strong> All detailed connections and changes elsewhere are proposals. This study does not authorize construction.</p>
+</header>
+<section>
+<h2>How far does the loft move?</h2>
+<p>Each bar shows bending between supports under dead load and 100 lb/ft² of floor live load. The right edge is the project limit of <strong>1.016 in</strong> over 20 ft 3¾ in, or span divided by 240.</p>
+<div class="bar"><a href="garage-3d.html#j78">B-1A</a><div class="track"><span style="width:64.63%;background:#de7123"></span></div><strong>0.656 in</strong></div>
+<div class="bar"><a href="garage-3d.html#j97">B-2</a><div class="track"><span style="width:50.59%;background:#07846b"></span></div><strong>0.514 in</strong></div>
+<div class="bar"><a href="garage-3d.html#b1">B-1</a><div class="track"><span style="width:53.79%;background:#ae5d9e"></span></div><strong>0.546 in</strong></div>
+<p>The supports also move. The greatest total downward movement along B-1A is <strong>0.898 in</strong>. At the two crossings, BWI moves down 0.231 in at B-1A and 0.019 in at B-2. BWI bends 0.235 in on its longer span against a 0.760 in target.</p>
+<aside><strong>What the post changes</strong><br>In a matched first-order comparison the B-1A crossing falls 0.966 in without the post and 0.230 in with it. BWI’s calculated demand drops from 111% to 72% of the modeled member resistance. The earlier 1.331 in sag belonged to a different arrangement with a break in BWI.</aside>
+<small>Bars and total movement use the worst of four second-order runs. Settlement, connection slip, vibration, long-term behavior and actual concentrated storage loads remain open.</small>
+</section>
+<section class="grid"><div>
+<h2>At the two crossings</h2>
+<p><a href="garage-3d.html#j97">Inspect B-2</a> and <a href="garage-3d.html#j78">B-1A</a>. The model trims the top and bottom flanges and shows bolted plates on the thin center webs. The post bears under BWI through a cap. The two long beam ends deliver up to 8,193 and 7,862 lb of vertical force, respectively.</p>
+<p>Verify rotation, local bending and bearing, bolts, welds, cuts and tool access. The post carries up to <strong>17,172 lb</strong> under service gravity and <strong>26,559 lb</strong> under factored loads. Its embedded base is still schematic.</p></div>
+<div>
+<h2>Where to price savings</h2>
+<p><a href="garage-3d.html#seat">Inspect N1</a>. All 54 joists now reach the deck. Three shift to clear the north post. Repeating a seat 108 times makes labor important. A $5 reduction at each end saves $540. Compare a supplier hanger with the trial shop seat.</p>
+<p>The visible trial hardware adds about 169 lb before cuts. No main section has been reduced. <a href="garage-3d.html#wall">Review the wall overlap</a> before pricing access. The wall model is solid and lacks stud and header detail.</p>
+</div></section>
+<section>
+<h2>One connection could reduce southeast uplift</h2>
+<div class="grid"><div>
+<svg viewBox="0 0 334 182" role="img" aria-label="East beam elevation. The short span at left could rotate over E-S3, relieving uplift at E-S2.">
+<path d="M10 142H324" stroke="#93a6ae" stroke-width="2"/>
+<path d="M35 142V58M132 142V58" stroke="#b7713c" stroke-width="9"/>
+<path d="M30 52H126M138 52H316" stroke="#365f89" stroke-width="14"/>
+<circle cx="132" cy="52" r="9" fill="#fff" stroke="#c03b28" stroke-width="3"/>
+<path d="M132 41V23H88" stroke="#c03b28" fill="none"/>
+<text x="15" y="17">Test rotation here</text>
+<text x="215" y="35">Long loft span →</text>
+<text x="14" y="163">E-S2</text><text x="114" y="163">E-S3</text>
+<path d="M14 123V79L9 89M14 79L19 89" stroke="#c03b28" fill="none" stroke-width="2"/>
+<text x="156" y="101">East side view</text><text x="156" y="120">South at left</text>
+</svg><a href="garage-3d.html#east">Locate the test in the frame</a></div>
+<div><p>The long span loads the short span like a lever. Allowing the short side to rotate over E-S3 turns up to 5,599 lb of uplift under factored gravity into 787–841 lb of compression. Wind still produces up to 1,519 lb of uplift at E-S2.</p>
+<p><strong>Keep this as an option.</strong> The east sloping member rises from 68% to 85% of its screening resistance. Lateral movement increases. The actual joint, two-way restraint and temporary stability need design.</p></div></div>
+</section>
+<section>
+<h2>What still governs the design</h2>
+<p><strong>Anchorage.</strong> W4 still has about 7,870 lb of uplift with 3,750 lb of simultaneous horizontal force. Verify soil, foundations, support movement and the lateral load path before sizing anchors.</p>
+<p><strong>Earthquake loads.</strong> Including an illustrative quarter of the floor live load as stored weight raises the model’s horizontal base force from 5,912 to 8,061 lb. Confirm stored weight, wall bracing, joist blocking, sheathing and fasteners. The added-mass and no-post second-order runs miss the project’s balance test. Their comparisons use matched first-order runs.</p>
+<p><strong>Roof and crane.</strong> Retain the supplier roof package and current runway sizes. Guide loads, connection forces, roof fastening and travel conditions require supplier and engineer review.</p>
+<p><strong>Further work.</strong> A licensed structural engineer should check the full load path and design all connections and foundations before fabrication. The <a href="https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_march-2021.pdf#page=171">project’s AISC connection reference</a> and <a href="https://www.aisc.org/globalassets/modern-steel/archives/2018/02/designingbeamcopes.pdf#page=1">beam cope guidance</a> describe checks beyond this frame model.</p>
+</section>
+<nav><a href="garage-3d.html">← Back to 3D</a><a href="https://github.com/ericbusboom/garage-renovation/tree/main/studies/20261211.05-frame-review">Calculation notes and data</a></nav>
+</main>
+</html>

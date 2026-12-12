@@ -1,0 +1,37 @@
+<section aria-label="Frame review" id="frames">
+  <style>
+    #frames {line-height:1.43;font-size:13px}
+    #frames .picks {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+    #frames .btn {white-space:normal;min-height:31px;font-size:13px}
+    #frames .btn[aria-pressed=true] {background:#176096;color:white;border-color:#176096}
+    #review-note {min-height:4.4em;margin:10px 0}
+    #frames .switch {display:flex;gap:6px}
+    #frames .switch button {flex:1}
+    #frames a {color:inherit}
+  </style>
+  <div class="switch">
+    <button class="btn" id="whole-post">Whole garage</button>
+    <button class="btn" id="bay-post">West wall</button>
+  </div>
+  <div class="picks">
+    <button class="btn" data-detail="j78">B-1A · J078</button>
+    <button class="btn" id="head-post" data-detail="j97">B-2 · J097</button>
+    <button class="btn" data-detail="b1">B-1 · Tee</button>
+    <button class="btn" data-detail="north">BWI end</button>
+    <button class="btn" data-detail="seat">Joist at N1</button>
+    <button class="btn" data-detail="shed">Shed braces</button>
+    <button class="btn" data-detail="floor">Loft framing</button>
+    <button class="btn" data-detail="wall">Wall overlap</button>
+  </div>
+  <button class="btn" data-detail="east" style="width:100%;margin-bottom:8px">East beam · Uplift test</button>
+  <div class="switch" id="versions" style="display:none">
+    <button class="btn" id="before">Before</button>
+    <button class="btn" id="after">Proposed</button>
+  </div>
+  <div id="review-note" aria-live="polite"></div>
+  <a href="results.html">Sag, loads and open issues ↗</a>
+  <label class="check" style="margin-top:12px">
+    <input type="checkbox" id="post-overlay" checked> Show highlights through walls
+  </label>
+</section>
+<div id="post-panel"></div>
