@@ -47,7 +47,7 @@ def beam(put,review):
     put('B-2',b)
     return z
 
-def shoe(x,y):
+def straight_shoe(x,y):
     # Clearance model only. Fixed tongue, moving clevis and captive pin.
     # The longitudinal section of the opening is tangent at both end stops.
     plate=box(x,y,118.75,5,3.9,.5)
@@ -62,6 +62,28 @@ def shoe(x,y):
     for sign in (-1,1):
         axle+=pin(x,y+sign*1.,PIN,.75,.375)
     return fixed,fork,axle
+
+def shoe(x,y):
+    # Conceptual captured carriage and spherical eye. A square shoe slides
+    # in the fixed blade. Side lips capture both faces. A removable pin
+    # through a spherical inner race lets the fork turn relative to the shoe.
+    plate=box(x,y,118.75,5,3.9,.5)
+    blade=box(x,y,121.4375,3.75,1,4.875)
+    window=box(x,y,PIN+TRAVEL/2,2,3,2+TRAVEL)
+    fixed=plate+(blade-window)
+    fork=box(x,y,124.5,5,5,.5)
+    block=box(x,y,PIN,2,1,2)
+    axle=pin(x,y,PIN,.375,3.25)
+    for d in (-1,1):
+        fork+=box(x,y+d*1.25,122.125,3.25,.5,4.25)
+        block+=box(x,y+d*.625,PIN,2.5,.25,2)
+        axle+=pin(x,y+d*1.6875,PIN,.625,.375)
+    fork-=pin(x,y,PIN,.375,4)
+    # The 0.004 in radial display clearance allows for mesh faceting.
+    sphere=lambda r:mf.Manifold.sphere(r,64).translate((x,y,PIN))
+    block-=sphere(.754)+pin(x,y,PIN,.475,3)
+    race=sphere(.75)-pin(x,y,PIN,.375,3)
+    return fixed,fork,axle,block,race
 
 def build():
     g=json.loads((ACCEPTED/'geometry.json').read_text())
@@ -106,16 +128,16 @@ def build():
         seg,=[seg for seg in g['segments'] if seg[0]==post and seg[1]==point]
         seg[1]=node
         g['members'][post]['start'][2]=PIN
-        g['members'][post]['tube_bottom_in']=124.5
-        h=old[post].bounding_box()[-1]-124.5
-        tube=box(x,y,124.5+h/2,5,5,h)-box(x,y,124.5+h/2,4.5,4.5,h+2)
+        g['members'][post]['tube_bottom_in']=124.75
+        h=old[post].bounding_box()[-1]-124.75
+        tube=box(x,y,124.75+h/2,5,5,h)-box(x,y,124.75+h/2,4.5,4.5,h+2)
         put(post,tube)
-        tags=[post+' '+part for part in ('slide base','fork','pin')]
-        for tag,obj,color in zip(tags,shoe(x,y),('#30878e','#acc0c5','#b55c28')):
+        tags=[post+' '+part for part in ('slide base','fork','pin','carriage','spherical race')]
+        for tag,obj,color in zip(tags,shoe(x,y),('#30878e','#acc0c5','#b55c28','#dc9b32','#49657b')):
             put(tag,obj,color)
-        base,fork,axle=tags
+        base,fork,axle,block,race=tags
         review['contacts'].remove([post,target])
-        review['contacts'].extend([[post,fork],[fork,axle],[base,axle],[base,target]])
+        review['contacts'].extend([[post,fork],[fork,axle],[axle,race],[base,block],[base,target]])
         guides[post]=dict(base_node=point,post_node=node,parts=tags,beam=target,
             travel_in=TRAVEL,rotation='free at pin in analysis',axis='vertical',status='Trial geometry only')
     g['guides']=guides
@@ -146,16 +168,16 @@ def build():
 def audit(g,mesh,changed,objs,old):
     report={}
     for post,v in g['guides'].items():
-        base,fork,axle=[objs[k] for k in v['parts']]
+        base,fork,axle,block,race=[objs[k] for k in v['parts']]
         assert (fork^axle).volume()<.001
         for lift in np.linspace(0,TRAVEL,41):
-            for obj in (fork,axle):
+            for obj in (fork,axle,block):
                 assert (base^obj.translate((0,0,lift))).volume()<.001
         for lift in (0,TRAVEL):
-            assert base.min_gap(axle.translate((0,0,lift)),1)<.001
+            assert base.min_gap(block.translate((0,0,lift)),1)<.001
         for lift in (-.05,TRAVEL+.05):
-            assert (base^axle.translate((0,0,lift))).volume()>.01
-        assert base.min_gap(axle.translate((0,0,.5)),1)>.03
+            assert (base^block.translate((0,0,lift))).volume()>.01
+        assert .001<block.min_gap(race,1)<.01
         envelope=old[post]
         for tag in v['parts']:
             assert (objs[tag]-envelope).volume()<.001
