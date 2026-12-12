@@ -1,7 +1,12 @@
 # Garage OpenSCAD build
 
-Rebuild the [accepted coordinated garage](../../viz/latest/garage-3d.html) from the repository root with
-`python src/garage-openscad/accepted_frame.py`. This uses the existing assembly and coordinated frame exports,
+Rebuild the [accepted full-opening W12 garage](../../viz/latest/garage-3d.html) from the repository root with
+`python3 src/garage-openscad/accepted_w12.py`, then `python3 studies/20261212.02-foundations/build.py`.
+The scripts require Python 3.9+ and Node for script validation. They verify and package the selected
+[buildability study](../../studies/20261211.12-buildability/README.md) geometry and loads.
+See the [release notes](../../viz/20261212.01-accepted-w12/README.md) before using the results.
+
+Rebuild the December 11 coordinated frame with `python src/garage-openscad/accepted_frame.py`. This uses the existing assembly and coordinated frame exports,
 then reconstructs the hollow brace ends and plates with manifold3d. The checks read back the packed solids.
 See the [release notes](../../viz/20261211.07-accepted-frame/README.md) for the scope of the selection.
 
