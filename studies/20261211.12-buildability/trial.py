@@ -46,11 +46,13 @@ class Trial:
     fit:bool=False
     face:float=0.
     backing:float=0.
+    compact:bool=False
     endbend:float=0.
     roofset:tuple=RIM
 
     def overrides(self):
-        return {**dict.fromkeys(STUDY[self.tubes],THIN),**dict.fromkeys(self.roofset,self.rim)}
+        return {**dict.fromkeys(STUDY[self.tubes],THIN),**dict.fromkeys(self.roofset,self.rim),
+                **(dict.fromkeys(POST,SMALL) if self.compact else {})}
 
 TRIALS={}
 for omit,name in [(False,'pair'),(True,'one')]:
@@ -89,6 +91,14 @@ for key,stem in [('repeat','shop'),('equal','uniform'),('light','economy'),('fle
                  ('strong','rigid'),('open','noPost'),('weak','softRoof'),('pinned','unseat'),
                  ('classic','noWarp'),('reference','stock'),('minimum','thin')]:
     TRIALS[key]=replace(TRIALS[stem],backing=.5)
+
+TRIALS['clearance']=replace(TRIALS['repeat'],rim='W8X24')
+SMALL='HSS4X4X1/4'
+SHAPES[SMALL]=c.sections.Section(SMALL,'HSS',4,4,.233,3.37,7.8,7.8,12.8,
+                                4.69,4.69,3.9,3.9,1.52,1.52,12.21,True)
+for key,stem in [('square','repeat'),('squareFlex','flex'),('squareLight','light'),
+                 ('squareEqual','equal')]:
+    TRIALS[key]=replace(TRIALS[stem],compact=True)
 
 def nodes(f,name):
     order=c.frame._ordered(f,[(i,j) for k,i,j in f.segments if k==name])
@@ -287,6 +297,42 @@ def install(b,a):
         return total
     m.Ke=stiffness
 
+def extended(m,case,p,fer,free,fixed,d2,*args,**kwargs):
+    """Very soft floors need more fixed-point steps. Same load and tolerance."""
+    from scipy.sparse.linalg import splu,eigsh
+    assert not np.any(d2)
+    if not hasattr(m,'study'):m.study=System(m,case,free)
+    sysm=m.study
+    rhs=(p-fer).ravel()
+    try:
+        return sysm.solve(m,case,rhs,fixed,d2)
+    except RuntimeError as exc:
+        if 'No P-delta convergence' not in str(exc):raise
+    d=np.zeros(sysm.K.shape[0])
+    d[free]=sysm.lu.solve(rhs)
+    kg=sysm.geometric(d)[free,:][:,free]
+    eig=eigsh(-kg,k=1,M=sysm.k,Minv=sysm.inverse,which='LA',v0=sysm.start,
+              return_eigenvectors=False,tol=1e-6)[0]
+    factor=1/float(eig) if eig>0 and case.startswith('C') else None
+    for it in range(1,161):
+        K=(sysm.k+kg).tocsc()
+        imbalance=rhs-sysm.k@d[free]-kg@d[free]
+        correction=splu(K).solve(imbalance)
+        delta=abs(correction).max()
+        # Iterate on residual, with relaxation to suppress a two-cycle.
+        if delta<3e-8 and abs(imbalance).max()<.001:
+            n=d[free]
+            break
+        d[free]+=.5*correction
+        kg=sysm.geometric(d)[free,:][:,free]
+    else:raise RuntimeError('No convergence at 160 steps for '+case)
+    err=abs(sysm.k@d[free]+kg@d[free]-rhs).max()
+    assert err<.002
+    c.Analysis._store_displacements(m,n[:,None],d2,free,fixed,m.load_combos[case])
+    m.solution='P-Delta'
+    sysm.audit[case]=dict(steps=it,elastic_factor=factor,max_eq_residual=err)
+    print('Extended',case,it,err)
+
 def run(folder,key,tag):
     a=TRIALS[key]
     name='one19' if a.omit else 'match19'
@@ -316,7 +362,8 @@ def run(folder,key,tag):
         with patch.object(c,'modify',modify2),patch.object(c,'save',capture):
             real(*args,**kw)
     with patch.object(c,'run',relay),patch.object(t,'layout',layout),patch.dict(t.P,t.P.copy()):
-        t.run(folder,name,tag,'/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD')
+        with patch.object(c,'step',extended):
+            t.run(folder,name,tag,'/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD')
 
 def record(folder,key,tag,b,r,f,a):
     m=b.model

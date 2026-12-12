@@ -90,13 +90,27 @@ def stability(q,warp):
         K=g[0].copy()
         K[np.ix_(ids,ids)]+=env
         assert abs(schur(K,ids)-recovered).max()<.01
-        return g,K
-    g,K=grid(int(q['n']))
+        return g,K,env
+    g,K,env=grid(int(q['n']))
     roots=np.array([r.root(K,r.stress(g,v,z)) for v,z in zip(q['trace'][:59],down)])
     j=int(roots.argmin())
-    g,K=grid(5)
+    g,K,_=grid(5)
     fine=r.root(K,r.stress(g,q['trace'][j],down[j]))
-    return j,float(fine),float(abs(fine/roots[j]-1))
+    path=None
+    if 'BE.small@71.0' in q['nodes']:
+        pos=list(q['nodes']).index('BE.small@71.0')
+        x=q['lengths'][:pos].sum()/q['lengths'].sum()
+        force=np.zeros(len(env))
+        force[[0,3*pos,-3]]=[x-1,1,-x]
+        force[[2,-1]]=force[[0,-3]]*5.925
+        # Balance at the flange centroids. Local ry is minus the slope.
+        pitch=np.arctan(.288675/265.5)
+        force[3*pos+2]=6.6*np.cos(pitch)
+        force[3*pos+1]=6.6*np.sin(pitch)
+        sol=np.linalg.lstsq(env,force,rcond=1e-8)[0]
+        if abs(env@sol-force).max()<.0001 and force@sol>0:
+            path=float(1/(force@sol))
+    return j,float(fine),float(abs(fine/roots[j]-1)),path
 
 def analyze(folder,key,tag,eigen=False):
     name=key+'_'+tag
@@ -127,8 +141,19 @@ def analyze(folder,key,tag,eigen=False):
             j=int(columns[field][:59].argmax())
             record[field+'_combo']=info['combos'][j]
         if eigen:
-            j,m,d=stability(q,warp)
+            j,m,d,path=stability(q,warp)
             record.update(elastic=m,elastic_case=info['combos'][j],mesh=d)
+            if mark==U:
+                # One notional point brace. Keep full axial compression length.
+                stat=q['trace'][:59]
+                abc=stat[:,:,:,:4]
+                p,m0,w,v=np.moveaxis(abc,-1,0)
+                L=info['members'][mark]['Lb']
+                pr=np.where(p>0,p/(1000*AN.codecheck.compression_capacity(s,50,L)),-p/(.9*FY*s.A))
+                cap=np.array([1000*AN.codecheck.flexural_capacity(s,50,x) for x in [68.5]*4+[197.]*11])
+                mr=abs(m0)/cap[None,:,None]+abs(w)/(1000*AN.codecheck.flexural_capacity(s,50,L,'weak'))
+                check=np.maximum(np.where(pr>=.2,pr+8*mr/9,pr/2+mr),abs(v)/(1000*AN.codecheck.shear_capacity(s,50)))
+                record.update(projected=path,point=float(check.max()),compression=float(max(p.max(),0)))
         metrics[mark]=dict(check=record,cols=columns)
     return info,metrics
 
