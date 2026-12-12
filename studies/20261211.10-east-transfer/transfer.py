@@ -51,7 +51,28 @@ TESTS={
 'tube10':Test(BOX10,b2=True),
 'portal':Test(b2=True,moment=True,endfix=True),
 'bracedTie':Test(mode='tie',diagonal=True),
+'omit8':Test(BOX8,mode='omit',b2=True),
+'omit10':Test(BOX10,mode='omit',b2=True),
+'suspend8':Test(BOX8,mode='suspend'),
+'suspend10':Test(BOX10,mode='suspend'),
+'suspend12':Test(W,mode='suspend'),
+'w13':Test('W8X13',b2=True),
+'w15':Test('W8X15',b2=True),
 }
+# W12 packages. Hold R-W1 and BE.upper roof bearings at their original elevations.
+RW='R-W1'
+NARROW='W12X16'
+COMMON={
+ 'match16':{RW:NARROW},
+ 'match19':{RW:W},
+ 'simple19':{RW:W},
+ 'ring19':{RW:W,'BE':W},
+ 'all16':{RW:NARROW,'BE':NARROW},
+ 'all19':{k:W for k,s in SCHEDULE.items() if s.startswith(('W12','W14'))},
+ 'web19':{RW:W},
+}
+for key,sections in COMMON.items():
+    TESTS[key]=Test(sections[RW],b2=key!='all16',diagonal=key=='web19')
 CASES={n:PRIMARY+(R2,) for n in TESTS}
 
 def add(f,name,nodes,s,group):
@@ -59,7 +80,29 @@ def add(f,name,nodes,s,group):
     f.segments.extend((name,i,j) for i,j in zip(nodes,nodes[1:]))
     f.section_of[name]=s
 
-def layout(cap,f,t):
+def common(f,n):
+    for name,size in COMMON[n].items():
+        f.section_of[name]=SHAPES[size]
+    # Equal depths and top surfaces mean one work point at S3. Eliminate
+    # the old short post element between the two girder centerlines.
+    joint=END[0]
+    old='@211.5,3,147.355'
+    rw=f.members[RW]
+    assert old in rw['nodes'] and old in f.nodes
+    f.segments.remove(('S3',old,joint))
+    def node(x):return joint if x==old else x
+    f.segments=[(k,node(a),node(b)) for k,a,b in f.segments]
+    rw['nodes']=[node(x) for x in rw['nodes']]
+    f.pinned_ends=[(k,node(a)) for k,a in f.pinned_ends]
+    if n=='simple19':
+        f.pinned_ends.extend((RW,a) for a in rw['nodes'] if (RW,a) not in f.pinned_ends)
+    points={p for k,a,b in f.segments if k==RW for p in (a,b)}
+    assert len(points)==7 and joint in points
+    del f.nodes[old]
+    for p in points:f.nodes[p]['z']=f.xyz(joint)[2]
+    assert max(abs(f.xyz(p)[2]+f.section_of[RW].d/2-161.91644277) for p in points)<1e-6
+
+def layout(cap,f,t,option):
     old=f.section_of[U]
     if t.size=='W6X8.5':return f
     s=SHAPES[t.size]
@@ -82,6 +125,13 @@ def layout(cap,f,t):
             oldnode='BE.upper@'+lo.split(',')[1]
             f.segments.remove((post,lo,oldnode))
             f.segments.remove((post,oldnode,mid))
+            if post=='E.W3' and t.mode in ('omit','suspend'):
+                if t.mode=='suspend':
+                    add(f,post+'.tie',[lo,mid],c.sections.hss_square(3,.1875),'Bracing')
+                f.segments=[seg for seg in f.segments if seg[0]!=post]
+                del f.members[post],f.section_of[post]
+                f.unbraced_length_overrides.pop(post,None)
+                continue
             chain=c.frame._ordered(f,[(i,j) for k,i,j in f.segments if k==post])
             assert chain[0][0]==mid
             f.members[post]['nodes']=[mid,chain[-1][1]]
@@ -100,6 +150,7 @@ def layout(cap,f,t):
             for i,(a,b) in enumerate([('BE.small@71.0','Fascia at 211.5,185 underside'),
                                       ('BE.small@185.0','Fascia at 211.5,268 underside')]):
                 add(f,'East web '+str(i+1),[a,b],c.sections.hss_square(3,.1875),'Bracing')
+    if option in COMMON:common(f,option)
     cap.update_incidence()
     return f
 
@@ -125,17 +176,17 @@ def path(b,t,lc):
         tag='w' if w else 'c'
         roof='Fascia at 211.5,'+('185' if w else '71')
         r[tag+'_loft_up']=-vertical(b,post,lo,lc) if t.mode=='split' else (
-            -vertical(b,post+'.tie',lo,lc) if t.mode=='tie' else 0.)
+            -vertical(b,post+'.tie',lo,lc) if post+'.tie' in b.index else 0.)
         r[tag+'_upper_down']=-vertical(b,U,mid,lc)
         r[tag+'_etop_down']=-vertical(b,'E.top',roof,lc)
-        r[tag+'_post_up']=vertical(b,post,mid,lc)
+        r[tag+'_post_up']=vertical(b,post,mid,lc) if post in b.index else None
     r['south_up']=vertical(b,U,END[0],lc)
     r['north_up']=vertical(b,U,END[1],lc)
     r['S3_foot_down']=vertical(b,'S3',FOOT[0],lc)
     r['rafters_up']=sum(vertical(b,U,'LT.beam.'+str(i)+'.high',lc) for i in range(1,13))
     if t.lower:
         r.update(lower_south=vertical(b,L,FOOT[0],lc),lower_north=vertical(b,L,FOOT[-1],lc))
-    return {k:round(v,4) for k,v in r.items()}
+    return {k:round(v,4) if v is not None else None for k,v in r.items()}
 
 def chord(b,member):
     out={}
@@ -144,7 +195,7 @@ def chord(b,member):
         for key in b.index[member]:
             e=b.model.members[key]
             for u in np.linspace(0,1,17):
-                y=-(1-u)*e.i_node.Z-u*e.j_node.Z
+                y=((1-u)*e.i_node.X+u*e.j_node.X if member==RW else -(1-u)*e.i_node.Z-u*e.j_node.Z)
                 z=e.i_node.DY[lc] if not u else e.j_node.DY[lc] if u==1 else sum(
                     e.T()[i,1]*e.deflection('d'+'xyz'[i],u*e.L(),lc) for i in (0,1,2))
                 line.append((y,float(z)))
@@ -159,9 +210,19 @@ def run(folder,n,tag,openscad):
     t=TESTS[n]
     state,deck,mode=tag.split('-')
     build,modify,svc=c.layout,c.modify,c.service
-    def build2(cap,mode):return layout(cap,build(cap,mode),t)
+    def build2(cap,mode):return layout(cap,build(cap,mode),t,n)
     def modify2(b,mode):
         modify(b,mode)
+        if t.mode in ('omit','suspend'):
+            # Restore the unloaded underside drift probe only. Its one
+            # rigid arm ends free, with no link to the transfer girder.
+            m=b.model
+            name='Fascia at 211.5,185 underside'
+            if name not in m.nodes:
+                m.add_node(name,*c.frame.to_fe(b.frame.xyz(name)))
+                m.add_member('Drift probe',name,'Fascia at 211.5,185','link','link')
+            assert 'E.W3' not in b.index
+            assert sum(name in [e.i_node.name,e.j_node.name] for e in m.members.values())==1
         if n!='accepted':
             for k in [*END,*[v[1] for v in P.values()]]:
                 b._point(k,'FY',-25.,'D')
@@ -169,8 +230,11 @@ def run(folder,n,tag,openscad):
                 for k in FOOT:b._point(k,'FY',-25.,'D')
         if t.mode!='split':
             for name,(lo,mid) in P.items():
+                if name=='E.W3' and t.mode in ('omit','suspend'):continue
                 assert b.model.members[b.index[name][0]].i_node.name==mid
                 assert name not in b.frame.nodes[lo]['members']
+        for member,section in COMMON.get(n,{}).items():
+            assert b.frame.section_of[member].name==section
         assert len(b._canopy_members())==12
     def svc2(*a,**kw):
         return {**svc(*a,**kw),TRACE:{'D':1.2,'Lr':.5,'H':1.6}}
@@ -182,28 +246,36 @@ def run(folder,n,tag,openscad):
         assert max(x['force_lb'] for x in r['resultant_checks'].values())<.001
         assert max(x['moment_lbin'] for x in r['resultant_checks'].values())<30
         assert r['members'][U]['section']==t.size
-        assert set(r['members'])>=set(SCHEDULE)
+        for member,section in COMMON.get(n,{}).items():
+            assert r['members'][member]['section']==section
+        assert set(SCHEDULE)-set(r['members'])==({'E.W3'} if t.mode in ('omit','suspend') else set())
         assert len(b.index[U])==15
         assert set(m.load_combos[C2].factors)-{'L100'}==set(m.load_combos[TRACE].factors)
         assert all(m.load_combos[C2].factors[k]==v for k,v in m.load_combos[TRACE].factors.items())
         pathdata={lc:path(b,t,lc) for lc in m.load_combos}
         names=[U,*P,'E.top','N2','S3','B-S','BE','B-1','B-2',*sorted(set(r['members'])-set(SCHEDULE))]
-        ends={k:{lc:[end(b,k,True,lc),end(b,k,False,lc)] for lc in m.load_combos} for k in names}
+        ends={k:{lc:[end(b,k,True,lc),end(b,k,False,lc)] for lc in m.load_combos} for k in names if k in b.index}
+        if n in COMMON:
+            ends[RW]={lc:[end(b,RW,True,lc),end(b,RW,False,lc)] for lc in m.load_combos}
+            if n=='simple19':assert max(abs(x) for pair in ends[RW].values() for v in pair for x in v[4:])<.01
         for post,(lo,mid) in P.items():
+            if post=='E.W3' and t.mode in ('omit','suspend'):continue
             if t.mode!='split' and not t.moment:
                 assert max(abs(x) for v in ends[post].values() for x in v[0][4:])<.01
         strength=[k for k in m.load_combos if k.startswith('C')]
         extra={}
-        for key in (U,L):
+        for key in ((U,L,'BE',RW) if n in COMMON else (U,L)):
             if key not in b.index:continue
             extra[key]={}
             for length in (83,114,265.51):
                 a=AN._check_members(f,m,{key:b.index[key]},{key:length},strength,[],None)[key]
                 extra[key][length]=[float(a.dcr),a.combo,a.mode]
         r.update(test=n,config=asdict(t),case=tag,audit=m.study.audit,paths=pathdata,ends=ends,
-            chords={k:chord(b,k) for k in (U,L,'E.top') if k in b.index},restraint=extra,
+            chords={k:chord(b,k) for k in (U,L,'E.top',*([RW] if n in COMMON else [])) if k in b.index},restraint=extra,
             spans={k:floor_service(b,k) for k in ('B-1','B-1A','B-2','BE')})
-        (folder/f'{n}-{tag}.json').write_text(json.dumps(r,default=float,allow_nan=False)+'\n')
+        if n in COMMON:
+            folder.joinpath('matched').mkdir(exist_ok=True)
+        (folder/('matched' if n in COMMON else '')/f'{n}-{tag}.json').write_text(json.dumps(r,default=float,allow_nan=False)+'\n')
         print('DONE',n,tag,r['members'][U]['dcr'],pathdata[C2],flush=True)
     with patch.object(c,'layout',build2),patch.object(c,'modify',modify2),patch.object(c,'save',save),patch.object(c,'service',svc2):
         c.run(state,deck,mode,openscad)
