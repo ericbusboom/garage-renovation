@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage · What restrains BE.upper?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#192c34;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:22px 24px 58px}
+nav,.row,.controls,.downloads{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+nav{border-bottom:1px solid #b9cfcd;padding-bottom:18px}nav b{letter-spacing:.12em;font-size:12px;color:#51666c;margin-right:auto}
+a{color:#12607b;text-underline-offset:3px;font-size:14px;font-weight:650}a.open{color:white;background:#075d52;border-radius:6px;padding:9px 14px;text-decoration:none}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.15}h1{font-size:clamp(32px,4vw,47px);margin:24px 0 10px}h2{font-size:26px}h3{font-size:18px}
+p{max-width:950px;margin:9px 0 13px}section{border-top:1px solid #bdd2ce;margin-top:26px;padding-top:21px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+article,.sheet{min-width:0;border:1px solid #cbdad7;border-radius:7px;background:white;padding:15px}
+svg{display:block;width:100%;font:13px system-ui,sans-serif;fill:#253c45}
+.big{font-size:30px;font-weight:700;color:#09675c;letter-spacing:-.05em;line-height:1.2}.small,small{font-size:14px;display:block;color:#455e66;line-height:1.42}
+.warn{background:#fff1de;border-left:4px solid #bd662d;padding:12px 16px;margin:14px 0}
+.controls{margin:12px 0}.controls label{font-size:14px;font-weight:650}select{font:inherit;color:inherit;border:1px solid #96a9aa;background:white;padding:8px 10px;max-width:100%;border-radius:5px}
+.scroll{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;width:100%;background:white;font-size:14px;text-align:right;white-space:nowrap}th{background:#e1ece9}td,th{padding:8px 11px;border-bottom:1px solid #d5e5e1}td:first-child,th:first-child{text-align:left}tr.hi{background:#def2e9;font-weight:650}
+.red{color:#a54022;font-weight:700}.bar{background:#e2eaea;border-radius:5px;height:10px;margin:12px 0}.bar div{height:10px;background:#087967;border-radius:5px}#plot svg{min-width:670px}
+summary{cursor:pointer;font-weight:650}details{margin-top:14px}
+@media(max-width:780px){main{padding:15px}.cards{grid-template-columns:1fr}article svg{height:165px}nav b{width:100%}.controls label{width:100%}select{display:block;margin-top:4px}h2{font-size:23px}}
+</style></head>
+<body><main>
+<nav><b>GARAGE &nbsp; / &nbsp; STUDY 11 &nbsp; · &nbsp; DEC 11, 2026</b><a href="../20261211.10-east-transfer/#common">W12 comparison</a><a href="../20261211.07-accepted-frame/garage-3d.html">Accepted model</a><a class="open" href="../20261211.10-east-transfer/match19/garage-3d.html#corner">Full W12 trial in 3D ↗</a></nav>
+<h1>What keeps BE.upper from twisting?</h1>
+<p>Keep W12×19 under review for R-W1, BE.upper and B-2. Start with the connection at E.clerestory. It has the strongest individual path back to the frame. The loft stays independent in every case.</p>
+<div class="cards" id="sketches"></div>
+<div class="row"><a href="../20261211.10-east-transfer/match19/garage-3d.html#cler">Clerestory in 3D</a><a href="../20261211.10-east-transfer/match19/garage-3d.html#post">E.W3 in 3D</a><a href="../20261211.10-east-transfer/match19/garage-3d.html#south">S3 corner</a><a href="../20261211.10-east-transfer/match19/garage-3d.html#north">N2 end</a></div>
+<p class="small">End views show the same steel and different analytical connections. Angles are peak service rotations in the primary runs. The 3D links show the unchanged study 10 geometry and its original conservative colors. Gold in 3D marks space for a connection.</p>
+<div class="warn"><b>Full roll restraint is an ideal limit.</b> The engineer and roof supplier still need to verify stiffness, force transfer, local steel and allowable movement. No joint has been sized for construction.</div>
+<section><h2>How much does each post help?</h2>
+<p>Change the assumed resistance to rotation where the two posts meet the beam. Each row comes from a separate elastic calculation using the rest of the garage for support.</p>
+<div class="controls"><label>Resistance at the two post feet &nbsp; <select id="spring"></select></label></div>
+<div class="sheet"><div class="row"><b class="big" id="deg"></b><span>maximum service twist</span><b id="tip"></b></div>
+<div class="bar"><div id="bar"></div></div><div id="reading"></div></div>
+<div class="scroll"><table><thead><tr><th>Connection assumption</th><th>Clerestory K</th><th>E.W3 K</th><th>Twist</th><th>With warping</th></tr></thead><tbody id="springs"></tbody></table></div>
+<p class="small">K is rotational stiffness in kip-in per radian. These values test sensitivity. The right column also models the resistance that develops when a twisting W-shape warps along its length. The cards above include second-order frame effects. This table uses first-order response so those models can be compared on equal terms.</p></section>
+<section><h2>Where the beam works hardest</h2>
+<p>The original 119.7% check used a uniform bending assumption. The actual moment peaks near the clerestory and falls toward N2. Accounting for the shape of the curve changes the bending check substantially, even over the entire 22 ft 1½ in span.</p>
+<div class="controls"><label>Post model &nbsp; <select id="type"></select></label><label>Crane and deck stiffness &nbsp; <select id="run"></select></label></div>
+<div class="sheet"><h3 id="charttitle"></h3><div class="scroll" id="plot"></div><small id="desc"></small></div>
+<div class="scroll"><table><thead><tr><th>Primary envelope</th><th>Original check</th><th>With moment gradient</th><th>Clerestory brace only¹</th><th>Service twist</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="small">¹ An alternative check with a verified lateral brace at the clerestory, a maximum unbraced length of 197 in and no moment-gradient credit. All percentages are preliminary demand divided by capacity. The two refinements are evaluated separately. The gradient column uses tabulated section properties. The original model gives 120.3% with these properties and a uniform moment. These checks omit combined torsion and assume suitable end restraint.</p></section>
+<section><h2>Which attachment can act as a brace?</h2>
+<p>Each candidate gets the same test. Pull sideways at the attachment, let the rest of the building deflect and compare the stiffness with a preliminary point-brace target. Each test excludes sideways support from the other intermediate attachments and holds the interior rotations fixed. Freeing those rotations and applying the pull at the actual post seat changes both post results by less than 1%.</p>
+<div class="scroll"><table><thead><tr><th>Attachment</th><th>From S3</th><th>Path stiffness</th><th>Target</th><th>Path / target</th></tr></thead><tbody id="paths"></tbody></table></div>
+<p class="small">Stiffness in kip/in. The test uses the raised pin model and assumes no local connection slip. Each rafter is isolated for this comparison. A group of rafters can act differently. The 344 lb stability force is additional to the joint actions. Lateral stiffness and resistance to rotation are separate checks. The single-curvature screen covers the four primary runs only. A separate R = 2 case reverses the bending locally.</p>
+<p><b>What the post connections have to carry.</b> With both seats resisting roll, the peak factored moments about the beam’s length are 0.45 kip-ft at the clerestory and 0.15 kip-ft at E.W3. The posts also transfer torque about their own axes, up to 1.30 and 0.52 kip-ft respectively. See <a href="connections.csv">simultaneous forces and moments</a> for each load combination.</p>
+<p><b>Check both ends of E.W3.</b> Its foot reaches about 2.11 kip in tension in the restrained trial. A bearing plate alone cannot carry that pull. Verify the five R-W1 shoes, the roll restraint at S3 and N2, and the forces at the clerestory and roof attachments.</p></section>
+<section><h2>What if the connections slip?</h2>
+<p>These elastic tests include the flexibility of the outer beam and the rest of the frame. Lower multipliers indicate greater sensitivity to sideways buckling and twist. The multiplier measures an ideal elastic instability. It cannot establish allowable load or code compliance.</p>
+<div class="scroll"><table><thead><tr><th>Change from tied offsets</th><th>Seat pin · twist</th><th>Multiplier</th><th>Roll held · twist</th><th>Multiplier</th></tr></thead><tbody id="ltb"></tbody></table></div>
+<details><summary>Model limits and sources</summary>
+<p>Twist is the peak absolute service rotation at the sixteen girder nodes. Each configuration uses the two crane positions at 5 and 20 kip/in deck stiffness. The 59 strength and nine service combinations per run are checked separately. The extra R = 2 test stays outside the primary envelopes. The two post bases retain resistance to twisting about the post axis except in the explicit release test. End roll is rotation around BE.upper at S3 and N2.</p>
+<p>The angle and buckling table uses a first-order stress field and an independent elastic beam stability model. The weak-joint test adds 100 lb/in of lateral stiffness in series at each intermediate attachment and 10,000 lb-in/rad of roll stiffness in series at both ends. Releasing an attachment here means releasing its lateral translation. Vertical support remains. The columns with roll held refer to the post feet, independent of end restraint.</p>
+<p>See <a href="https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_march-2021_linked.pdf#page=103">AISC 360-16 F1</a> for the moment gradient and <a href="https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_june-2018.pdf#page=299">Appendix 6</a> for bracing. Confirm the governing permit criteria and supplier design. No hardware, erection stability, local plate failures, welds, combined torsional strength, glazing movement or seismic qualification has been approved.</p></details></section>
+<section><h2>What stays open</h2><p>Keep the outer BE at W14×22. R-W1 screens at about 70% with its current end stiffness, and near 99% with simple ends in study 10. The solver still flags slenderness on R-W1 and BE.upper. Establish the real end details and allowable roof and window movement before selecting the beams. Neither the guided joint nor new diagonals are used here.</p></section>
+<section><h2>Analysis records</h2><p class="downloads" id="downloads"></p><p class="small">The original model is unchanged. The same overall geometry appears in these tests. Joint details and bearing surfaces still require design.</p></section></main>
+<script>
+const D=/*RESULTS*/, $=id=>document.getElementById(id),primary=r=>r.run.endsWith('review'),
+names={axis:'Original centerline pin',seat:'Pin at the seat',roll:'Seat resists roll'},
+models=Object.keys(names),peak=(a,k)=>Math.max(...a.map(r=>r[k])),angle=v=>v.toFixed(2)+'°',pct=v=>(100*v).toFixed(1)+'%',
+row=(id,a,hi=false)=>$(id).insertAdjacentHTML('beforeend','<tr class="'+(hi?'hi':'')+'"><td>'+a.join('</td><td>')+'</td></tr>'),
+svg=(view,title,s)=>'<svg role="img" aria-label="'+title+'" viewBox="'+view+'">'+s+'</svg>',
+text=(x,y,t,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+const rows=D.runs.filter(primary),label=['Stowed · 5 kip/in','Stowed · 20 kip/in','Deployed · 5 kip/in','Deployed · 20 kip/in'];
+models.forEach((key,i)=>{
+ $('type').add(new Option(names[key],key));
+ const y=i===0?132:76,deg=peak(rows.filter(v=>v.model===key),'service_deg');
+ const shape='<rect x="76" y="9" width="42" height="62" fill="#df763f"/><rect x="74" y="71" width="46" height="6" fill="#ce9f4a"/><path fill="#07816b" d="M80 77H114V81H98.5V182H114V186H80V182H95.5V81H80Z"/>'+
+ '<path d="M45 132H144" stroke="#7c8c96" stroke-dasharray="4 3"/>'+text(134,30,'Post')+text(130,183,'BE.upper')+
+ '<path d="M99 '+y+'H148" stroke="#1a465c" stroke-width="1.5"/>'+text(151,y+4,i===2?'Roll held':'Pin')+
+ (i===2?'<rect x="88" y="67" width="18" height="18" fill="#123f54"/><path d="M92 76h10" stroke="white" stroke-width="3"/>':'<circle cx="97" cy="'+y+'" r="7" stroke="#133e56" stroke-width="3" fill="white"/>')+
+ (i?'<path d="M73 76H52V132H73" stroke="#526770" fill="none"/>'+text(47,110,'6.6 in','end'):'<path d="M97 76V123" stroke="#193849" stroke-width="1.5" stroke-dasharray="3 3"/>');
+ $('sketches').insertAdjacentHTML('beforeend','<article><h3>'+names[key]+'</h3>'+svg('0 0 243 198',names[key],shape)+'<b class="big">'+angle(deg)+'</b><small>'+['Pin on the beam axis in study 10','Pin at the top of the seat','Both feet resist sideways rotation'][i]+'</small></article>');
+});
+label.forEach((l,i)=>$('run').add(new Option(l,i)));
+const stepNames={free:'Both free to rotate',cler:'Clerestory only',w3:'E.W3 only',low:'Both · lower stiffness',mid:'Both · medium stiffness',high:'Both · higher stiffness'};
+for(const k in stepNames)$('spring').add(new Option(stepNames[k],k));
+function springs(){
+ $('springs').innerHTML='';
+ for(const [k,ks] of Object.entries(D.steps)){
+  const a=D.tests.filter(x=>primary(x)&&x.key===k),deg=peak(a,'service_deg'),hi=k===$('spring').value;
+  row('springs',[stepNames[k],...ks.map(v=>(v/1000).toLocaleString('en-US')),angle(deg),angle(peak(a,'warp_service_deg'))],hi);
+  if(hi){
+   $('deg').textContent=angle(deg);$('tip').textContent='≈ '+(11.85*Math.sin(deg*Math.PI/180)).toFixed(3)+' in between flange centers horizontally';
+   $('bar').style.width=Math.min(100,100*deg/2.4)+'%';
+   $('reading').textContent='Peak factored moment about the roll axis is '+(peak(a,'cler_moment_lbin')/12000).toFixed(2)+' kip-ft at E.clerestory and '+(peak(a,'w3_moment_lbin')/12000).toFixed(2)+' kip-ft at E.W3. Other forces act at the same joints.';
+  }
+ }
+}
+function change(){
+ const type=$('type').value,idx=+$('run').value,p=D.plots[type][idx],r=rows.find(v=>v.model===type&&v.run===p.run);
+ $('charttitle').textContent='Roof-heavy bending · '+names[type];
+ const x=a=>65+a*3.22,y=m=>270-m*9;
+ let graph='';
+ for(const m of [0,5,10,15,20])graph+='<path d="M65 '+y(m)+'H920" stroke="#d5e5e1"/>'+text(54,y(m)+4,m,'end');
+ graph+=text(12,70,'kip-ft')+'<polygon points="'+p.bending.map(([a,m])=>x(a)+','+y(m)).join(' ')+'" fill="#d8eee8"/><polyline points="'+p.bending.map(([a,m])=>x(a)+','+y(m)).join(' ')+'" fill="none" stroke="#087c69" stroke-width="3"/>';
+ graph+='<path d="M65 53H920" stroke="#087c69" stroke-width="8"/>';
+ for(let i=0;i<12;i++)graph+='<path d="M'+x((i+.5)*22.125)+' 57l8 15" stroke="#849ca3" stroke-width="3"/>';
+ for(const [a,t] of [[0,'S3'],[68.5,'E.clerestory'],[182.5,'E.W3'],[265.5,'N2']]){
+   graph+=text(x(a),19,t,'middle')+'<path d="M'+x(a)+' 26V52" stroke="#cf6d34" stroke-width="7"/><path d="M'+x(a)+' 63V270" stroke="#73979c" stroke-dasharray="4 4"/>'+text(x(a),291,a+' in','middle');
+ }
+ const [a,m]=p.bending.reduce((b,t)=>t[1]>b[1]?t:b);
+ graph+='<circle r="5" cx="'+x(a)+'" cy="'+y(m)+'" fill="#aa4123"/>'+text(x(a)+14,y(m)-5,m.toFixed(2)+' kip-ft');
+ $('plot').innerHTML=svg('0 0 975 301','C3 strong-axis moment along BE.upper from S3 to N2',graph);
+ $('desc').textContent='Stations measured from S3. Gray ticks mark the rafter locations. In this run the C3 moment gradient factor is '+r.cb.toFixed(3)+'. The peak service twist is '+angle(p.peak)+' under '+p.case+'.';
+ $('scores').innerHTML='';
+ for(const key of models){
+  const a=rows.filter(v=>v.model===key);
+  row('scores',[names[key],'<span class="red">'+pct(peak(a,'raw'))+'</span>',pct(peak(a,'adjusted')),pct(peak(a,'cler_only')),angle(peak(a,'service_deg'))],key===type);
+ }
+}
+$('spring').value='mid';$('type').value='seat';$('spring').onchange=springs;$('type').onchange=$('run').onchange=change;springs();change();
+const base=D.restraint.filter(v=>v.run===rows[0].run);
+for(const v of base){
+ const k=Math.min(...D.restraint.filter(a=>a.mark===v.mark).map(a=>a.stiffness));
+ row('paths',[v.mark,v.station.toFixed(2)+' in',(k/1000).toFixed(3),(v.target/1000).toFixed(3),(k/v.target).toFixed(2)+'×'],v.mark==='E.clerestory');
+}
+for(const [key,title] of Object.entries({tied:'Original offsets',raftersOff:'Rafters laterally free',postsOff:'Post feet laterally free',ends:'Both groups laterally free',noRoll:'Both beam ends free to roll',noYaw:'Post torsion released',loose:'Weak joints throughout'})){
+ let cells=[title];for(const model of ['seat','roll']){
+  const a=D.lateral.filter(v=>primary(v)&&v.model===model&&v.condition===key);
+  cells.push(angle(peak(a,'service_deg')),Math.min(...a.map(v=>v.elastic_multiplier)).toFixed(2));
+ }row('ltb',cells);
+}
+for(const [key,n] of Object.entries(D.rows))$('downloads').insertAdjacentHTML('beforeend','<a href="'+key+'.csv">'+key+'.csv · '+n.toLocaleString('en-US')+'</a>');
+</script></body></html>
