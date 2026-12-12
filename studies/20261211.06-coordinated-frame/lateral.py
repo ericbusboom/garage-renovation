@@ -5,7 +5,7 @@ EAST_DIAGONAL = 'East shed diagonal'
 EAST_ENDS = ('EF@-6.base','EF@-63')
 SPLICE_Y = -5.5
 SPLICE = 'BE shed web splice'
-FINAL = ('review','low','high','bare','coastal','partial','fine','reduced','lift','plain','unspliced','minimal')
+FINAL = ('review','low','high','bare','coastal','partial','fine','reduced','lift','plain','splice','minimal')
 SHELL = FINAL + ('coupled','flex','stiff','no_floor','exposed','spring')
 
 

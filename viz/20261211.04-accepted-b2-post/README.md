@@ -7,3 +7,5 @@ The new support sits on the demolition line. The model preserves the existing wi
 Regenerate from the repository root with `python src/garage-openscad/accepted_post.py`. The saved comparison geometry is the source. No alternate post or old member analysis colors appear in the selected viewer.
 
 The [connection review](../../studies/20261211.05-frame-review/README.md) tests the new support with revised beam ends. Its detail model is separate from this selection.
+
+The [coordinated frame study](../../studies/20261211.06-coordinated-frame/README.md) supersedes the first connection trial for engineering review. [Compare the full garage](../20261211.06-coordinated-frame/garage-3d.html) or [read the findings](../20261211.06-coordinated-frame/results.html). The selected layout remains unchanged.

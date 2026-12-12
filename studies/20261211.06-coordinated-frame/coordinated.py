@@ -98,7 +98,7 @@ def layout(cap,mode):
         f.pinned_ends.append(('Shed west beam',n))
     if mode in lateral.SHELL and mode not in ('plain','minimal'):
         lateral.brace(f,sections)
-    if mode in lateral.FINAL and mode not in ('unspliced','minimal'):
+    if mode in ('splice','plain'):
         from completion import _split
         assert _split(f,'BE',(247.5,lateral.SPLICE_Y,112.5),lateral.SPLICE)==lateral.SPLICE
         cap.update_incidence()
@@ -131,7 +131,7 @@ def modify(b,mode):
               'EF@268','@211.5,185','@211.5,71','@3.75,268'):
         b._point(n,'FY',-50.,'D')
     change_for_test(b,'floor_wind_off')
-    if mode not in ('continuous','unspliced','minimal'):
+    if mode in ('splice','plain') or (mode not in lateral.FINAL and mode!='continuous'):
         station = lateral.SPLICE if mode in lateral.FINAL else EAST
         key, = [k for k in b.index['BE'] if pair(m.members[k])=={station,'EF@-63'}]
         assert m.members[key].j_node.name==station
