@@ -35,6 +35,7 @@ CHANGES = {'base': {}, 'east': {'BE':'W12X16'}, 'south': {'R-W1':'W12X16'},
            'package':{**COMMON,**FIVE}, 'three18':THREE,
            'thin':THIN, 'select':SELECT, 'four':dict.fromkeys(POSTS,'HSS4X4X1/4'),
            'head':{},'upper':{},'split':{},'double':{},
+           'fixedRails':{**SELECT,**THREE},
            'lean':{**SELECT,**FIVE},'integrated':{**SELECT,**FIVE,**COMMON}}
 
 PINS={'upper':('foot',),'split':('lower','foot'),'head':('roof',),'double':('foot','roof')}
