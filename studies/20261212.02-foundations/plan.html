@@ -24,7 +24,7 @@ tr.selected{background:#e1f2ed}tbody tr{cursor:pointer}tbody tr:hover{background
 @media print{body{background:white}main{padding:0}.grid{grid-template-columns:1fr 1fr}.tools button[aria-pressed=false],nav{display:none}section,.panel{break-inside:avoid}.scroll{overflow:visible}th,td{padding:4px;font-size:11px}}
 </style>
 <main>
-<nav><a href="garage-3d.html">← Accepted garage in 3D</a><span>12 December 2026 · W12×19 / W8×24</span><a download href="foundation-loads.csv">Download load cases ↓</a></nav>
+<nav><a href="garage-3d.html">← Accepted garage in 3D</a><span>12 December 2026 · W12×19 / W8×24</span><a href="#sections">Base cutaways</a><a download href="foundation-loads.csv">Download load cases ↓</a></nav>
 <h1>What reaches the foundations?</h1>
 <p>Choose a post to see the forces it delivers to the concrete. <span class="warn">Preliminary loads only. Footings are unsized.</span></p>
 <div class="tools"><button data-mode="uplift">Uplift</button><button data-mode="gravity">Service gravity</button><button data-mode="compression">Compression</button><button data-mode="horizontal">Horizontal</button><button data-mode="event">At W4 peak uplift</button><span></span>
@@ -43,6 +43,12 @@ tr.selected{background:#e1f2ed}tbody tr{cursor:pointer}tbody tr:hover{background
 <p class="sub">The first four force columns peak independently. The last column shows vertical forces at all posts in one simultaneous load case. Do not add maxima. Zero uplift means the base stayed in compression in the cases shown.</p>
 <a href="../20261211.12-buildability/clearance-supports.csv">All 4,080 original reactions on steel (opposite sign)</a>
 </section>
+<section class="panel pad" id="sections" style="--background:white;--foreground:#183037;--muted-foreground:#4b6267;--viz-series-1:#076a72;--font-size-base:15px;font-size:15px;container-type:inline-size">
+<h2>What surrounds the steel?</h2>
+<p>With a plate, the steel stops above the concrete and bolts to the pedestal. In the B-2 concept the steel continues below the floor. Both need an engineered load path to the soil.</p>
+__SECTIONS__
+<p class="sub">Keep the cracked floor separate from the support. Choose the connection, footing type, depth and concrete specification after the site investigation. These sketches do not change the 3D model.</p>
+</section>
 <section class="panel pad"><h2>Before choosing concrete</h2>
 <div class="guide">
 <div><h3>1 · Find the existing foundations</h3><p>The reported 4-inch floor is cracked and settling. Assign it no support capacity. Request <a href="https://www.sandiego.gov/development-services/records">City records</a>, survey the wall and property lines, locate buried services and have the engineer plan safe exposures of existing footings and temporary wall support.</p></div>
@@ -60,9 +66,10 @@ const color={gravity:'#176a61',compression:'#176a61',uplift:'#b23f23',horizontal
 const fmt=x=>(x/1000).toFixed(2), signed=x=>(x>0?'+':'')+(x/1000).toFixed(3);
 const vertical=v=>(v.up_lb>0?'↑ ':'↓ ')+fmt(Math.abs(v.up_lb));
 const value=(v,m)=>m==='horizontal'?v.horizontal_lb:m==='event'?Math.abs(v.up_lb):Math.max(0,m==='uplift'?v.up_lb:-v.up_lb);
-function selected(){const id=location.hash.slice(1);return Object.hasOwn(posts,id)?id:'W4'}
+let active='W4';
+function selected(){const id=location.hash.slice(1);if(Object.hasOwn(posts,id))active=id;return active}
 let mode=selected()==='J097'?'gravity':'uplift';
-function choose(id){if(id!==selected())location.hash=id}
+function choose(id){if(location.hash!=='#'+id)location.hash=id}
 function draw(){
  const id=selected(), p=posts[id], group=basis.value, a=p[group], v=a[mode], peak=value(v,mode);
  const hue=z=>color[mode]||(z.up_lb>0?color.uplift:color.compression);

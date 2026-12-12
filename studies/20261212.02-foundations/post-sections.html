@@ -1,0 +1,78 @@
+<div id="garage-sections">
+<style>
+#garage-sections{--edge:color-mix(in srgb,var(--foreground) 58%,var(--background));--light:color-mix(in srgb,var(--foreground) 10%,var(--background));--metal:color-mix(in srgb,var(--viz-series-1) 30%,var(--background));color:var(--foreground);display:flex;gap:var(--font-size-base);flex-wrap:wrap}
+#garage-sections .base-type{flex:1 1 310px;min-width:0}
+#garage-sections .section-drawing{display:grid;grid-template-columns:minmax(0,1fr) minmax(43%,9em);align-items:stretch;max-width:400px;margin:0 auto}
+#garage-sections .cut{width:100%;height:auto;max-height:none;display:block}
+#garage-sections .cut *{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#garage-sections .tags{position:relative;margin-left:.45em}
+#garage-sections .tags span{position:absolute;transform:translateY(-50%)}
+#garage-sections .steel{fill:var(--metal);stroke:var(--viz-series-1);stroke-width:1.35}
+#garage-sections .concrete{fill:var(--light);stroke:var(--edge);stroke-width:1}
+#garage-sections .guide-lines{fill:none;stroke:var(--edge);stroke-width:.85}
+#garage-sections .rod{stroke:var(--viz-series-1);stroke-width:2.5;fill:none}
+#garage-sections .soil{fill:var(--light);stroke:none}
+#garage-sections .label{font-weight:500;margin-bottom:calc(var(--font-size-base)*.5)}
+#garage-sections .caption{width:100%;color:var(--muted-foreground)}
+@container (max-width:300px){#garage-sections .section-drawing{grid-template-columns:55% 45%}}
+</style>
+<div class="base-type">
+<div class="label">Exposed base plate</div>
+<div class="section-drawing">
+<svg class="cut" viewBox="0 0 180 320" role="img" aria-label="A hollow steel post bears on a steel plate and a grout layer. Rods anchor the plate to a concrete pedestal that widens to a footing under the floor.">
+<defs>
+<pattern id="footing-earth-a" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M2 6l3-3m2 8 3-3" class="guide-lines"/></pattern>
+<pattern id="footing-aggregate-a" width="23" height="28" patternUnits="userSpaceOnUse"><path d="M4 5l4-2 1 5zM15 21h2m-12-4h2m11-8h1" class="guide-lines"/></pattern>
+</defs>
+<path fill="url(#footing-earth-a)" d="M1 167h152v145H1z"/>
+<path class="concrete" d="M0 145h32v22H0m154 0h-32v-22h32"/>
+<path class="concrete" d="M38 106h78v125h29v53H9v-53h29z"/>
+<path fill="url(#footing-aggregate-a)" d="M38 106h78v125h29v53H9v-53h29z"/>
+<path class="steel" d="M61 8v79h5V8m22 0v79h5V8M43 87h68v9H43z"/>
+<path fill="var(--edge)" d="M43 97h68v9H43z"/>
+<path class="rod" d="M51 68v137m-6 0h12m46-137v137m-6 0h12"/>
+<path class="steel" d="M45 77h12v7H45zM97 77h12v7H97zM43 84h16v3H43zM95 84h16v3H95z"/>
+<path class="guide-lines" d="M93 26h85M111 90l26-28h41M111 101l27-1h40M142 145l17-12h19M103 171h75M116 208h62M132 252h46M145 298h33"/>
+</svg>
+<div class="tags">
+<span style="top:8%">Hollow steel post</span>
+<span style="top:19.4%">Base plate</span>
+<span style="top:31.25%">Bearing grout</span>
+<span style="top:41.6%">Floor slab</span>
+<span style="top:53.4%">Anchor rod</span>
+<span style="top:65%">Pedestal</span>
+<span style="top:78.75%">Footing</span>
+<span style="top:93%">Bearing soil</span>
+</div>
+</div>
+</div>
+<div class="base-type">
+<div class="label">Embedded post concept for B-2</div>
+<div class="section-drawing">
+<svg class="cut" viewBox="0 0 180 320" role="img" aria-label="The B-2 post would continue below the floor into reinforced concrete. The dashed post end indicates that depth and load transfer are unresolved.">
+<defs>
+<pattern id="footing-earth-b" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M2 6l3-3m2 8 3-3" class="guide-lines"/></pattern>
+<pattern id="footing-aggregate-b" width="23" height="28" patternUnits="userSpaceOnUse"><path d="M4 5l4-2 1 5zM15 21h2m-12-4h2m11-8h1" class="guide-lines"/></pattern>
+</defs>
+<path fill="url(#footing-earth-b)" d="M1 167h152v145H1z"/>
+<path class="concrete" d="M0 145h32v22H0m154 0h-32v-22h32"/>
+<path class="concrete" d="M38 106h78v125h29v53H9v-53h29z"/>
+<path fill="url(#footing-aggregate-b)" d="M38 106h78v125h29v53H9v-53h29z"/>
+<path fill="var(--background)" d="M61 8h32v184H61z"/>
+<path class="steel" d="M61 8v184h5V8m22 0v184h5V8"/>
+<path fill="none" stroke="var(--viz-series-1)" stroke-dasharray="4 4" stroke-width="1.5" d="M61 192v31h32v-31"/>
+<path class="guide-lines" d="M93 26h85M93 106l40-31h45M118 147l31-22h29M93 175h85M93 216h85M132 252h46M145 298h33"/>
+</svg>
+<div class="tags">
+<span style="top:8%">Hollow steel post</span>
+<span style="top:23.4%">Steel meets concrete</span>
+<span style="top:39%">Slab isolation joint</span>
+<span style="top:54.7%">Embedded steel</span>
+<span style="top:67.5%">Depth unknown</span>
+<span style="top:78.75%">Footing</span>
+<span style="top:93%">Bearing soil</span>
+</div>
+</div>
+</div>
+<div class="caption text-small">Concepts only · No scale · Reinforcement and final load transfer details omitted</div>
+</div>

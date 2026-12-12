@@ -98,8 +98,9 @@ def generate():
         post,=[n for n in node['members'] if not n.startswith(('BR-','East shed'))]
         v['postBase'][post]=label
         x,y=node['x'],node['y']
+        caption=post if label==post else label+' · '+post
         v['baseCameras']['base-'+label]=[x,y,19,136,-.9 if x<100 else .9,1 if y>100 else -1,.44,
-          f'{label} · {post} at floor datum. Below-grade dimensions unknown.']
+          f'{caption} at floor datum. Below-grade dimensions unknown.']
     # Place the full mesh payload only after the template transformations.
     page=page.replace('__MODEL__','const VIEW='+encode(v)+'; const MESHES='+encode(m))
     assert 'Proposed changes' not in page and 'Separate trial' not in page

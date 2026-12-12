@@ -112,7 +112,10 @@ def build():
         writer.writeheader()
         writer.writerows(export)
     page = (HERE / 'plan.html').read_text()
-    assert page.count('__POSTS__') == 1
+    assert page.count('__POSTS__') == page.count('__SECTIONS__') == 1
+    sections = (HERE / 'post-sections.html').read_text()
+    assert sections.count('<svg ') == 2
+    page = page.replace('__SECTIONS__', sections)
     page = page.replace('__POSTS__', json.dumps(posts, ensure_ascii=False, allow_nan=False))
     subprocess.run(['node', '--check'], text=True, input=re.search('<script>(.*?)</script>', page, re.S)[1], check=True)
     (OUT / 'footings.html').write_text(page)
