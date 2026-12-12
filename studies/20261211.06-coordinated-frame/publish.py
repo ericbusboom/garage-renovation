@@ -82,7 +82,7 @@ def publish():
         meshes[k].update(category='west-frame',color='#677080')
     view.update(title='Garage frame',sub='Connection review  ·  11 Dec 2026',
                 dims='Study only. Accepted layout in place. Hardware, diaphragm and foundations require engineering.',
-                models=[dict(label='Accepted model',href='../'+SOURCE.name+'/garage-3d.html')],
+                models=[dict(label='Accepted model',href='../latest/garage-3d.html')],
                 prior={k:original[k] for k in changes if k in original},bases=bases)
     fields=f'const MESH_Q={quantum}; const VIEW={json.dumps(view)}; const MESHES={json.dumps(meshes)};'
     page=page[:data.start()]+fields.replace('</','<\\/')+page[data.end()-len('</script>'):]
@@ -103,7 +103,7 @@ def publish():
     page=page.replace('Accepted garage · West wall post at B-2','Garage · Coordinated framing study')
     (OUT/'garage-3d.html').write_text(page)
     (OUT/'geometry.json').write_text(json.dumps(g,indent=2,allow_nan=False)+'\n')
-    manifest=dict(release=HERE.name,status='Review study only. The selection remains '+SOURCE.name,
+    manifest=dict(release=HERE.name,status='Archived study. See ../latest/ for the selected assembly.',
                   entrypoint='garage-3d.html',results='results.html',geometry='geometry.json',
                   baseline='../'+SOURCE.name+'/garage-3d.html',study='../../studies/'+HERE.name+'/README.md',
                   generator='../../studies/'+HERE.name+'/publish.py')

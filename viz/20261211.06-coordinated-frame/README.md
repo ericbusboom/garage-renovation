@@ -1,6 +1,6 @@
 # Garage connection review · 11 December 2026
 
-Open the [whole garage](garage-3d.html) or [structural review](results.html). The [selected assembly](../20261211.04-accepted-b2-post/garage-3d.html) remains unchanged. This separate recommendation keeps the selected post at B-2, continuous BWI and BE, and adds an east diagonal. Engineering review, field verification and supplier design remain open. Do not use the trial hardware or foundation assumptions for construction.
+Open the [whole garage](garage-3d.html) or [structural review](results.html). The [current accepted model](../latest/garage-3d.html) incorporates the coordinated frame and corrected brace ends. The original comparison uses the [earlier B-2 assembly](../20261211.04-accepted-b2-post/garage-3d.html). This separate recommendation keeps the selected post at B-2, continuous BWI and BE, and adds an east diagonal. Engineering review, field verification and supplier design remain open. Do not use the trial hardware or foundation assumptions for construction.
 
 Use Before and Revision to compare from a fixed camera. Choose [B-2](garage-3d.html#j97), [B-1A](garage-3d.html#j78), [east wall](garage-3d.html#east), [W4](garage-3d.html#w4), [foundations](garage-3d.html#bases), [roof](garage-3d.html#roof) or [clearances](garage-3d.html#clash). Red regions locate envelope intersections. Use the parts controls to hide individual groups. The measurements in the viewer are millimeters. The analytical geometry uses inches.
 

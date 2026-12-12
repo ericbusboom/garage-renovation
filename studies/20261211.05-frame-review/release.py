@@ -103,7 +103,7 @@ def viewer():
         meshes[m].update(category='east-posts',color='#b7713c')
     view.update(title='Loft connections',sub='Frame review  ·  11 Dec 2026',
                 dims='Study only. One accepted post at B-2. Trial hardware and cuts.',
-                models=[dict(label='Accepted model', href='../'+SOURCE.name+'/garage-3d.html')],
+                models=[dict(label='Accepted model', href='../latest/garage-3d.html')],
                 prior={k:original[k] for k in changes if k in original})
     fields = f'const MESH_Q={quantum}; const VIEW={json.dumps(view)}; const MESHES={json.dumps(meshes)};'
     page = page[:data.start()]+fields.replace('</','<\\/')+page[data.end()-len('</script>'):]

@@ -1,5 +1,10 @@
 # Garage OpenSCAD build
 
+Rebuild the [accepted coordinated garage](../../viz/latest/garage-3d.html) from the repository root with
+`python src/garage-openscad/accepted_frame.py`. This uses the existing assembly and coordinated frame exports,
+then reconstructs the hollow brace ends and plates with manifold3d. The checks read back the packed solids.
+See the [release notes](../../viz/20261211.07-accepted-frame/README.md) for the scope of the selection.
+
 Rebuild the preceding utility viewer and geometry with
 `python src/garage-openscad/accepted_utilities.py /tmp/garage-accepted-utilities`.
 It exports the changed shed and loft equipment from `utilities.scad` and

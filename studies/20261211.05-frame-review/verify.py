@@ -10,8 +10,10 @@ OUT = VIZ/HERE.name
 rows = {p.stem:json.loads(p.read_text()) for p in HERE.glob('*second*.json')}
 runs = [r for k,r in rows.items() if k.endswith('-review')]
 assert len(runs)==4
-assert (VIZ/'latest').resolve()==VIZ/'20261211.04-accepted-b2-post'
-assert json.loads((VIZ/'assembly-models.json').read_text())[0]['page']=='20261211.04-accepted-b2-post/garage-3d.html'
+selected=json.loads((VIZ/'assembly-models.json').read_text())[0]
+assert selected['id']=='accepted'
+assert (VIZ/'latest/garage-3d.html').samefile(VIZ/selected['page'])
+assert not (VIZ/'latest').samefile(OUT)
 assert len(rows)==19
 assert {r['name'] for r in rows.values() if not r['equilibrium_ok']} == {
     'deployed-second-storage','deployed-second-without','deployed-second-shed',

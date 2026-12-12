@@ -5,8 +5,11 @@ from physical import SOURCE,OUT,ROOT,prior,solid,NEW,json,np
 from handoff import RUNS,PRIMARY,MAIN,maximum,action_table
 from itertools import combinations
 
-assert (ROOT/'viz/latest').resolve()==SOURCE
-assert json.loads((ROOT/'viz/assembly-models.json').read_text())[0]['page']==SOURCE.name+'/garage-3d.html'
+VIZ=ROOT/'viz'
+selected=json.loads((VIZ/'assembly-models.json').read_text())[0]
+assert selected['id']=='accepted'
+assert (VIZ/'latest/garage-3d.html').samefile(VIZ/selected['page'])
+assert not (VIZ/'latest').samefile(OUT)
 def read(base):
     payload=prior.PAYLOAD.search((base/'garage-3d.html').read_text())
     return (json.loads((base/'geometry.json').read_text()),json.loads(payload.group(3)),json.loads(payload.group(2)))
@@ -27,7 +30,7 @@ for k,p in a['members'].items():
             assert q[1]==p[side][1] and (q[2]==p[side][2] or (k=='West wall post' and q[2]==106)),k
 for k,o in b.items():
     if k not in g['members'] and k!='Loft floor':assert m[k]==o,k
-assert v['models']==[dict(label='Accepted model',href='../'+SOURCE.name+'/garage-3d.html')]
+assert v['models']==[dict(label='Accepted model',href='../latest/garage-3d.html')]
 assert all(b[k]==p for k,p in v['prior'].items())
 assert all(k in v['prior'] for k in b if m[k]['p']!=b[k]['p'])
 assert len(g['springs'])==20 and len(g['segments'])==488

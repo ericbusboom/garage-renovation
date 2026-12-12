@@ -14,9 +14,11 @@ the largest version number or newest modification time. The current accepted lay
 - [Previous crane analysis before the post](20261210.04-accepted-sliding-tube-crane/analysis.json)
 - [Structural screening for the earlier decked roof](20261207.09-accepted-decked-garage/README.md)
 
-The [B-2 support study](../studies/20261211.03-b2-post/README.md) records the new support checks. The [accepted garage assembly](latest/garage-3d.html) uses
-OpenSCAD and three.js for category visibility, sections, and measurement.
-Use **Window bay** for the selected west wall post at B-2. Use **Southeast shed** and **Loft utilities** for the updated equipment locations. Its sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
+Eric selected the [coordinated frame](20261211.07-accepted-frame/README.md) on December 11, 2026.
+The [accepted garage assembly](latest/garage-3d.html) includes the B-2 post and the physical frame connections.
+Use **Frame** to see the structure and **Assembly** to restore the building.
+The [frame analysis](../studies/20261211.06-coordinated-frame/README.md) and [post comparison](../studies/20261211.03-b2-post/README.md) remain separate.
+Use **Southeast shed** and **Loft utilities** for the equipment locations. The sliding-tube crane starts stowed. Use **Sliding-tube crane** to see the deployed
 frame and the 2,000 lb static force arrows.
 The [previous assembly](20261207.02-openscad-garage/garage-3d.html) retains the flat cap framing. The
 [model registry](assembly-models.json) links the accepted assembly and separate
