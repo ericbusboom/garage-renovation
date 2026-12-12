@@ -10,6 +10,10 @@ SHORT=('pair','one','pair-light','one-light','pair-soft','one-soft','pair-all','
        'pair-rim','one-rim','pair-15','one-15','build','keep','lean','same','walls','single','spring',
        'shop','uniform','give','rigid','economy','thin','stock','unseat','softRoof','noPost','noWarp',
        'open','minimum','weak','pinned','classic','square','squareFlex','squareLight','squareEqual')
+if W=='W12X22':
+    FULL=('clearance','repeat','flex','flexFull')
+    SHORT=()
+    EXTRA=('deployed-20-low','deployed-20-bare','deployed-20-lift')
 RUNS={k:CASES if k in FULL else (PRIMARY[0],R2) for k in FULL+SHORT}
 RUNS['repeat']+=EXTRA
 
@@ -75,7 +79,7 @@ def generate(folder):
             assert min(a['elastic'],b['elastic'])>0
             m=i['members']
             assert len(m)==191-int(i['inputs']['omit'])
-            assert all(m[k]['section']=='W12X19' for k in (U,RW,'B-2'))
+            assert all(m[k]['section']==W for k in (U,RW,'B-2'))
             assert all(m['Cross '+h+' girder']['section']=='W8X24' for h in 'WE')
             meta=dict(option=key,run=tag)
             for mark in (U,RW):
@@ -85,8 +89,11 @@ def generate(folder):
                     ratio=v['dcr']
                     combo,mode=v['combo'],v['mode']
                     if k in (U,RW):
-                        ratio=g[k]['check']['adjusted']
-                        combo,mode=g[k]['check']['adjusted_combo'],'Axial and flexure, full length with Cb'
+                        field='uniform' if W=='W12X22' else 'adjusted'
+                        col=g[k]['cols'][field][:59]
+                        ratio=max(col)
+                        combo=i['combos'][int(np.argmax(col))]
+                        mode='Axial and flexure, full length with Cb'+(' = 1' if field=='uniform' else '')
                     data['members'].append(dict(**meta,member=k,section=v['section'],basis=v['basis'],mode=mode,
                                ratio=ratio,combo=combo,prior_ratio=v['dcr'],warnings=' / '.join(v['flags'])))
             if key in ('repeat','clearance'):
@@ -127,12 +134,12 @@ def generate(folder):
         val={k:max(x[k] for x in rows) for k in rows[0] if k not in ('option','run','governing','path','factor')}
         val['factor']=min(x['factor'] for x in rows)
         val['path']=min((x['path'] for x in rows if x['path'] is not None),default=None)
-        val['target']=(10*val['peak_moment']/11.85+8*val['p'])/(.75*63.)
-        val['brace_lb']=.02*val['peak_moment']/11.85+.01*val['p']
+        val['target']=(10*val['peak_moment']/(s.d-s.t)+8*val['p'])/(.75*63.)
+        val['brace_lb']=.02*val['peak_moment']/(s.d-s.t)+.01*val['p']
         val['saving']=sum(v['saving'] for v in take)
         val['primary']=len(rows)
         comparison[key]=val
-    assert len(data['runs'])==119
+    assert len(data['runs'])==(23 if W=='W12X22' else 119)
     for k,rows in data.items():csvfile(k,rows)
     write('options.json',settings)
     write('results.json',dict(comparison=comparison,tests=[x for x in data['runs'] if x['option']=='repeat'],

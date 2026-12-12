@@ -8,7 +8,7 @@ from accepted_frame import unpack,read
 
 TOP=238.25
 ENDS={U:('BE.small@2.5','BE.small@268.0'),RW:('@-34,3,147.355','BE.small@2.5')}
-Z0=155.8164427665153
+Z0=161.9164427665153-s.d/2
 SLOPE=.288675/265.5
 GOLD='#bd8026'
 BLUE='#407998'
@@ -18,6 +18,13 @@ def shape(k):return SHAPES[k]
 def assembly(option='repeat'):
     page,view,mesh=read(BASE/'match19')
     g=json.loads((BASE/'match19'/'geometry.json').read_text())
+    if W=='W12X22':
+        import east_fit
+        # Rebuild the two upper beams with identical top faces. Keep
+        # this study's viewport assets and the original floor until recut.
+        g,new_mesh,*_=east_fit.assembly(W,match=True)
+        for name in (U,RW,*('LT.R%02d'%i for i in range(1,13))):
+            mesh[name].update(new_mesh[name])
     review=g['joint_review']
     objects={k:unpack(v) for k,v in mesh.items() if v['category']!='crane'}
     old=objects.copy()
@@ -47,6 +54,26 @@ def assembly(option='repeat'):
         g['nodes'][child]=dict(zip('xyz',xyz),support=False,members=[mark])
         g['segments']=[[m,child if m==mark and u==parent else u,child if m==mark and v==parent else v]
                        for m,u,v in g['segments']]
+    if W=='W12X22':
+        from loft_fit import beam
+        import loft_fit
+        # Retain tab holes and 118.5 in top. Use the prior two-piece
+        # beam generator with the new flange and web in this scope only.
+        with patch.dict(loft_fit.SHAPES,{'W12X19':s}):
+            center=beam(put,review)
+        g['sections']['B-2']=W
+        g['members']['B-2'].update(depth=s.d,width=s.b,web_in=s.tw,flange_in=s.t,
+               solid_axis_z_in=center,bottom_in=118.5-s.d)
+        for name in review['seat_updates']:
+            x1,y1,_,x2,y2,_=old[name].bounding_box()
+            d=1 if y2>185 else -1
+            outside=y2 if d==1 else y1
+            inside=185+d*s.tw/2
+            seat=box((x1+x2)/2,(outside+inside)/2,111.125,x2-x1,abs(outside-inside),.25)
+            seat+=box((x1+x2)/2,inside+d*.125,110,x2-x1,.25,2.5)
+            put(name,seat)
+            for joist in review['seats'][name]:
+                assert objects[name].min_gap(objects[joist],1)<.001
     # Change only the W8 perimeter. Reduce the four W8 profiles in their
     # own miter coordinates. Roof top remains fixed, rails keep their levels.
     a=TRIALS[option]

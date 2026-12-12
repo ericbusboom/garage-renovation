@@ -170,6 +170,12 @@ def viewer(option='repeat'):
     if option=='clearance':
         view.update(title='Full opening trial')
         page=page.replace('Four W8×18 perimeter beams','Four original W8×24 perimeter beams').replace('Lighter garage','Full opening')
+    if W=='W12X22':
+        view.update(title='W12×22 · '+view['title'].replace(' trial',''),
+            dims='Trial W12×22 at R-W1, BE.upper and B-2. Full-span Cb = 1. Verify end restraint, joints and clearances.')
+        view['models'][0]['href']='../'+ACCEPT
+        page=page.replace('W12×19','W12×22').replace('uses Cb and','uses Cb = 1 and')
+        page=page.replace('href="index.html"','href="../index.html#uniform-'+option+'"').replace('href="'+ACCEPT+'"','href="../'+ACCEPT+'"')
     encode=lambda v:json.dumps(v,separators=(',',':'),allow_nan=False).replace('</','<\\/')
     page=page.replace('/* data here */',f'const MESH_Q={ac.cad.MESH_QUANTUM}; const VIEW={encode(view)}; const MESHES={encode(mesh)};')
     (OUT/(prefix+'garage-3d.html')).write_text(page)

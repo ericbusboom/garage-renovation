@@ -26,6 +26,24 @@ Use the full-span gradient and hypothetical brace rows as **separate** sensitivi
 
 Keep the independent loft, the support under B-2 and the master building lines. R-W1, BE.upper and B-2 are W12×19. Eight other W12×16 marks and outer BE at W14×22 stay. Cross W and Cross E remain W8×24 building girders at the same elevations. There is no guided joint. S3 starts on B-S at the loft. N2 continues to grade. The different supports matter. B-2 reaches 0.566 in live and 0.644 in total sag, below the study targets of 0.677 and 1.016 in. B-1A reaches 0.578 in live. Verify actual use, vibration, differential movement, bearings and the added post foundation.
 
+## Can a heavier W12 reduce dependence on the bending pattern?
+
+Yes, with a small margin under the nominal connection assumptions. The [W12×22 comparison](../../viz/20261211.12-buildability/index.html#uniform-clearance) changes the same three marks together, keeping two W12 weights overall. Each viewer opens on its complete trial. This supplement adds 23 runs and four settings for a study total of 142 runs at 50 settings. The W12×22 screens include all four primary cases and reduced R for each combination of perimeter and nominal or softer joints. The light perimeter with nominal connections adds three cases for lift and deck sensitivity.
+
+| W12×22 at all three marks | [Full opening](../../viz/20261211.12-buildability/w22/clearance-garage-3d.html) | [Light rim](../../viz/20261211.12-buildability/w22/garage-3d.html) |
+|---|---:|---:|
+| Net estimate vs accepted | 23 lb heavier | 421 lb lighter |
+| BE.upper full span, uniform | 99.0% | 97.4% |
+| BE.upper full span, uniform with softer joints | 102.7% | 101.1% |
+| BE.upper full span, gradient | 71.3% | 71.7% |
+| B-2 live sag, in | 0.471 | 0.471 |
+
+**Decision.** Keep W12×19 as the lower-weight option for engineering review. Ask the engineer to verify the full-length gradient, twist restraint and the single-brace alternative separately. Carry W12×22 as an alternate if serviceability, stability or the actual restraint calls for more steel. Its uniform check has about one percentage point to spare at full opening. The softer cases exceed 100%, so changing the section alone does not settle the connection design. A more flexible joint model is a sensitivity, not a measured bound.
+
+The W12×22 viewer uses **uniform moment** for both upper girders. Read the same-basis comparison in the dashboard before comparing colors across versions. The W12×22 case uses the project's [AISC v16 database](../20260908.03-structural-analysis-v3/sources/aisc-v16.xlsx), US properties including rts = 1.04 in, ho = 11.9 in, J = 0.293 in⁴ and Cw = 164 in⁶. Raising the modeled seat offset from 6.60 to 6.65 in preserves the W12 top. The web changes from 0.235 to 0.260 in. All 29 joist seats and B-2 web plates were refit at their existing stations. The floor top bearing stays at 118.5 in. Its W12×22 solid axis is 112.35 in, while the inherited floor analytical work line stays at 112.50 in. Resolve this small eccentricity and local connection behavior in final detailing. The same 68 ft of assumed W12 purchase adds 204 lb, versus about 198 lb using gross centerlines.
+
+Unless identified as W12×22, the following checks refer to the W12×19 study.
+
 ## What needs to be proved
 
 1. **[S3](../../viz/20261211.12-buildability/clearance-garage-3d.html#south), W1 and [N2](../../viz/20261211.12-buildability/clearance-garage-3d.html#north).** The four web connections have a repeated three-bolt pattern with mirrored placement. Establish actual twist restraint, rotational ductility, slip, combined bolt tension and shear, eccentric weld groups, web yielding and rupture, block shear, copes, prying and load transfer through the HSS sidewalls. At S3 include both beams simultaneously, the roof framing and the support on B-S. Verify interaction with longitudinal tube seams and rounded corners. Revisit the W12 size or provide an engineered restraint if this cannot be demonstrated.

@@ -47,7 +47,7 @@ def flex(q,L):
     quarters=np.array(samples).T
     peak=np.max(abs(trace[:,:,:,1]),axis=(1,2))
     coeff=12.5*peak/(2.5*peak+quarters@[3,4,3])
-    rt,ho=1.02,11.9
+    rt,ho={'W12X19':1.02,'W12X22':1.04}[s.name],11.9
     j=s.J/(s.Sz*ho)
     lr=1.95*rt*E/(.7*FY)*np.sqrt(j+np.sqrt(j*j+6.76*(.7*FY/E)**2))
     assert L>lr
@@ -102,11 +102,11 @@ def stability(q,warp):
         x=q['lengths'][:pos].sum()/q['lengths'].sum()
         force=np.zeros(len(env))
         force[[0,3*pos,-3]]=[x-1,1,-x]
-        force[[2,-1]]=force[[0,-3]]*5.925
+        force[[2,-1]]=force[[0,-3]]*((s.d-s.t)/2)
         # Balance at the flange centroids. Local ry is minus the slope.
         pitch=np.arctan(.288675/265.5)
-        force[3*pos+2]=6.6*np.cos(pitch)
-        force[3*pos+1]=6.6*np.sin(pitch)
+        force[3*pos+2]=RISE*np.cos(pitch)
+        force[3*pos+1]=RISE*np.sin(pitch)
         sol=np.linalg.lstsq(env,force,rcond=1e-8)[0]
         if abs(env@sol-force).max()<.0001 and force@sol>0:
             path=float(1/(force@sol))

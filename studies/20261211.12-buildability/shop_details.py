@@ -1,13 +1,13 @@
 """Local component demand indicators, no capacity assigned to assembled joints."""
 import numpy as np
-from trial import WIDTH,HEIGHT,TAB,RW,U,HEAVY,THIN,SHAPES,POST
+from trial import WIDTH,HEIGHT,TAB,RW,U,HEAVY,THIN,SHAPES,POST,s
 
 def tablet(data,wall,pad):
     # Local x runs along beam, y up, z across flange. Test either
     # handedness, return demand magnitudes, no cancellation for offsets.
     x,y,z,m,u,w=np.abs(np.array(data['actions'])).T
     h,t,bolt=9.,.375,.75
-    offset=(t+.235)/2
+    offset=(t+s.tw)/2
     e=TAB-pad
     # Equal direct shear plus any imposed in-plane bolt group moment.
     shear=np.hypot(x/3+w/6,y/3)
@@ -16,7 +16,7 @@ def tablet(data,wall,pad):
     group=shear/(.75*54000*area)+pull/(.75*90000*area)
     # Conservative shortest clear ligament in either direction.
     clear=1.5-.8125/2
-    bearing=shear/(.75*min(1.2*clear,2.4*bolt)*min(.235*65000,t*58000))
+    bearing=shear/(.75*min(1.2*clear,2.4*bolt)*min(s.tw*65000,t*58000))
     # Rectangular root, including plate eccentricity from web center.
     strong=w+y*e
     weak=u+z*e+x*offset
@@ -43,7 +43,7 @@ def seat(data):
     post_normal=x/(4*b)+.75*(u+w)/b**2
     post_shear=np.hypot(y,z)/(4*b)+m*b/np.sqrt(2)/(4*b**3/3)
     # Line demands at plate edges, shift moments across nominal half inch.
-    width,length=4.01,5.75
+    width,length=s.b,5.75
     throat_normal=x/(2*length)+(w+.5*y)/(width*length)+3*(u+.5*z)/length**2
     J=2*length*(width**2/4+length**2/12)
     throat_shear=np.hypot(y,z)/(2*length)+m*np.hypot(width,length)/(2*J)

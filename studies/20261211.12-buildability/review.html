@@ -14,17 +14,18 @@ ul,ol{padding-left:21px;margin:12px 0}li{margin:8px 0}table{width:100%;border-co
 <main>
 <h1>Two ways to lighten the frame</h1>
 <p class="intro">Start with the full north opening. Keep both short posts on BE.upper and repeat one web connection at four beam ends. The lighter roof option saves another 444 lb if the opening can spare 0.21 in.</p>
+<label><b>R-W1, BE.upper and B-2</b> &nbsp; <select id="beam"><option value="19">W12×19 · lighter</option><option value="22">W12×22 · stronger</option></select></label>
 <div class="controls" role="group" aria-label="Roof perimeter">
 <button data-key="clearance" aria-pressed="true">Full opening · W8×24</button><button data-key="repeat" aria-pressed="false">Lighter roof · W8×18</button>
 </div>
 <section class="block" aria-live="polite">
-<div class="metric"><div><small>Estimated saving</small><strong id="mass"></strong></div><div><small>North clearance loss</small><strong id="loss"></strong></div><div><small>B-2 live sag</small><strong id="sag"></strong></div><a id="model" class="action">Open full 3D frame ↗</a></div>
+<div class="metric"><div><small id="masslabel">Estimated saving</small><strong id="mass"></strong></div><div><small>North clearance loss</small><strong id="loss"></strong></div><div><small>B-2 live sag</small><strong id="sag"></strong></div><a id="model" class="action">Open full 3D frame ↗</a></div>
 <div class="alert"><b>Engineering review required.</b> <span id="alert"></span> These are separate trials. The accepted garage is unchanged.</div>
 <div class="links" id="presets"></div>
 </section>
 <div class="pair">
 <section><h2>Where the load goes</h2>
-<p>R-W1 and BE.upper meet at S3. Both use W12×19, as does B-2 over the added loft support. E.W3 and E.clerestory stop on BE.upper. The loft is independent of those posts.</p>
+<p>R-W1 and BE.upper meet at S3. Both use <b id="designation">W12×19</b>, as does B-2 over the added loft support. E.W3 and E.clerestory stop on BE.upper. The loft is independent of those posts.</p>
 <div class="chart" id="bars"></div><small>Black tick at 100% of the modeled capacity. The first two bars use the same loads on BE.upper. The green result depends on the bending pattern and sufficient end restraint.</small>
 <p id="twist"></p>
 </section>
@@ -38,16 +39,20 @@ ul,ol{padding-left:21px;margin:12px 0}li{margin:8px 0}table{width:100%;border-co
 </section></div>
 <section class="block">
 <h2>How much steel comes out?</h2>
+<h3>Matched W12 comparison</h3>
+<div class="scroll"><table><thead><tr><th>Three beams</th><th>Roof rim</th><th>Net saving</th><th>B-2 sag</th><th>Uniform</th><th>Gradient</th></tr></thead><tbody id="match"></tbody></table></div>
+<p><small>Both bending checks are for BE.upper in the four primary runs. The W12×22 schedule adds about 198 lb compared with W12×19. The W12×22 viewers use uniform moment for the two upper beams. The W12×19 viewers use the gradient. Use this table for direct comparisons.</small></p>
+<h3>Other W12×19 schedules</h3>
 <div class="scroll"><table><thead><tr><th>Primary comparison</th><th>Perimeter</th><th>Tube walls</th><th>Member saving</th><th>BE.upper*</th><th>Peak rim</th></tr></thead><tbody id="choices"></tbody></table></div>
 <p><small>* Full span with moment gradient. Positive savings use nominal member weights against the accepted frame. Negative savings add weight. Both 3D trials charge another <b id="hw"></b> for modeled hardware. Excludes weld metal, waste, other connection revisions and labor.</small></p>
-<p>Keep E.W3. Omitting it took BE.upper to 111.5% in the stowed gravity check. Four-inch upper posts missed the preliminary lateral stiffness target. W8×15 saves more steel but has a 4.02 in flange under a 5 in bearing footprint, and would require new fit-up work.</p>
+<p>In the W12×19 comparison, keep E.W3. Omitting it took BE.upper to 111.5% in the stowed gravity check. Four-inch upper posts missed the preliminary lateral stiffness target. W8×15 saves more steel but has a 4.02 in flange under a 5 in bearing footprint, and would require new fit-up work.</p>
 </section>
 <div class="pair">
 <section><h2>Stock and shop cuts</h2><p id="stockintro"></p>
 <div id="cuts"></div>
 <small>Bars show the bounding lengths of the pieces and unused stock. The estimate reserves 1 in per bar and ⅛ in per cut. Confirm lengths and tolerances before ordering.</small>
-<p>For W12×19, two 24 ft lengths and one 20 ft length fit in this estimate. R-W1 has just ⅜ in left after the allowances. Request a cut-to-length price too.</p>
-<div class="links"><a id="stocklink">View cut data</a><a href="weight.csv">Weight by member</a></div>
+<p>For <span id="cutsize">W12×19</span>, two 24 ft lengths and one 20 ft length fit in this estimate. R-W1 has just ⅜ in left after the allowances. Request a cut-to-length price too.</p>
+<div class="links"><a id="stocklink">View cut data</a><a id="weight" href="weight.csv">Weight by member</a></div>
 </section>
 <section><h2>Is a second tube wall worth it?</h2><p>The same 15 post positions can use one or two wall thicknesses. The extra specification saves less if it causes more offcuts.</p>
 <label>Available tube lengths &nbsp; <select id="length"><option value="20">20 ft only</option><option value="20-24" selected>20 and 24 ft</option><option value="20-24-30-40">20, 24, 30 and 40 ft</option></select></label>
@@ -57,18 +62,18 @@ ul,ol{padding-left:21px;margin:12px 0}li{margin:8px 0}table{width:100%;border-co
 <section class="block">
 <h2>Checks that could change the decision</h2>
 <ol><li id="joint"></li><li id="base"></li>
-<li>Verify the diaphragm and collectors. In the lighter roof trial, removing the modeled deck springs increased the reported loft movement from 0.448 in to 1.503 in. These are unamplified component movements.</li>
+<li>Verify the diaphragm and collectors. In the W12×19 lighter roof trial, removing the modeled deck springs increased the reported loft movement from 0.448 in to 1.503 in. These are unamplified component movements.</li>
 <li>Coordinate roof penetrations, wall pockets, storage, glazing and erection bracing. Confirm actual seat and beam-end stiffness, combined torsion, welds, fasteners, slenderness, foundations and the supplier’s complete roof system.</li></ol>
-<details><summary>How sensitive is the lighter roof to joint flexibility?</summary><div class="scroll"><table><thead><tr><th>Joint assumption</th><th>BE.upper*</th><th>Service twist</th><th>Path / target, kip/in</th></tr></thead><tbody id="bounds"></tbody></table></div>
+<details><summary>How sensitive is the W12×19 lighter roof to joint flexibility?</summary><div class="scroll"><table><thead><tr><th>Joint assumption</th><th>BE.upper*</th><th>Service twist</th><th>Path / target, kip/in</th></tr></thead><tbody id="bounds"></tbody></table></div>
 <p>These are assumed stiffness ranges. The alternate brace check must be qualified independently, including load reversal and local distortion. The primary bending check uses the full span.</p></details>
-<div class="links"><a id="member">Member checks</a><a id="joints">Joint forces</a><a id="support">Base reactions</a><a id="scene">Fit coordinates</a><a href="runs.csv">119 frame runs</a><a href="https://github.com/ericbusboom/garage-renovation/tree/main/studies/20261211.12-buildability">Method and limits ↗</a></div>
+<div class="links"><a id="member">Member checks</a><a id="joints">Joint forces</a><a id="support">Base reactions</a><a id="scene">Fit coordinates</a><a href="runs.csv">119 W12×19 runs</a><a href="w22/runs.csv">23 W12×22 runs</a><a href="https://github.com/ericbusboom/garage-renovation/tree/main/studies/20261211.12-buildability">Method and limits ↗</a></div>
 </section>
 <p class="foot">Preliminary engineering comparison only. No permit, lifting rating, erection sequence, material order or fabrication release is authorized by these results.</p></main>
 <script>
 const data=/*DATA*/, c=data.comparison, el=id=>document.getElementById(id), pct=r=>(100*r).toFixed(1)+'%', kip=r=>(r/1000).toFixed(2);
-let key='';
+let key='',current=data;
 function price(){
- const run=data[key].stock[el('length').value], a=run.equal.lb, b=run.repeat.lb;
+ const run=current[key].stock[el('length').value], a=run.equal.lb, b=run.repeat.lb;
  const heavy=run.repeat.plan['HSS5X5X1/4'].reduce((s,b)=>s+b.ft*15.62,0);
  let result='The split saves <b>'+(a-b).toFixed(1)+' lb</b> of purchased tube. Enter both prices to see how much extra shop work it can absorb.';
  const full=el('thick').valueAsNumber,thin=el('thin').valueAsNumber;
@@ -79,18 +84,29 @@ function price(){
  el('cost').innerHTML=result;
 }
 function show(k){
- key=k;const x=c[k],d=data[k],p=d.prefix,light=k==='repeat',url=p+'garage-3d.html';
+ key=k;const heavy=el('beam').value==='22';current=heavy?data.uniform:data;
+ const x=current.comparison[k],d=current[k],p=d.prefix,light=k==='repeat',url=p+'garage-3d.html';
+ const size='W12×'+el('beam').value;
+ el('designation').textContent=el('cutsize').textContent=size;
+ el('weight').href=(heavy?'w22/':'')+'weight.csv';
+ el('match').innerHTML=[data,data.uniform].flatMap(t=>['clearance','repeat'].map(z=>{
+ const y=t.comparison[z],net=Math.round(y.saving-t[z].fit.hardware_lb);
+ return '<tr class="'+(t===current&&k===z?'active':'')+'"><td>W12×'+(t===data?'19':'22')+'</td><td>W8×'+(z==='repeat'?'18':'24')+'</td><td>'+net+' lb</td><td>'+y.B2_live.toFixed(3)+' in</td><td>'+pct(y.u_uniform)+'</td><td>'+pct(y.upper)+'</td></tr>';
+ })).join('');
  document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===k)));
- el('mass').textContent='≈ '+Math.round(x.saving-d.fit.hardware_lb)+' lb';
+ const delta=x.saving-d.fit.hardware_lb;
+ el('masslabel').textContent=delta<0?'Estimated increase':'Estimated saving';
+ el('mass').textContent='≈ '+Math.round(Math.abs(delta))+' lb';
  el('loss').textContent=light?'0.21 in':'0 in';el('sag').textContent=x.B2_live.toFixed(3)+' in';
  el('model').href=url;el('alert').textContent='BE.upper reaches '+pct(x.upper)+' using the modeled bending pattern and '+pct(x.u_uniform)+' without that benefit. End restraint remains unverified.';
+ if(heavy)el('alert').textContent+=' Softer connections take the uniform result to '+pct(current.comparison[light?'flex':'flexFull'].u_uniform)+'.';
  const cams={south:'S3 joint',north:'N2 end',cler:'Clerestory seat',post:'E.W3',shoe:'Roof clips',rail:'Rail end',glass:'Glass fit',skin:'Seat fit'};
  if(light)cams.opening='North fit';
  el('presets').innerHTML=Object.entries(cams).map(([id,name])=>'<a href="'+url+'#'+id+'">'+name+'</a>').join('');
  el('bars').innerHTML=[['BE.upper · uniform moment',x.u_uniform],['BE.upper · modeled gradient',x.upper],['R-W1 · modeled gradient',x.rw],['Highest roof perimeter member',x.roof]].map(([label,v])=>'<div class="row">'+label+'<b>'+pct(v)+'</b></div><div class="bar"><div class="'+(v>1?'over':'')+'" style="width:'+Math.min(100,100*v/1.4)+'%"></div></div>').join('');
  el('twist').textContent='Peak service twist is '+x.service.toFixed(2)+'° on BE.upper and '+x.rw_service.toFixed(2)+'° on R-W1. The glazing movement limit is unknown.';
  el('fit').innerHTML='<b>'+d.fit.contacts+' contacts checked</b> · No added frame overlap above 0.001 in³. '+d.fit.increased+' building or storage overlaps are new or larger, including the two rail plates at the glazing.';
- el('choices').innerHTML=[['reference','Original rim, thicker posts','24','One'],['clearance','Full opening','24','Two'],['equal','Lighter rim, thicker posts','18','One'],['repeat','Lighter roof','18','Two'],['light','Narrow flange study','15','Two']].map(([id,name,r,t])=>'<tr class="'+(k===id?'active':'')+'"><td>'+name+'</td><td>W8×'+r+'</td><td>'+t+'</td><td>'+Math.round(c[id].saving)+' lb</td><td>'+pct(c[id].upper)+'</td><td>'+pct(c[id].roof)+'</td></tr>').join('');
+ el('choices').innerHTML=[['reference','Original rim, thicker posts','24','One'],['clearance','Full opening','24','Two'],['equal','Lighter rim, thicker posts','18','One'],['repeat','Lighter roof','18','Two'],['light','Narrow flange study','15','Two']].map(([id,name,r,t])=>'<tr class="'+(!heavy&&k===id?'active':'')+'"><td>'+name+'</td><td>W8×'+r+'</td><td>'+t+'</td><td>'+Math.round(c[id].saving)+' lb</td><td>'+pct(c[id].upper)+'</td><td>'+pct(c[id].roof)+'</td></tr>').join('');
  el('hw').textContent=Math.round(d.fit.hardware_lb)+' lb';
  el('stockintro').textContent='Each 40 ft W8×'+(light?'18':'24')+' can supply one long and one short side. Ask for shop-cut pairs to avoid site handling of 40 ft stock.';
  el('cuts').innerHTML=d.stock[light?'W8X18':'W8X24'].map(b=>'<div class="cut">'+Object.entries(b.cuts).map(([n,l])=>'<b style="width:'+100*l/(12*b.ft)+'%">'+n+' · '+l+'″</b>').join('')+'<span></span></div><small>'+b.spare+' in spare after allowances</small>').join('');
@@ -100,7 +116,11 @@ function show(k){
  for(const [link,file] of Object.entries({stocklink:'stock.json',member:'envelope.csv',joints:'actions.csv',support:'supports.csv',scene:'scene.csv'}))el(link).href=p+file;
  price();
 }
-for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>{location.hash=b.dataset.key;show(b.dataset.key)};
+function choose(k){
+ location.hash=(el('beam').value==='22'?'uniform-':'')+k;show(k);
+}
+el('beam').onchange=()=>choose(key);
+for(const b of document.querySelectorAll('[data-key]'))b.onclick=()=>choose(b.dataset.key);
 for(const id of ['length','thick','thin'])el(id).oninput=price;
-const init=()=>show(location.hash==='#repeat'?'repeat':'clearance'); window.addEventListener('hashchange',init); init();
+const init=()=>{el('beam').value=location.hash.startsWith('#uniform')?'22':'19';show(location.hash.endsWith('repeat')?'repeat':'clearance')}; window.addEventListener('hashchange',init); init();
 </script></body></html>
