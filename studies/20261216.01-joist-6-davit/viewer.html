@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Loft davit · Garage study</title>
+<style>
+/*WORKBENCH*/
+.panel {gap:15px}
+.panel > * {flex-shrink:0}
+.ctl {grid-template-columns:68px minmax(0,1fr)}
+.ctl input {min-width:0}
+.note {line-height:1.45;font-size:13px;color:var(--muted);margin:0}
+#clearance {font-size:14px;line-height:1.55}
+#clearance.bad {color:var(--accent);font-weight:bold}
+#play {background:var(--ink);color:var(--panel)}
+.tag {position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:var(--panel);border-radius:4px;border:1px solid var(--line);padding:3px 6px;font:12px var(--f-mono);white-space:nowrap}
+.stage {overflow:hidden}
+.views,.readout {z-index:1}
+.views .btn[aria-pressed="true"] {background:var(--accent)}
+@media (max-width:760px) {.views {gap:3px;top:6px}.views button {padding:4px 6px}.panel{padding-top:12px;gap:10px}.readout {padding:5px 8px;bottom:5px}.tag {font-size:10px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div class="app">
+<aside class="panel">
+<header><h1>Loft davit · Joist 6</h1>
+<p class="sub">VEVOR HZ-10 · North loading door</p>
+<div class="dims">Swing study / 16 Dec 2026</div></header>
+<div class="shortcuts">
+<div class="presets"><button class="btn" id="play">Play swing</button><button class="btn" id="out">Out</button><button class="btn" id="pass">Jamb</button><button class="btn" id="in">In</button></div>
+<div class="ctl">
+<label for="angle">Swing</label><div class="inline"><input id="angle" type="range" min="0" max="150" step=".1" value="34"><output class="val" id="angleVal"></output></div>
+<label for="radius">Radius</label><div class="inline"><input id="radius" type="range" min="48.4" max="59.8" step=".1" value="50"><output class="val" id="radiusVal"></output></div>
+<label for="diameter">Load Ø</label><div class="inline"><input id="diameter" type="range" min="12" max="40" value="24"><output class="val" id="diameterVal"></output></div>
+</div>
+<div id="clearance"></div>
+<p class="note">Trial hook radius and round load. The door leaf is removed. The gap excludes sway and hardware.</p>
+</div>
+<div class="group">
+<div class="ghead"><h2>View</h2><button class="link" id="reset">Reset study</button></div>
+<div class="ctl"><label for="explode">Explode</label><div class="inline"><input id="explode" type="range" min="0" max="100" value="0"><output class="val" id="explodeVal">0%</output></div></div>
+<div class="inline"><label class="check"><input type="checkbox" id="labels" checked> Labels</label><label class="check"><input type="checkbox" id="edges" checked> Edges</label></div>
+</div>
+<div class="group" id="parts"><div class="ghead"><h2>Parts</h2></div></div>
+<p class="note">Fit study only. The tube, pedestal, connections and elevated crane use require engineering and supplier review. All dimensions in inches.</p>
+</aside>
+<main class="stage">
+<canvas id="view" aria-label="Orbit the joist 6 davit"></canvas>
+<div class="views"><button class="btn" data-view="iso">Iso</button><button class="btn" data-view="plan">Top</button><button class="btn" data-view="north">Driveway</button><button class="btn" data-view="loft">Loft</button><button class="btn" data-view="east">Side</button><button class="btn" data-view="base">Mount</button><button class="btn" data-view="below">Below</button></div>
+<div class="readout"><b id="position"></b><div class="hint" id="pick">Drag to orbit · Scroll to zoom · Click a part</div></div>
+</main>
+</div>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from './vendor/jsm/controls/OrbitControls.js';
+/*GEOMETRY*/
+/*SCENE*/
+</script>
+</body></html>
